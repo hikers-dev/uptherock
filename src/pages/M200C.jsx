@@ -1,5 +1,6 @@
 import { GlobalColor } from "../GlobalStyles.js";
 import { styled } from "styled-components";
+import { useState } from "react";
 
 import Certification from "../components/navi/Certification.js";
 import MapButtons from "../components/navi/MapButtons.js";
@@ -8,17 +9,21 @@ import Information from "../components/navi/Information.js";
 import Footer from "../components/common/Footer.jsx";
 
 export default function Navi() {
+  const [state, setState] = useState("ready");
+
   return (
     <>
       <Map>
-        <Certification />
+        <Certification state={state} />
 
-        <BottomContainer>
+        <BottomContainer
+          style={{ bottom: state === "ready" ? "162.5px" : "262.5px" }}
+        >
           <MapButtons />
           <DimensionToggle />
         </BottomContainer>
 
-        <Information />
+        <Information state={state} setState={setState} />
       </Map>
 
       <Footer activeItem={"navi"} />
@@ -43,11 +48,5 @@ const BottomContainer = styled.div`
   align-items: end;
   margin-bottom: 12px;
 
-  bottom: 162.5px;
-  // turned into
-  bottom: 262.5px;
-  // Information 컴포넌트의 state 가 바뀜에 따라 bottom이 바뀌어야하는데
-  // 원래는 잘 될 것이 컴포넌트화를 시키니 변수가 분리되어 어떻게 적용시켜야 할 지
-  // 아이디어가 안 떠오르네요. 좋은 방법이 있으면 알려주세요..
-  // 완등 인증 버튼도 마찬가지에요.
+  transition: bottom 0.1s linear 0s;
 `;

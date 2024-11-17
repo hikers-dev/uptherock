@@ -2,9 +2,13 @@ import { styled } from "styled-components";
 
 import certification from "../../assets/navi/Certification.svg";
 
-export default function Certification() {
+export default function Certification({ state }) {
   return (
-    <Container>
+    <Container
+      style={{
+        display: state !== "ready" ? "inline-flex" : "none",
+      }}
+    >
       <img src={certification} alt="certification" />
       완등인증
     </Container>
@@ -13,7 +17,6 @@ export default function Certification() {
 
 const Container = styled.div`
   position: absolute;
-  display: inline-flex;
   padding: 8px 12px;
   justify-content: center;
   align-items: center;
@@ -33,5 +36,4 @@ const Container = styled.div`
   letter-spacing: -0.162px;
 `;
 
-// Information 컴포넌트의 state가 ready가 아닐 때만 보여지면 될 듯
 // 버튼을 누르면 완등 인증하시겠습니까? 컴포넌트 뜨면 될 듯.

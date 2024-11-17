@@ -1,14 +1,11 @@
 import { styled } from "styled-components";
-import { useState } from "react";
 
 import start from "../../assets/navi/Start.svg";
 import stop from "../../assets/navi/Stop.svg";
 
 import Location from "./Location";
 
-export default function Information() {
-  const [state, setState] = useState("ready");
-
+export default function Information({ state, setState }) {
   const buttonFeature = {
     className: ["white", "green"],
     display: ["ready", "start", "paused", "paused"],
@@ -36,7 +33,7 @@ export default function Information() {
         setState("start");
         break;
       case "Complete":
-        setState("complete");
+        // setState("complete");
         break;
 
       default:
@@ -45,7 +42,7 @@ export default function Information() {
   };
 
   return (
-    <Container>
+    <Container style={{ height: state === "ready" ? "162.5px" : "262.5px" }}>
       <Location state={state} />
 
       <TotalTime>
@@ -109,6 +106,8 @@ const Container = styled.div`
 
   /* box-shadow */
   box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.04);
+
+  transition: height 0.1s linear 0s;
 `;
 
 const TotalTime = styled.div`
