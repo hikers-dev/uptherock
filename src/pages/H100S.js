@@ -1,3 +1,4 @@
+import { GlobalColor } from "../GlobalStyles.js";
 import { styled } from "styled-components";
 
 import location from "../assets/home/Location.svg";
@@ -9,7 +10,6 @@ import AdvertiseBox from "../components/home/AdvertiseBox.js";
 import MainTab from "../components/home/MainTab.js";
 import SearchBox from "../components/home/SearchBox.js";
 import RecommendationCourseBox from "../components/home/RecommendationCourseBox.js";
-import { GlobalColor } from "../GlobalStyles.js";
 
 export default function Home() {
   return (

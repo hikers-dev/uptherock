@@ -50,6 +50,40 @@ const GlobalStyles = createGlobalStyle`
     user-select: none;
     margin: 0px
   }
+
+  :root {
+    --main100: #276C2D;
+    --main90: #34823A;
+    --main80: #489E4F;
+    --main: #5AC563;
+    --main60: #7BD182;
+    --main50: #9CDCA1;
+    --main40: #BDE8C1;
+    --main30: #CDEED0;
+    --main20: #DEF3E0;
+    --main10: #EEF9EF;
+
+    --gray130: #011327; main
+    --gray120: #292E41;
+    --gray110: #373F57;
+    --gray100: #475067;
+    --gray90: #5C667B;
+    --gray80: #67738E;
+    --gray70: #8491A7;
+    --gray60: #96A0B5;
+    --gray50: #B4C0D3;
+    --gray40: #D7DCE5;
+    --gray30: #EAEDF4; border
+    --gray20: #F4F6FA;
+    --gray10: #F8FAFC;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --system-red: #F04452;
+    --system-green: #5AC563;
+    --system-blue: #4A7FF7;
+  }
 `;
 
 const GlobalFonts = createGlobalStyle`
@@ -117,6 +151,4 @@ const GlobalFonts = createGlobalStyle`
 }
 `;
 
-
 export { GlobalStyles, GlobalFonts, GlobalColor };
-

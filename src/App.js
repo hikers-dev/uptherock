@@ -1,5 +1,5 @@
-import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import React from "react";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import { styled } from "styled-components";
 import { GlobalStyles, GlobalFonts } from "./GlobalStyles.js";
 
@@ -60,11 +60,10 @@ function App() {
 }
 
 const MainScreen = styled.div`
-  //max-width: calc(100vh * 36 / 80);
-  max-width: calc(100vh * 480 / 800);
+  // max-width: calc(100vh * 3 / 5);
+  max-width: 500px;
   height: 100%;
-  //width:360px;
-  //height: 800px;
+
   margin-right: auto;
   margin-left: auto;
   display: flex;

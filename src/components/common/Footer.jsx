@@ -95,11 +95,11 @@ const styles = {
     gap: "10px",
     backgroundColor: "#fff",
     width: "100%",
+    height: "54px",
     justifyContent: "space-around",
     borderTop: "1px solid #dadada",
 
     position: "sticky",
-    width: "100%",
     bottom: 0,
   },
   menuItem: {
