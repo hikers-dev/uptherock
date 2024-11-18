@@ -18,7 +18,7 @@ git clone https://github.com/HyunJong00/HIKERS.git
 npm start
 ```
 
-5. 희망 페이지로 이동(ex. http://localhost:3000/#/H100S)
+5. 희망 페이지로 이동(ex. http://localhost:3000/HIKERS#/H100S)
 
 ## Commit message 규칙
 
