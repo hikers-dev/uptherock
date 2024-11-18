@@ -47,7 +47,7 @@ const Footer = ({ activeItem: initialActiveItem }) => {
       Icon: Navi,
       ActiveIcon: NaviA,
       text: "네비게이션",
-      path: "/M200C",
+      path: "/M100S",
     },
     {
       name: "mount",
