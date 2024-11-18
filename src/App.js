@@ -23,7 +23,7 @@ import TestPage from "./pages/TestPage.jsx";
 import C300S from "./pages/C300S.jsx";
 import Game from "./pages/Game.jsx";
 import R00S from "./pages/R00S.jsx";
-import M200C from "./pages/M200C.jsx";
+import M100S from "./pages/M100S.jsx";
 
 function App() {
   return (
@@ -31,6 +31,8 @@ function App() {
       <HashRouter>
         <Routes>
           <Route path="/" element={<H100S />} />
+          <Route path="/H100S" element={<H100S />} />
+          <Route path="/M100S" element={<M100S />} />
           <Route path="/S100S" element={<S100S />} />
           <Route path="/J100S" element={<J100S />} />
           <Route path="/J210S" element={<J210S />} />
@@ -48,9 +50,7 @@ function App() {
           <Route path="/R273C" element={<R273C />} />
           <Route path="/game" element={<Game />} />
           <Route path="/test" element={<TestPage />} />
-          <Route path="/H100S" element={<H100S />} />
           <Route path="/R00S" element={<R00S />} />
-          <Route path="/M200C" element={<M200C />} />
         </Routes>
       </HashRouter>
       <GlobalFonts />
