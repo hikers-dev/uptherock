@@ -1,58 +1,79 @@
+This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
-# HIKERS
+# Getting Started
 
-hikers 레파지토리입니다.
+>**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
 
-## 웹페이지 접속 방법 
-1. node.js 공식 홈페이지 접속후 node.js 다운
-1. VSCode 접속후 다운받을 폴더로 이동
-2. 아래 명령어로 코드 다운
-```
-git clone https://github.com/HyunJong00/HIKERS.git
-```
-3. 아래 명령어로 동작
-```
+## Step 1: Start the Metro Server
+
+First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+
+To start Metro, run the following command from the _root_ of your React Native project:
+
+```bash
+# using npm
 npm start
+
+# OR using Yarn
+yarn start
 ```
-5. 희망 페이지로 이동(ex. http://localhost:3000/LJ010000S)
 
-   
-## Commit message 규칙
+## Step 2: Start your Application
 
-기본적으로 commit message 는 제목, 본문, 꼬리말로 구성합니다. <br>
-제목은 필수사항이며, 본문과 꼬리말은 선택사항입니다.
+Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
 
-"type" : "subject" <br><br>
-"body" <br><br>
-"footer"
+### For Android
 
-**Type** <br>
-feat : 새로운 기능 추가, 기존의 기능을 요구 사항에 맞추어 수정 <br>
-fix : 기능에 대한 버그 수정 <br>
-build : 빌드 관련 수정 <br>
-chore : 패키지 매니저 수정, 그 외 기타 수정 ex) .gitignore <br>
-ci : CI 관련 설정 수정 <br>
-docs : 문서(주석) 수정 <br>
-style : 코드 스타일, 포맷팅에 대한 수정 <br>
+```bash
+# using npm
+npm run android
 
-refactor : 기능의 변화가 아닌 코드 리팩터링 ex ) 변수 이름 변경 <br>
-test : 테스트 코드 추가/수정 <br>
-release : 버전 릴리즈
+# OR using Yarn
+yarn android
+```
 
-**Subject** <br>
-Type 과 함께 헤더를 구성합니다. 예를들어, 로그인 API 를 추가했다면 다음과 같이 구성할 수 있습니다. <br><br>
-ex) feat: Add login api
+### For iOS
 
-**Body** <br>
-헤더로 표현이 가능하다면 생략이 가능합니다. 아닌 경우에는 자세한 내용을 함께 적어 본문을 구성합니다.
+```bash
+# using npm
+npm run ios
 
-**Footer** <br>
-어떠한 이슈에 대한 commit 인지 issue number 를 포함합니다.그리고 close #1 처럼 close 를 통해 해당 이슈를 닫는 방법도 있습니다.
+# OR using Yarn
+yarn ios
+```
 
+If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
 
-**작성예시** <br><br>
-git commit -m "fix: Safari에서 모달을 띄웠을 때 스크롤 이슈 수정 <br><br>
-모바일 사파리에서 Carousel 모달을 띄웠을 때, <br>
-모달 밖의 상하 스크롤이 움직이는 이슈 수정. <br><br>
-resolves: #1137
+This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
 
+## Step 3: Modifying your App
+
+Now that you have successfully run the app, let's modify it.
+
+1. Open `App.tsx` in your text editor of choice and edit some lines.
+2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
+
+   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
+
+## Congratulations! :tada:
+
+You've successfully run and modified your React Native App. :partying_face:
+
+### Now what?
+
+- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
+- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
+
+# Troubleshooting
+
+If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+
+# Learn More
+
+To learn more about React Native, take a look at the following resources:
+
+- [React Native Website](https://reactnative.dev) - learn more about React Native.
+- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
+- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
+- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
+- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
