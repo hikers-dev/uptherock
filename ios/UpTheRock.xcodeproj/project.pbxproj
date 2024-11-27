@@ -14,6 +14,15 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		7699B88040F8A987B510C191 /* libPods-UpTheRock-UpTheRockTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-UpTheRock-UpTheRockTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		89BAADA39CF8488292D52820 /* Pretendard-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9FF96A8DDC3A418AA0D6B6C2 /* Pretendard-Black.otf */; };
+		3F1D2C95FC6D424AA84C3E5A /* Pretendard-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = BA94981BCB3642CB9D645020 /* Pretendard-Bold.otf */; };
+		448EFC702F1E41CC9A3A3A89 /* Pretendard-ExtraBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = E5705825C687480C8EFCE90D /* Pretendard-ExtraBold.otf */; };
+		DFCA4D60CBC44D9FB7D5A24C /* Pretendard-ExtraLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = AD14A5C8184443A99B49B6A0 /* Pretendard-ExtraLight.otf */; };
+		CDE734C844BA4612A8897778 /* Pretendard-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = B59931EBEBB34FEE8D7568B9 /* Pretendard-Light.otf */; };
+		4EC8624E269D412E9C34E4BE /* Pretendard-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = DC2CF8B9530946649F99678A /* Pretendard-Medium.otf */; };
+		5FC57A5846E949D5BCBD540B /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2B3335F8C828493CA1B4B80B /* Pretendard-Regular.otf */; };
+		E1B1DC0C02B84C378B456F51 /* Pretendard-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 49EA9709683A4F3C8B5FB0CD /* Pretendard-SemiBold.otf */; };
+		EA25D88C373E4ED9A95D6DA3 /* Pretendard-Thin.otf in Resources */ = {isa = PBXBuildFile; fileRef = 17A203036ABC48ACB9E17DE1 /* Pretendard-Thin.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,6 +54,15 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = UpTheRock/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-UpTheRock-UpTheRockTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UpTheRock-UpTheRockTests.release.xcconfig"; path = "Target Support Files/Pods-UpTheRock-UpTheRockTests/Pods-UpTheRock-UpTheRockTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		9FF96A8DDC3A418AA0D6B6C2 /* Pretendard-Black.otf */ = {isa = PBXFileReference; name = "Pretendard-Black.otf"; path = "../src/assets/fonts/Pretendard-Black.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BA94981BCB3642CB9D645020 /* Pretendard-Bold.otf */ = {isa = PBXFileReference; name = "Pretendard-Bold.otf"; path = "../src/assets/fonts/Pretendard-Bold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E5705825C687480C8EFCE90D /* Pretendard-ExtraBold.otf */ = {isa = PBXFileReference; name = "Pretendard-ExtraBold.otf"; path = "../src/assets/fonts/Pretendard-ExtraBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		AD14A5C8184443A99B49B6A0 /* Pretendard-ExtraLight.otf */ = {isa = PBXFileReference; name = "Pretendard-ExtraLight.otf"; path = "../src/assets/fonts/Pretendard-ExtraLight.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B59931EBEBB34FEE8D7568B9 /* Pretendard-Light.otf */ = {isa = PBXFileReference; name = "Pretendard-Light.otf"; path = "../src/assets/fonts/Pretendard-Light.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DC2CF8B9530946649F99678A /* Pretendard-Medium.otf */ = {isa = PBXFileReference; name = "Pretendard-Medium.otf"; path = "../src/assets/fonts/Pretendard-Medium.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2B3335F8C828493CA1B4B80B /* Pretendard-Regular.otf */ = {isa = PBXFileReference; name = "Pretendard-Regular.otf"; path = "../src/assets/fonts/Pretendard-Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		49EA9709683A4F3C8B5FB0CD /* Pretendard-SemiBold.otf */ = {isa = PBXFileReference; name = "Pretendard-SemiBold.otf"; path = "../src/assets/fonts/Pretendard-SemiBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		17A203036ABC48ACB9E17DE1 /* Pretendard-Thin.otf */ = {isa = PBXFileReference; name = "Pretendard-Thin.otf"; path = "../src/assets/fonts/Pretendard-Thin.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -124,6 +142,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				061096EFACD442F59E158028 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -149,6 +168,23 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		061096EFACD442F59E158028 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				9FF96A8DDC3A418AA0D6B6C2 /* Pretendard-Black.otf */,
+				BA94981BCB3642CB9D645020 /* Pretendard-Bold.otf */,
+				E5705825C687480C8EFCE90D /* Pretendard-ExtraBold.otf */,
+				AD14A5C8184443A99B49B6A0 /* Pretendard-ExtraLight.otf */,
+				B59931EBEBB34FEE8D7568B9 /* Pretendard-Light.otf */,
+				DC2CF8B9530946649F99678A /* Pretendard-Medium.otf */,
+				2B3335F8C828493CA1B4B80B /* Pretendard-Regular.otf */,
+				49EA9709683A4F3C8B5FB0CD /* Pretendard-SemiBold.otf */,
+				17A203036ABC48ACB9E17DE1 /* Pretendard-Thin.otf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -245,6 +281,15 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				89BAADA39CF8488292D52820 /* Pretendard-Black.otf in Resources */,
+				3F1D2C95FC6D424AA84C3E5A /* Pretendard-Bold.otf in Resources */,
+				448EFC702F1E41CC9A3A3A89 /* Pretendard-ExtraBold.otf in Resources */,
+				DFCA4D60CBC44D9FB7D5A24C /* Pretendard-ExtraLight.otf in Resources */,
+				CDE734C844BA4612A8897778 /* Pretendard-Light.otf in Resources */,
+				4EC8624E269D412E9C34E4BE /* Pretendard-Medium.otf in Resources */,
+				5FC57A5846E949D5BCBD540B /* Pretendard-Regular.otf in Resources */,
+				E1B1DC0C02B84C378B456F51 /* Pretendard-SemiBold.otf in Resources */,
+				EA25D88C373E4ED9A95D6DA3 /* Pretendard-Thin.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
