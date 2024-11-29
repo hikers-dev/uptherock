@@ -1,5 +1,10 @@
-import BottomTab from './componenets/BottomTab';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
+import BottomTab from './componenets/BottomTab/BottomTab';
 
 export default function App() {
-  return <BottomTab />;
+  return (
+    <SafeAreaProvider>
+      <BottomTab />
+    </SafeAreaProvider>
+  );
 }
