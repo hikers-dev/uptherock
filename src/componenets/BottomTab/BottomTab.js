@@ -21,7 +21,7 @@ const Tabs = createBottomTabNavigator({
     Home: {
       screen: HomePage,
       options: {
-        title: '홈',
+        tabBarLabel: '홈',
         // tabBarBadge: 4,
         tabBarIcon: ({focused}) => <TabHomeIcon focused={focused} />,
       },
@@ -29,28 +29,28 @@ const Tabs = createBottomTabNavigator({
     History: {
       screen: HistoryPage,
       options: {
-        title: '기록',
+        tabBarLabel: '기록',
         tabBarIcon: ({focused}) => <TabHistoryIcon focused={focused} />,
       },
     },
     Navigation: {
       screen: NavigationPage,
       options: {
-        title: '등산하기',
+        tabBarLabel: '등산하기',
         tabBarIcon: ({focused}) => <TabNavigationIcon focused={focused} />,
       },
     },
     UpTheRock: {
       screen: UpTheRockPage,
       options: {
-        title: '오르락월드',
+        tabBarLabel: '오르락월드',
         tabBarIcon: ({focused}) => <TabUpTheRockIcon focused={focused} />,
       },
     },
     Profile: {
       screen: ProfilePage,
       options: {
-        title: '마이페이지',
+        tabBarLabel: '마이페이지',
         tabBarIcon: ({focused}) => <TabProfileIcon focused={focused} />,
       },
     },
@@ -66,6 +66,7 @@ const Tabs = createBottomTabNavigator({
     tabBarStyle: {
       height: 54,
     },
+    headerShown: false,
   },
 });
 
