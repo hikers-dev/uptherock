@@ -13,6 +13,7 @@ export default function Navigation() {
   return (
     <Container>
       <MapAPI />
+
       <Certification state={state} />
 
       <AlignBottom>
