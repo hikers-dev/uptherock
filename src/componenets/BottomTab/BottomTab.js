@@ -14,7 +14,7 @@ import {
   TabNavigationIcon,
   TabProfileIcon,
   TabUpTheRockIcon,
-} from './Icons';
+} from '../../assets/svg/BottomTab';
 
 const Tabs = createBottomTabNavigator({
   screens: {

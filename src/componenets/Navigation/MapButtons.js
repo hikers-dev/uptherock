@@ -1,0 +1,75 @@
+import {Pressable, Touchable, View} from 'react-native';
+import styled from 'styled-components/native';
+import {Text5Medium} from '../FontText';
+import GlobalColor from '../../GlobalColor';
+
+import {
+  LocationIcon,
+  PhotoIcon,
+  WeatherIcon,
+} from '../../assets/svg/Navigation';
+
+export default function MapButtons() {
+  const onPhoto = () => console.log('촬영');
+  const onWeather = () => console.log('날씨');
+  const onLocation = () => console.log('위치');
+
+  return (
+    <Container>
+      <PhotoButton onPress={onPhoto} android_disableSound={true}>
+        <PhotoIcon />
+        <CustomText>촬영</CustomText>
+      </PhotoButton>
+      <WeatherButton onPress={onWeather} android_disableSound={true}>
+        <WeatherIcon />
+        <CustomText>날씨</CustomText>
+      </WeatherButton>
+      <LocationButton onPress={onLocation} android_disableSound={true}>
+        <LocationIcon />
+        <CustomText>위치</CustomText>
+      </LocationButton>
+    </Container>
+  );
+}
+
+const Container = styled.View`
+  position: absolute;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  left: 12px;
+
+  width: 40px;
+  border-radius: 4px;
+  border: 1px solid ${GlobalColor.GrayScale[40]};
+  background: rgba(255, 255, 255, 0.9);
+`;
+
+const CustomButton = styled.Pressable`
+  display: flex;
+  width: 40px;
+  min-height: 40px;
+  padding: 8px 0px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  /* border-bottom: 1px solid ${GlobalColor.GrayScale[40]}; */
+  border-bottom-color: ${GlobalColor.GrayScale[40]};
+  border-bottom-width: 1px;
+`;
+
+const PhotoButton = styled(CustomButton)``;
+const WeatherButton = styled(CustomButton)``;
+const LocationButton = styled(CustomButton)`
+  border-bottom: none;
+`;
+
+const CustomText = styled(Text5Medium)`
+  color: ${GlobalColor.GrayScale[110]};
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: -0.15px;
+`;
