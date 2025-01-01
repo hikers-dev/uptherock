@@ -27,7 +27,7 @@ const Container = styled.View`
   align-items: center;
   gap: 6px;
   flex-direction: row;
-  top: 59px;
+  top: 12px;
   left: 16px;
 
   border-radius: 4px;
