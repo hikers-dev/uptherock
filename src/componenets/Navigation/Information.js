@@ -7,37 +7,60 @@ import GlobalColor from '../../GlobalColor';
 import {StartIcon, PauseIcon} from '../../assets/svg/Navigation';
 
 export default function Information({state, setState}) {
-  const buttonFeature = {
-    display: ['ready', 'start', 'paused', 'paused'],
-    onClick: ['Start', 'Pause', 'Continue', 'Complete'],
-    icon: [<StartIcon />, <PauseIcon />, <StartIcon />],
-    text: ['시작', '정지', '재개', '하산 완료'],
+  const buttonStates = {
+    ready: {
+      text: '시작',
+      icon: <StartIcon />,
+      onClick: () => setState('start'),
+      type: 'white',
+    },
+    start: {
+      text: '정지',
+      icon: <PauseIcon />,
+      onClick: () => setState('paused'),
+      type: 'green',
+    },
+    paused: [
+      {
+        text: '재개',
+        icon: <StartIcon />,
+        onClick: () => setState('start'),
+        type: 'white',
+      },
+      {
+        text: '하산 완료',
+        icon: null,
+        onClick: () => {
+          /* setState('complete') */
+        },
+        type: 'green',
+      },
+    ],
   };
 
-  const infoFeature = {
-    text: ['이동거리', '산행속도', '누적고도', '현재고도'],
-    unit: ['km', 'km/h', 'm', 'm'],
-    value: ['1.3', '3.5', '437', '395'], // 등산로 데이터 불러와야 함
-  };
+  // value 에 데이터 불러오는 기능 넣기.
+  const infoItems = [
+    {text: '이동거리', value: '1.3', unit: 'km'},
+    {text: '산행속도', value: '3.5', unit: 'km/h'},
+    {text: '누적고도', value: '437', unit: 'm'},
+    {text: '현재고도', value: '395', unit: 'm'},
+  ];
 
-  const onStateChange = button => {
-    switch (button) {
-      case 'Start':
-        setState('start');
-        break;
-      case 'Pause':
-        setState('paused');
-        break;
-      case 'Continue':
-        setState('start');
-        break;
-      case 'Complete':
-        // setState("complete");
-        break;
+  const renderButton = (buttonConfig, key) => {
+    const Button = buttonConfig.type === 'green' ? GreenButton : WhiteButton;
+    const TextComponent =
+      buttonConfig.type === 'green' ? GreenButtonText : WhiteButtonText;
 
-      default:
-        break;
-    }
+    return (
+      <Button
+        key={key}
+        show={true}
+        isMargin={buttonConfig.text === '재개'}
+        onPress={buttonConfig.onClick}>
+        {buttonConfig.icon}
+        <TextComponent>{buttonConfig.text}</TextComponent>
+      </Button>
+    );
   };
 
   return (
@@ -50,16 +73,13 @@ export default function Information({state, setState}) {
         <TimeText>-</TimeText>
       </TotalTime>
 
-      <InfoContainer
-        style={{
-          display: state !== 'ready' ? 'flex' : 'none',
-        }}>
-        {[...Array(4)].map((_, index) => (
+      <InfoContainer style={{display: state !== 'ready' ? 'flex' : 'none'}}>
+        {infoItems.map((item, index) => (
           <TextContainer key={index}>
-            <DescriptionText>{infoFeature.text[index]}</DescriptionText>
+            <DescriptionText>{item.text}</DescriptionText>
             <ValueText>
-              {infoFeature.value[index]}
-              {infoFeature.unit[index]}
+              {item.value}
+              {item.unit}
             </ValueText>
           </TextContainer>
         ))}
@@ -68,26 +88,9 @@ export default function Information({state, setState}) {
       {/* 시작버튼 눌렀을 떄 다음 산을 등산하시겠습니까? 컴포넌트 뜨기 */}
       {/* 하산 완료 버튼 눌렀을 때 하산을 종료하시겠습니까? 컴포넌트 뜨기*/}
       <ButtonsContainer>
-        {[...Array(4)].map((_, index) =>
-          index % 2 ? (
-            <GreenButton
-              key={index}
-              show={state === buttonFeature.display[index]}
-              onPress={() => onStateChange(buttonFeature.onClick[index])}>
-              {index < 3 ? buttonFeature.icon[index] : ''}
-              <GreenButtonText>{buttonFeature.text[index]}</GreenButtonText>
-            </GreenButton>
-          ) : (
-            <WhiteButton
-              key={index}
-              show={state === buttonFeature.display[index]}
-              isMargin={index === 2}
-              onPress={() => onStateChange(buttonFeature.onClick[index])}>
-              {index < 3 ? buttonFeature.icon[index] : ''}
-              <WhiteButtonText>{buttonFeature.text[index]}</WhiteButtonText>
-            </WhiteButton>
-          ),
-        )}
+        {state === 'paused'
+          ? buttonStates.paused.map((btn, i) => renderButton(btn, i))
+          : renderButton(buttonStates[state], 0)}
       </ButtonsContainer>
     </Container>
   );
