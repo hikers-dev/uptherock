@@ -14,12 +14,18 @@ export default function AdvertiseBox() {
     ],
     urls: [],
   };
+
+  const [height, setHeight] = useState(0);
   const [curPage, setCurPage] = useState(1);
 
   const onIndexChanged = index => setCurPage(index + 1);
 
+  const onLayout = e => {
+    setHeight(e.nativeEvent.layout.width / 3);
+  };
+
   return (
-    <Container>
+    <Container onLayout={onLayout} style={{height: height}}>
       <Pages>
         <CurPage>{curPage}</CurPage>
         <PageText>/ {advertises.images.length}</PageText>
@@ -47,7 +53,7 @@ const Container = styled.View`
   /* width: 343px; */
   position: relative;
   width: 100%;
-  height: 119px;
+  /* height: ${height}; */
   flex-shrink: 0;
   flex-direction: row;
 
