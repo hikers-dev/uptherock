@@ -2,7 +2,7 @@ import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
-import {Icons} from '../../assets/svg';
+import Icons from '../../assets/svg';
 
 import Location from './Location';
 

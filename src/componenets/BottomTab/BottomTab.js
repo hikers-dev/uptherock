@@ -8,7 +8,7 @@ import NavigationPage from '../../pages/Navigation';
 import UpTheRockPage from '../../pages/UpTheRock';
 import ProfilePage from '../../pages/Profile';
 
-import {Icons} from '../../assets/svg';
+import Icons from '../../assets/svg';
 
 const Tabs = createBottomTabNavigator({
   screens: {

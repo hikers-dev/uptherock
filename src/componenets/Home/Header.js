@@ -3,7 +3,7 @@ import styled from 'styled-components/native';
 import {Text7Bold} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 
-import {Icons} from '../../assets/svg';
+import Icons from '../../assets/svg';
 
 export default function Header() {
   return (

@@ -2,7 +2,7 @@ import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
-import {Icons} from '../../assets/svg';
+import Icons from '../../assets/svg';
 
 export default function MapButtons() {
   const onPhoto = () => console.log('촬영');

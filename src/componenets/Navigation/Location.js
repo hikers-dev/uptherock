@@ -2,7 +2,7 @@ import {styled} from 'styled-components';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
-import {Icons} from '../../assets/svg';
+import Icons from '../../assets/svg';
 
 export default function Location({state}) {
   return (
