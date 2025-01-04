@@ -8,13 +8,7 @@ import NavigationPage from '../../pages/Navigation';
 import UpTheRockPage from '../../pages/UpTheRock';
 import ProfilePage from '../../pages/Profile';
 
-import {
-  TabHistoryIcon,
-  TabHomeIcon,
-  TabNavigationIcon,
-  TabProfileIcon,
-  TabUpTheRockIcon,
-} from '../../assets/svg/BottomTab';
+import {Icons} from '../../assets/svg';
 
 const Tabs = createBottomTabNavigator({
   screens: {
@@ -23,40 +17,43 @@ const Tabs = createBottomTabNavigator({
       options: {
         tabBarLabel: '홈',
         // tabBarBadge: 4,
-        tabBarIcon: ({focused}) => <TabHomeIcon focused={focused} />,
+        tabBarIcon: ({focused}) => <Icons.TabHomeIcon focused={focused} />,
       },
     },
     History: {
       screen: HistoryPage,
       options: {
         tabBarLabel: '기록',
-        tabBarIcon: ({focused}) => <TabHistoryIcon focused={focused} />,
+        tabBarIcon: ({focused}) => <Icons.TabHistoryIcon focused={focused} />,
       },
     },
     Navigation: {
       screen: NavigationPage,
       options: {
         tabBarLabel: '등산하기',
-        tabBarIcon: ({focused}) => <TabNavigationIcon focused={focused} />,
+        tabBarIcon: ({focused}) => (
+          <Icons.TabNavigationIcon focused={focused} />
+        ),
       },
     },
     UpTheRock: {
       screen: UpTheRockPage,
       options: {
         tabBarLabel: '오르락월드',
-        tabBarIcon: ({focused}) => <TabUpTheRockIcon focused={focused} />,
+        tabBarIcon: ({focused}) => <Icons.TabUpTheRockIcon focused={focused} />,
       },
     },
     Profile: {
       screen: ProfilePage,
       options: {
         tabBarLabel: '마이페이지',
-        tabBarIcon: ({focused}) => <TabProfileIcon focused={focused} />,
+        tabBarIcon: ({focused}) => <Icons.TabProfileIcon focused={focused} />,
       },
     },
   },
   screenOptions: {
-    tabBarActiveTintColor: '#5AC563',
+    tabBarActiveTintColor: GlobalColor.Main.main,
+    tabBarInactiveTintColor: GlobalColor.GrayScale[50],
     tabBarLabelStyle: {
       fontSize: 12,
       fontWeight: 400,

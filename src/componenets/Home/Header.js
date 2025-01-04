@@ -3,7 +3,7 @@ import styled from 'styled-components/native';
 import {Text7Bold} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 
-import {NotificationIcon, SettingsIcon} from '../../assets/svg/Home';
+import {Icons} from '../../assets/svg';
 
 export default function Header() {
   return (
@@ -15,10 +15,10 @@ export default function Header() {
       <ButtonsContainer>
         <ProfileButton onPress={() => console.log('profile')}></ProfileButton>
         <NotificationButton onPress={() => console.log('notification')}>
-          <NotificationIcon />
+          <Icons.NotificationIcon />
         </NotificationButton>
         <SettingsButton onPress={() => console.log('settings')}>
-          <SettingsIcon />
+          <Icons.SettingsIcon />
         </SettingsButton>
       </ButtonsContainer>
     </Container>

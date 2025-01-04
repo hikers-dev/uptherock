@@ -1,13 +1,13 @@
 import {styled} from 'styled-components';
 
 import GlobalColor from '../../GlobalColor';
-import {CourseLocationIcon} from '../../assets/svg/Navigation';
 import {Text5Medium} from '../FontText';
+import {Icons} from '../../assets/svg';
 
 export default function Location({state}) {
   return (
     <Container style={{display: state !== 'ready' ? 'flex' : 'none'}}>
-      <CourseLocationIcon />
+      <Icons.CourseLocationIcon />
       <CustomText>location</CustomText>
     </Container>
   );

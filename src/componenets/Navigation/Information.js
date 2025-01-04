@@ -1,29 +1,29 @@
 import styled from 'styled-components/native';
 
-import Location from './Location';
-
-import {Text5Medium, Text7Bold} from '../FontText';
 import GlobalColor from '../../GlobalColor';
-import {StartIcon, PauseIcon} from '../../assets/svg/Navigation';
+import {Text5Medium, Text7Bold} from '../FontText';
+import {Icons} from '../../assets/svg';
+
+import Location from './Location';
 
 export default function Information({state, setState}) {
   const buttonStates = {
     ready: {
       text: '시작',
-      icon: <StartIcon />,
+      icon: <Icons.StartIcon />,
       onClick: () => setState('start'),
       type: 'white',
     },
     start: {
       text: '정지',
-      icon: <PauseIcon />,
+      icon: <Icons.PauseIcon />,
       onClick: () => setState('paused'),
       type: 'green',
     },
     paused: [
       {
         text: '재개',
-        icon: <StartIcon />,
+        icon: <Icons.StartIcon />,
         onClick: () => setState('start'),
         type: 'white',
       },

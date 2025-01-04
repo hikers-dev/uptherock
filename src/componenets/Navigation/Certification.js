@@ -3,7 +3,7 @@ import styled from 'styled-components/native';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
 
-import {CertificationIcon, PhotoIcon} from '../../assets/svg/Navigation';
+import {Icons} from '../../assets/svg';
 
 export default function Certification({state}) {
   return (
@@ -12,7 +12,7 @@ export default function Certification({state}) {
         display: state !== 'ready' ? 'inline-flex' : 'none',
         backgroundColor: 0 ? GlobalColor.Main.main : GlobalColor.GrayScale[50],
       }}>
-      <CertificationIcon />
+      <Icons.CertificationIcon />
       <ButtonText>완등 미인증</ButtonText>
     </Container>
   );

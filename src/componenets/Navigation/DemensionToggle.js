@@ -1,7 +1,7 @@
-import {Touchable} from 'react-native';
 import styled from 'styled-components/native';
-import {Text5Medium, Text7Bold} from '../FontText';
+
 import GlobalColor from '../../GlobalColor';
+import {Text7Bold} from '../FontText';
 
 export default function DemensionToggle() {
   const onToggle = () => {

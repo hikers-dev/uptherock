@@ -1,13 +1,8 @@
-import {Pressable, Touchable, View} from 'react-native';
 import styled from 'styled-components/native';
-import {Text5Medium} from '../FontText';
-import GlobalColor from '../../GlobalColor';
 
-import {
-  LocationIcon,
-  PhotoIcon,
-  WeatherIcon,
-} from '../../assets/svg/Navigation';
+import GlobalColor from '../../GlobalColor';
+import {Text5Medium} from '../FontText';
+import {Icons} from '../../assets/svg';
 
 export default function MapButtons() {
   const onPhoto = () => console.log('촬영');
@@ -17,15 +12,15 @@ export default function MapButtons() {
   return (
     <Container>
       <PhotoButton onPress={onPhoto} android_disableSound={true}>
-        <PhotoIcon />
+        <Icons.PhotoIcon />
         <CustomText>촬영</CustomText>
       </PhotoButton>
       <WeatherButton onPress={onWeather} android_disableSound={true}>
-        <WeatherIcon />
+        <Icons.WeatherIcon />
         <CustomText>날씨</CustomText>
       </WeatherButton>
       <LocationButton onPress={onLocation} android_disableSound={true}>
-        <LocationIcon />
+        <Icons.LocationIcon />
         <CustomText>위치</CustomText>
       </LocationButton>
     </Container>
