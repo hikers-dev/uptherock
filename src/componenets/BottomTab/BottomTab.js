@@ -2,7 +2,7 @@ import * as React from 'react';
 import {createStaticNavigation} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
-import HomePage from '../../pages/Home';
+import HomeNavigator from '../../pages/Home/HomeNavigator';
 import HistoryPage from '../../pages/History';
 import NavigationPage from '../../pages/Navigation';
 import UpTheRockPage from '../../pages/UpTheRock';
@@ -12,8 +12,8 @@ import Icons from '../../assets/svg';
 
 const Tabs = createBottomTabNavigator({
   screens: {
-    Home: {
-      screen: HomePage,
+    HomeNavigator: {
+      screen: HomeNavigator,
       options: {
         tabBarLabel: '홈',
         // tabBarBadge: 4,
