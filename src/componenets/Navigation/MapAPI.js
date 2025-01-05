@@ -1,34 +1,22 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Dimensions} from 'react-native';
 import Mapbox from '@rnmapbox/maps';
+import styled from 'styled-components/native';
 
 Mapbox.setAccessToken(
   'sk.eyJ1IjoieWFob2hlaGUiLCJhIjoiY201YnlnanlvNGZzNTJrcjBkOWptNXRyMiJ9.8B0IXh-_cse8lR-PR0WgqQ',
 );
 
-const App = () => {
+export default function MapAPI() {
   return (
-    <View style={styles.page}>
-      <View style={styles.container}>
-        <Mapbox.MapView style={styles.map} />
-      </View>
-    </View>
+    <Container>
+      <Mapbox.MapView style={{flex: 1}} />
+    </Container>
   );
-};
+}
 
-export default App;
-
-const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  container: {
-    height: 300,
-    width: 300,
-  },
-  map: {
-    flex: 1,
-  },
-});
+const Container = styled.View`
+  position: absolute;
+  height: ${Dimensions.get('window').height}px;
+  width: ${Dimensions.get('window').width}px;
+`;
