@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
 import Certification from '../componenets/Navigation/Certification';
@@ -8,10 +9,14 @@ import Information from '../componenets/Navigation/Information';
 import MapAPI from '../componenets/Navigation/MapAPI';
 
 export default function Navigation() {
+  const insets = useSafeAreaInsets();
   const [state, setState] = useState('ready');
 
   return (
-    <Container>
+    <Container
+      style={{
+        paddingBottom: insets.bottom,
+      }}>
       <MapAPI />
 
       <Certification state={state} />
