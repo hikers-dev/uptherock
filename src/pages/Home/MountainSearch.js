@@ -1,0 +1,58 @@
+import {useState} from 'react';
+import styled from 'styled-components/native';
+import {useNavigation} from '@react-navigation/native';
+
+import Icons from '../../assets/svg';
+
+import SearchBox from '../../componenets/Search/SearchBox';
+import RecentSearch from '../../componenets/Search/RecentSearch';
+import SearchResult from '../../componenets/Search/SearchResult';
+
+// 애니메이션?
+// 검색하기 상자가 위로 스윽 올라가면서 화면이 자연스레 전환되는 애니메이션
+
+export default function MountainSearch() {
+  const navigation = useNavigation();
+  const [search, setSearch] = useState('');
+
+  return (
+    <Container>
+      <BackButtonContainer>
+        <BackButton onPress={() => navigation.goBack()}>
+          <Icons.SingleArrowIcon />
+        </BackButton>
+      </BackButtonContainer>
+
+      <ContentContainer>
+        <SearchBox search={search} setSearch={setSearch} />
+
+        {search ? <SearchResult /> : <RecentSearch setSearch={setSearch} />}
+      </ContentContainer>
+    </Container>
+  );
+}
+
+const Container = styled.View`
+  flex: 1;
+  display: flex;
+  background-color: ${GlobalColor.white};
+`;
+
+const BackButtonContainer = styled.View`
+  display: flex;
+  width: 375px;
+  padding: 12px 6px;
+`;
+
+const BackButton = styled.Pressable`
+  display: flex;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  justify-content: center;
+  align-items: center;
+`;
+
+const ContentContainer = styled.View`
+  margin: 0 16px;
+`;

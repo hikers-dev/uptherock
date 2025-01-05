@@ -4,11 +4,23 @@ import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 import {Text4Regular} from '../FontText';
 
-export default function SearchBox({justbutton = false}) {
+export default function SearchBox({
+  justbutton = false,
+  search = '',
+  setSearch = null,
+}) {
   return (
     <Container>
       <Icons.SearchPinIcon />
-      {justbutton ? <SearchText>산 검색하기</SearchText> : <SearchInput />}
+      {justbutton ? (
+        <SearchText>산 검색하기</SearchText>
+      ) : (
+        <SearchInput
+          autoFocus={!justbutton}
+          value={search}
+          onChangeText={text => setSearch(text)}
+        />
+      )}
     </Container>
   );
 }

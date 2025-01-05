@@ -1,7 +1,7 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
 import Home from './Home';
-import Search from '../Search';
+import Search from './MountainSearch';
 
 const RootStack = createNativeStackNavigator({
   screens: {

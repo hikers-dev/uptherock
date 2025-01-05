@@ -1,7 +1,7 @@
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import SearchBox from './SearchBox';
+import SearchBox from '../Search/SearchBox';
 import Filters from './Filters';
 
 export default function MapButtonsContainer() {
@@ -15,6 +15,7 @@ export default function MapButtonsContainer() {
         }}>
         <SearchBox justbutton={true} />
       </SearchButton>
+
       <Filters />
     </Container>
   );

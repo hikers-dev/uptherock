@@ -347,6 +347,22 @@ const Icons = {
       />
     </Svg>
   ),
+
+  SingleArrowIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={24}
+      height={24}
+      fill="none"
+      {...props}>
+      <Path
+        stroke="#011327"
+        strokeLinecap="round"
+        strokeWidth={2}
+        d="M15.75 20.25 8.25 12l7.5-8.25"
+      />
+    </Svg>
+  ),
 };
 
 export default Icons;
