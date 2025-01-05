@@ -65,6 +65,7 @@ const Tabs = createBottomTabNavigator({
     },
     headerShown: false,
   },
+  initialRouteName: 'HomeNavigator',
 });
 
 const Navigation = createStaticNavigation(Tabs);
