@@ -28,7 +28,7 @@ export default function Navigation() {
   );
 }
 
-const Container = styled.SafeAreaView`
+const Container = styled.View`
   display: flex;
   flex: 1;
 `;

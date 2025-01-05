@@ -1,11 +1,19 @@
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
 import HeaderContainer from '../../componenets/Home/HeaderContainer';
 import MapButtonsContainer from '../../componenets/Home/MapButtonsContainer';
 
 export default function Home() {
+  const insets = useSafeAreaInsets();
   return (
-    <Container>
+    <Container
+      style={{
+        paddingTop: insets.top,
+        paddingRight: insets.right,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+      }}>
       <HeaderContainer />
       <MapButtonsContainer />
 
@@ -14,7 +22,7 @@ export default function Home() {
   );
 }
 
-const Container = styled.SafeAreaView`
+const Container = styled.View`
   display: flex;
   flex: 1;
 `;

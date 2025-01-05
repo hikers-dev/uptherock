@@ -1,3 +1,4 @@
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
@@ -6,9 +7,12 @@ import {Text5Medium} from '../FontText';
 import Icons from '../../assets/svg';
 
 export default function Certification({state}) {
+  const insets = useSafeAreaInsets();
+
   return (
     <Container
       style={{
+        top: insets.top + 12,
         display: state !== 'ready' ? 'inline-flex' : 'none',
         backgroundColor: 0 ? GlobalColor.Main.main : GlobalColor.GrayScale[50],
       }}>
@@ -27,7 +31,6 @@ const Container = styled.View`
   align-items: center;
   gap: 6px;
   flex-direction: row;
-  top: 12px;
   left: 16px;
 
   border-radius: 4px;
