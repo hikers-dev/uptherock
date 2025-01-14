@@ -1,78 +1,13 @@
 import styled from 'styled-components/native';
 import LinearGradient from 'react-native-linear-gradient';
-import {Text5Medium, Text7Bold} from '../FontText';
+
 import GlobalColor from '../../GlobalColor';
-
-// Filter(테마) 마다 다르게 적용할 수 있게 값 가져와야하는데
-// 가져오는거 useContext사용하면 될 듯?
-// https://react.dev/reference/react/useContext
-// 좀 더 쉽고 빠르게하려면 props drilling 하면 되는데 코드가 좀 더러워짐
-
-/* FilterContext.js
-import {createContext, useState, useContext} from 'react';
-
-const FilterContext = createContext();
-
-export function FilterProvider({children}) {
-  const [selectedFilter, setSelectedFilter] = useState(null);
-
-  return (
-    <FilterContext.Provider value={{selectedFilter, setSelectedFilter}}>
-      {children}
-    </FilterContext.Provider>
-  );
-}
-
-export function useFilter() {
-  return useContext(FilterContext);
-}
-*/
-
-/* Home.js
-export default function Home() {
-  return (
-    <FilterProvider>
-      <HomeContent />
-    </FilterProvider>
-  );
-}
-
-function HomeContent() {
-  const insets = useSafeAreaInsets();
-  
-  return (
-    <Container style={{...}}>
-      <HeaderContainer />
-      <MapButtonsContainer />
-      <AlignBottom>
-        <ThemeAdBox />
-      </AlignBottom>
-    </Container>
-  );
-}
-*/
-
-/* Filters.js
-export default function Filters() {
-  const {selectedFilter, setSelectedFilter} = useFilter();
-  // ... 나머지 코드
-}
-*/
-
-/* ThemeAdBox.js
-export default function ThemeAdBox() {
-  const {selectedFilter} = useFilter();
-  
-  // selectedFilter 값에 따른 처리
-  return (
-    <Container>
-      // ...
-      </Container>
-    );
-  }
-*/
+import {Text5Medium, Text7Bold} from '../FontText';
+import {useHomeContext} from '../../context/HomeContext';
 
 export default function ThemeAdBox() {
+  const {selectedFilter} = useHomeContext();
+
   return (
     <Container>
       <CustomImage

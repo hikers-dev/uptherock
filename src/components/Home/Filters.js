@@ -4,10 +4,11 @@ import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text6SemiBold} from '../FontText';
+import {useHomeContext} from '../../context/HomeContext';
 import Icons from '../../assets/svg';
 
 export default function Filters() {
-  const [selectedFilter, setSelectedFilter] = useState(null);
+  const {selectedFilter, setSelectedFilter} = useHomeContext();
 
   const filters = [
     {text: '⛰낮은산', icon: null},
