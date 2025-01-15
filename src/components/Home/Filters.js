@@ -1,48 +1,13 @@
 import {useState} from 'react';
-import {Dimensions, Image} from 'react-native';
+import {Dimensions} from 'react-native';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text6SemiBold} from '../FontText';
 import {useHomeContext} from '../../context/HomeContext';
-import Icons from '../../assets/svg';
 
 export default function Filters() {
-  const {selectedFilter, setSelectedFilter} = useHomeContext();
-
-  const filters = [
-    {text: '⛰낮은산', icon: null},
-    {text: '🏔중간산', icon: null},
-    {text: '🗻높은산', icon: null},
-    {text: '🌋엄높산', icon: null},
-    {
-      text: '명산100',
-      icon: (
-        <Image
-          source={require('../../assets/filters/sanrimchung.png')}
-          style={{width: 14, height: 18.667}}
-        />
-      ),
-    },
-    {
-      text: '4 이상',
-      icon: props => <Icons.StarIcon {...props} />,
-    },
-    {text: '대중교통가능', icon: null},
-    {text: '겨울 설경', icon: null},
-    {
-      text: '가을 단풍',
-      icon: (
-        <Image
-          source={require('../../assets/filters/maple.png')}
-          style={{width: 19, height: 19}}
-        />
-      ),
-    },
-    {text: '봄 철쭉', icon: null},
-    {text: '여름 계곡', icon: null},
-    {text: '실시간인기', icon: null},
-  ];
+  const {selectedFilter, setSelectedFilter, filters} = useHomeContext();
 
   const onPress = index => {
     if (selectedFilter === index) {

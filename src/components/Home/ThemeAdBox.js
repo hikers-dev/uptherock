@@ -6,35 +6,37 @@ import {Text5Medium, Text7Bold} from '../FontText';
 import {useHomeContext} from '../../context/HomeContext';
 
 export default function ThemeAdBox() {
-  const {selectedFilter} = useHomeContext();
+  const {selectedFilter, filters} = useHomeContext();
 
   return (
-    <Container>
-      <CustomImage
-        source={require('../../assets/advertiseTest/theme-ad-img-winter.png')}
-      />
+    filters[selectedFilter]?.ad != null && (
+      <Container>
+        <CustomImage source={filters[selectedFilter].ad.image} />
 
-      <GradientContainer
-        start={{x: 0, y: 0}}
-        end={{x: 0, y: 1}}
-        locations={[0, 0.465, 1]}
-        colors={[
-          'rgba(0, 0, 0, 0)',
-          'rgba(0, 0, 0, 0.06)',
-          'rgba(0, 0, 0, 0.3)',
-        ]}>
-        <TextContainer>
-          <TEXT>눈 덮인 설산!</TEXT>
-          <TEXT>겨울철 등산로 BEST 10</TEXT>
-        </TextContainer>
-      </GradientContainer>
+        <GradientContainer
+          start={{x: 0, y: 0}}
+          end={{x: 0, y: 1}}
+          locations={[0, 0.465, 1]}
+          colors={[
+            'rgba(0, 0, 0, 0)',
+            'rgba(0, 0, 0, 0.06)',
+            'rgba(0, 0, 0, 0.3)',
+          ]}>
+          <TextContainer>
+            {filters[selectedFilter].ad.text.map((text, index) => (
+              <TEXT key={index}>{text}</TEXT>
+            ))}
+          </TextContainer>
+        </GradientContainer>
 
-      <BottunContainer>
-        <BUTTON onPress={() => console.log('관련 게시글 보러가기')}>
-          <ButtonText>관련 게시글 보러가기</ButtonText>
-        </BUTTON>
-      </BottunContainer>
-    </Container>
+        <BottunContainer>
+          <BUTTON
+            onPress={() => console.log(`${filters[selectedFilter].text}`)}>
+            <ButtonText>관련 게시글 보러가기</ButtonText>
+          </BUTTON>
+        </BottunContainer>
+      </Container>
+    )
   );
 }
 

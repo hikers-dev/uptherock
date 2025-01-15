@@ -1,11 +1,12 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
-import HeaderContainer from '../../componenets/Home/HeaderContainer';
-import MapButtonsContainer from '../../componenets/Home/MapButtonsContainer';
-import ThemeAdBox from '../../componenets/Home/ThemeAdBox';
+import HeaderContainer from '../../components/Home/HeaderContainer';
+import MapButtonsContainer from '../../components/Home/MapButtonsContainer';
+import ThemeAdBox from '../../components/Home/ThemeAdBox';
+import {HomeProvider} from '../../context/HomeContext';
 
-export default function Home() {
+function Home() {
   const insets = useSafeAreaInsets();
 
   return (
@@ -23,6 +24,14 @@ export default function Home() {
         <ThemeAdBox />
       </AlignBottom>
     </Container>
+  );
+}
+
+export default function Wrapper() {
+  return (
+    <HomeProvider>
+      <Home />
+    </HomeProvider>
   );
 }
 

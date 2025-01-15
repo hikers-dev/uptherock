@@ -2,11 +2,11 @@ import {useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
-import Certification from '../componenets/Navigation/Certification';
-import MapButtons from '../componenets/Navigation/MapButtons';
-import DimensionToggle from '../componenets/Navigation/DemensionToggle';
-import Information from '../componenets/Navigation/Information';
-import MapAPI from '../componenets/Navigation/MapAPI';
+import Certification from '../components/Navigation/Certification';
+import MapButtons from '../components/Navigation/MapButtons';
+import DimensionToggle from '../components/Navigation/DemensionToggle';
+import Information from '../components/Navigation/Information';
+import MapAPI from '../components/Navigation/MapAPI';
 
 export default function Navigation() {
   const insets = useSafeAreaInsets();

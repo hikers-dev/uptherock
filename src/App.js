@@ -1,6 +1,6 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {StatusBar} from 'react-native';
-import BottomTab from './componenets/BottomTab/BottomTab';
+import BottomTab from './navigators/BottomTab';
 
 export default function App() {
   return (

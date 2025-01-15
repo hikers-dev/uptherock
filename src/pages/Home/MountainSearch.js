@@ -4,9 +4,9 @@ import {useNavigation} from '@react-navigation/native';
 
 import Icons from '../../assets/svg';
 
-import SearchBox from '../../componenets/Search/SearchBox';
-import RecentSearch from '../../componenets/Search/RecentSearch';
-import SearchResult from '../../componenets/Search/SearchResult';
+import SearchBox from '../../components/Search/SearchBox';
+import RecentSearch from '../../components/Search/RecentSearch';
+import SearchResult from '../../components/Search/SearchResult';
 
 // 애니메이션?
 // 검색하기 상자가 위로 스윽 올라가면서 화면이 자연스레 전환되는 애니메이션

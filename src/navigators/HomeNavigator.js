@@ -1,9 +1,9 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import Home from './Home';
-import Search from './MountainSearch';
+import Home from '../pages/Home/Home';
+import Search from '../pages/Home/MountainSearch';
 
-const RootStack = createNativeStackNavigator({
+const HomeNavigator = createNativeStackNavigator({
   screens: {
     Home: {
       path: 'Home',
@@ -23,4 +23,4 @@ const RootStack = createNativeStackNavigator({
   initialRouteName: 'Home',
 });
 
-export default RootStack;
+export default HomeNavigator;
