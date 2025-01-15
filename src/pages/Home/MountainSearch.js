@@ -24,9 +24,17 @@ export default function MountainSearch() {
       </BackButtonContainer>
 
       <ContentContainer>
-        <SearchBox search={search} setSearch={setSearch} />
+        <SearchBox
+          search={search}
+          setSearch={setSearch}
+          storageKey={'search-mountain'}
+        />
 
-        {search ? <SearchResult /> : <RecentSearch setSearch={setSearch} />}
+        {search ? (
+          <SearchResult search={search} />
+        ) : (
+          <RecentSearch setSearch={setSearch} storageKey={'search-mountain'} />
+        )}
       </ContentContainer>
     </Container>
   );

@@ -1,16 +1,26 @@
+import {useState, useEffect} from 'react';
 import styled from 'styled-components/native';
 
+import {getItemByObject} from '../../api/AsyncStorage';
 import GlobalColor from '../../GlobalColor';
 import {Text6SemiBold} from '../FontText';
 
-export default function RecentSearch({setSearch}) {
-  const recentSearch = ['봉황산', '원광산', '응봉산', '설악산'];
+export default function RecentSearch({setSearch, storageKey = ''}) {
+  const [recentSearch, setRecentSearch] = useState([]);
+
+  useEffect(() => {
+    const fetchRecentSearch = async () => {
+      const result = await getItemByObject(storageKey);
+      setRecentSearch(result);
+    };
+    fetchRecentSearch();
+  }, []);
 
   return (
     <Container>
       <TEXT>최근 검색어</TEXT>
       <RecentSearchContainer>
-        {recentSearch.map(item => (
+        {recentSearch.reverse().map(item => (
           <RecentSearchItem key={item} onPress={() => setSearch(item)}>
             <ItemText>{item}</ItemText>
           </RecentSearchItem>
