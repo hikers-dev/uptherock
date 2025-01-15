@@ -8,9 +8,9 @@ import Swiper from 'react-native-web-swiper';
 export default function AdvertiseBox() {
   const advertises = {
     images: [
-      <AdImage source={require('../../assets/test_images/advertise-1.png')} />,
-      <AdImage source={require('../../assets/test_images/advertise-2.png')} />,
-      <AdImage source={require('../../assets/test_images/advertise-3.png')} />,
+      <AdImage source={require('../../assets/test_images/home-ad-1.png')} />,
+      <AdImage source={require('../../assets/test_images/home-ad-2.png')} />,
+      <AdImage source={require('../../assets/test_images/home-ad-3.png')} />,
     ],
     urls: [],
   };
