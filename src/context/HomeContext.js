@@ -37,7 +37,7 @@ const createFilters = () => [
   filterItemCreator('대중교통가능'),
   filterItemCreator('겨울 설경', null, {
     text: ['눈 덮인 설산!', '겨울철 등산로'],
-    image: require('../assets/advertiseTest/theme-ad-img-winter.png'),
+    image: require('../assets/test_images/theme-ad-img-winter.png'),
   }),
   filterItemCreator(
     '가을 단풍',
