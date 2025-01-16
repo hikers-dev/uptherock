@@ -62,5 +62,7 @@ const BackButton = styled.Pressable`
 `;
 
 const ContentContainer = styled.View`
+  flex: 1;
+  display: flex;
   margin: 0 16px;
 `;
