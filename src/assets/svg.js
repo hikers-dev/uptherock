@@ -356,7 +356,7 @@ const Icons = {
       fill="none"
       {...props}>
       <Path
-        stroke="#011327"
+        stroke={props.color || GlobalColor.black}
         strokeLinecap="round"
         strokeWidth={2}
         d="M15.75 20.25 8.25 12l7.5-8.25"
