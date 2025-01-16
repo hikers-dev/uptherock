@@ -1,9 +1,12 @@
 import {useState} from 'react';
 import {FlatList} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text6SemiBold, Text7Bold} from '../FontText';
+import {SEARCH_MOUNTAIN} from '../../constants/StorageKeys';
+import {handleRecentSearch} from '../../api/AsyncStorage';
 
 const MOUNTAIN_DATA = [
   {
@@ -33,9 +36,13 @@ const MOUNTAIN_DATA = [
 ];
 
 const Item = ({item, height}) => {
-  // const navigation = useNavigation();
+  const navigation = useNavigation();
 
-  const onPress = () => console.log(`${item.name} onPress`);
+  const onPress = () => {
+    console.log(`${item.name} onPress`);
+    handleRecentSearch(SEARCH_MOUNTAIN, item.name);
+    navigation.navigate('Mountain', {mountainId: item.id});
+  };
 
   return (
     <ItemContainer onPress={onPress}>

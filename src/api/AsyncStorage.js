@@ -51,3 +51,18 @@ export const clear = async () => {
     console.error(e);
   }
 };
+
+export const handleRecentSearch = async (key, value) => {
+  // 검색 데이터 가져오기
+  const searchData = await getItemByObject(key);
+
+  // 중복 검색어 제거
+  if (searchData.includes(value)) {
+    searchData.splice(searchData.indexOf(value), 1);
+  }
+
+  // TODO: 최대 갯수 넘으면 최근 검색어 목록에서 가장 오래된 검색어 삭제
+
+  // 스토리지 저장
+  await setItemByObject(key, [value, ...searchData]);
+};

@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 
-import {setItemByObject, getItemByObject} from '../../api/AsyncStorage';
+import {handleRecentSearch} from '../../api/AsyncStorage';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 import {Text4Regular} from '../FontText';
@@ -12,18 +12,7 @@ export default function SearchBox({
   storageKey = '',
 }) {
   const handleSubmitEditing = async () => {
-    // 검색 데이터 가져오기
-    const searchData = await getItemByObject(storageKey);
-
-    // 중복 검색어 제거
-    if (searchData.includes(search)) {
-      searchData.splice(searchData.indexOf(search), 1);
-    }
-
-    // TODO: 최대 갯수 넘으면 최근 검색어 목록에서 가장 오래된 검색어 삭제
-
-    // 스토리지 저장
-    await setItemByObject(storageKey, [...searchData, search]);
+    handleRecentSearch(storageKey, search);
   };
 
   return (

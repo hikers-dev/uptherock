@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import {useNavigation} from '@react-navigation/native';
 
 import Icons from '../../assets/svg';
+import {SEARCH_MOUNTAIN} from '../../constants/StorageKeys';
 
 import SearchBox from '../../components/Search/SearchBox';
 import RecentSearch from '../../components/Search/RecentSearch';
@@ -27,13 +28,13 @@ export default function MountainSearch() {
         <SearchBox
           search={search}
           setSearch={setSearch}
-          storageKey={'search-mountain'}
+          storageKey={SEARCH_MOUNTAIN}
         />
 
         {search ? (
           <SearchResult search={search} />
         ) : (
-          <RecentSearch setSearch={setSearch} storageKey={'search-mountain'} />
+          <RecentSearch setSearch={setSearch} storageKey={SEARCH_MOUNTAIN} />
         )}
       </ContentContainer>
     </Container>

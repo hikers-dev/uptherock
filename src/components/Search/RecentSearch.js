@@ -20,7 +20,7 @@ export default function RecentSearch({setSearch, storageKey = ''}) {
     <Container>
       <TEXT>최근 검색어</TEXT>
       <RecentSearchContainer>
-        {recentSearch.reverse().map(item => (
+        {recentSearch.map(item => (
           <RecentSearchItem key={item} onPress={() => setSearch(item)}>
             <ItemText>{item}</ItemText>
           </RecentSearchItem>
