@@ -1,22 +1,37 @@
+import {useState, useEffect} from 'react';
+import {Animated, useAnimatedValue, Easing} from 'react-native';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text7Bold} from '../FontText';
 
+// TODO: 텍스트 색상 좀 더 자연스럽게 변경
+
 export default function DemensionToggle() {
-  const onToggle = () => {
-    console.log('MapToggle');
-  };
+  const [toggle, setToggle] = useState(false);
+  const slideAnim = useAnimatedValue(0);
+
+  useEffect(() => {
+    Animated.timing(slideAnim, {
+      toValue: toggle ? 1 : 0,
+      duration: 150,
+      easing: Easing.inOut(Easing.quad),
+      useNativeDriver: false,
+    }).start();
+  }, [toggle]);
+
+  const translateX = slideAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 80],
+  });
+
+  const onToggle = () => setToggle(!toggle);
 
   return (
     <Container onPress={onToggle}>
-      {/* 버튼을 눌렀을 때 활성화 된 게 옆으로 움직이게 */}
-      <TwoDButton>
-        <TowDText>2D 지도</TowDText>
-      </TwoDButton>
-      <ThreeDButton>
-        <ThreeDText>3D 지도</ThreeDText>
-      </ThreeDButton>
+      <ActiveButton style={{transform: [{translateX: translateX}]}} />
+      <TowDText toggle={toggle}>2D 지도</TowDText>
+      <ThreeDText toggle={toggle}>3D 지도</ThreeDText>
     </Container>
   );
 }
@@ -26,7 +41,8 @@ const Container = styled.Pressable`
   width: 168px;
   height: 40px;
   padding: 4px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-around;
   flex-shrink: 0;
   margin: 0 auto;
   flex-direction: row;
@@ -39,23 +55,14 @@ const Container = styled.Pressable`
   /* box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.04); */
 `;
 
-const CustomButton = styled.View`
-  display: flex;
-  padding: 0px 16px;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-  flex: 1 0 0;
-  align-self: stretch;
-  border-radius: 99px;
-`;
-
-const TwoDButton = styled(CustomButton)`
+const ActiveButton = styled(Animated.View)`
+  position: absolute;
+  left: 4px;
   background: ${GlobalColor.GrayScale[130]};
-`;
-
-const ThreeDButton = styled(CustomButton)`
-  background: ${GlobalColor.white};
+  display: flex;
+  width: 50%;
+  height: 100%;
+  border-radius: 99px;
 `;
 
 const CustomText = styled(Text7Bold)`
@@ -65,8 +72,10 @@ const CustomText = styled(Text7Bold)`
 `;
 
 const TowDText = styled(CustomText)`
-  color: ${GlobalColor.white};
+  color: ${props =>
+    props.toggle ? GlobalColor.GrayScale[60] : GlobalColor.white};
 `;
 const ThreeDText = styled(CustomText)`
-  color: ${GlobalColor.GrayScale[60]};
+  color: ${props =>
+    props.toggle ? GlobalColor.white : GlobalColor.GrayScale[60]};
 `;
