@@ -1,6 +1,7 @@
-import {useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
+
+import {NavigationProvider} from '../context/NavigationContext';
 
 import Certification from '../components/Navigation/Certification';
 import MapButtons from '../components/Navigation/MapButtons';
@@ -8,9 +9,8 @@ import DimensionToggle from '../components/Navigation/DemensionToggle';
 import Information from '../components/Navigation/Information';
 import MapAPI from '../components/Navigation/MapAPI';
 
-export default function Navigation() {
+function Navigation() {
   const insets = useSafeAreaInsets();
-  const [state, setState] = useState('ready');
 
   return (
     <Container
@@ -19,7 +19,7 @@ export default function Navigation() {
       }}>
       <MapAPI />
 
-      <Certification state={state} />
+      <Certification />
 
       <AlignBottom>
         <BottomContainer>
@@ -27,9 +27,17 @@ export default function Navigation() {
           <DimensionToggle />
         </BottomContainer>
 
-        <Information state={state} setState={setState} />
+        <Information />
       </AlignBottom>
     </Container>
+  );
+}
+
+export default function Wrapper() {
+  return (
+    <NavigationProvider>
+      <Navigation />
+    </NavigationProvider>
   );
 }
 

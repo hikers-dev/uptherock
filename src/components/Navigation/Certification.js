@@ -3,10 +3,11 @@ import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
-
+import {useNavigationContext} from '../../context/NavigationContext';
 import Icons from '../../assets/svg';
 
-export default function Certification({state}) {
+export default function Certification() {
+  const {state} = useNavigationContext();
   const insets = useSafeAreaInsets();
 
   return (

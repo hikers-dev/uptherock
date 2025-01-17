@@ -2,11 +2,14 @@ import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
+import {useNavigationContext} from '../../context/NavigationContext';
 import Icons from '../../assets/svg';
 
 import Location from './Location';
 
-export default function Information({state, setState}) {
+export default function Information() {
+  const {state, setState} = useNavigationContext();
+
   const buttonStates = {
     ready: {
       text: '시작',
