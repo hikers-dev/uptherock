@@ -5,6 +5,7 @@ import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
 import {useMapContext} from '../../context/MapContext';
 import Icons from '../../assets/svg';
+import {MapState} from '../../constants/Map';
 
 export default function Certification() {
   const {state} = useMapContext();
@@ -14,7 +15,7 @@ export default function Certification() {
     <Container
       style={{
         top: insets.top + 12,
-        display: state !== 'ready' ? 'inline-flex' : 'none',
+        display: state !== MapState.READY ? 'inline-flex' : 'none',
         backgroundColor: 0 ? GlobalColor.Main.main : GlobalColor.GrayScale[50],
       }}>
       <Icons.CertificationIcon />

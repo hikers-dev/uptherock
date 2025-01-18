@@ -3,6 +3,7 @@ import styled, {css} from 'styled-components/native';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
 import {useMapContext} from '../../context/MapContext';
+import {MapState} from '../../constants/Map';
 import Icons from '../../assets/svg';
 import GreenBoxModalHandler from './GreenBoxModalHandler';
 
@@ -13,23 +14,23 @@ export default function Information() {
   const {state, setState} = useMapContext();
 
   const buttonStates = {
-    ready: {
+    [MapState.READY]: {
       text: '시작',
       icon: <Icons.StartIcon />,
-      onClick: () => setState('start'),
+      onClick: () => setState(MapState.START),
       type: 'white',
     },
-    start: {
+    [MapState.START]: {
       text: '정지',
       icon: <Icons.PauseIcon />,
-      onClick: () => setState('paused'),
+      onClick: () => setState(MapState.PAUSED),
       type: 'green',
     },
-    paused: [
+    [MapState.PAUSED]: [
       {
         text: '재개',
         icon: <Icons.StartIcon />,
-        onClick: () => setState('start'),
+        onClick: () => setState(MapState.START),
         type: 'white',
       },
       {
@@ -79,7 +80,8 @@ export default function Information() {
         <TimeText>-</TimeText>
       </TotalTime>
 
-      <InfoContainer style={{display: state !== 'ready' ? 'flex' : 'none'}}>
+      <InfoContainer
+        style={{display: state !== MapState.READY ? 'flex' : 'none'}}>
         {infoItems.map((item, index) => (
           <TextContainer key={index}>
             <DescriptionText>{item.text}</DescriptionText>
@@ -94,7 +96,7 @@ export default function Information() {
       {/* 시작버튼 눌렀을 떄 다음 산을 등산하시겠습니까? 컴포넌트 뜨기 */}
       {/* 하산 완료 버튼 눌렀을 때 하산을 종료하시겠습니까? 컴포넌트 뜨기*/}
       <ButtonsContainer>
-        {state === 'paused'
+        {state === MapState.PAUSED
           ? buttonStates.paused.map((btn, i) => renderButton(btn, i))
           : renderButton(buttonStates[state], 0)}
       </ButtonsContainer>
