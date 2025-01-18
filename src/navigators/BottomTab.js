@@ -4,7 +4,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
 import HomeNavigator from './HomeNavigator';
 import HistoryPage from '../pages/History';
-import NavigationPage from '../pages/Navigation';
+import NavigationPage from './MapNavigator';
 import UpTheRockPage from '../pages/UpTheRock';
 import ProfilePage from '../pages/Profile';
 

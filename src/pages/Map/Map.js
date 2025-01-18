@@ -1,13 +1,14 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
-import {NavigationProvider} from '../context/NavigationContext';
+import {NavigationProvider} from '../../context/NavigationContext';
 
-import Certification from '../components/Navigation/Certification';
-import MapButtons from '../components/Navigation/MapButtons';
-import DimensionToggle from '../components/Navigation/DemensionToggle';
-import Information from '../components/Navigation/Information';
-import MapAPI from '../components/Navigation/MapAPI';
+import Certification from '../../components/Map/Certification';
+import MapButtons from '../../components/Map/MapButtons';
+import DimensionToggle from '../../components/Map/DemensionToggle';
+import Information from '../../components/Map/Information';
+import MapAPI from '../../components/Map/MapAPI';
+import GreenBoxModal from '../../components/Map/GreenBoxModal';
 
 function Navigation() {
   const insets = useSafeAreaInsets();
@@ -29,6 +30,8 @@ function Navigation() {
 
         <Information />
       </AlignBottom>
+
+      <GreenBoxModal head={'Test'}></GreenBoxModal>
     </Container>
   );
 }
