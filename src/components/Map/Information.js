@@ -1,14 +1,16 @@
-import styled from 'styled-components/native';
+import styled, {css} from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
-import {useNavigationContext} from '../../context/NavigationContext';
+import {useMapContext} from '../../context/MapContext';
 import Icons from '../../assets/svg';
+import GreenBoxModalHandler from './GreenBoxModalHandler';
 
 import Location from './Location';
+import {GreenButton, WhiteButton} from '../Buttons';
 
 export default function Information() {
-  const {state, setState} = useNavigationContext();
+  const {state, setState} = useMapContext();
 
   const buttonStates = {
     ready: {
@@ -50,18 +52,19 @@ export default function Information() {
   ];
 
   const renderButton = (buttonConfig, key) => {
-    const Button = buttonConfig.type === 'green' ? GreenButton : WhiteButton;
-    const TextComponent =
-      buttonConfig.type === 'green' ? GreenButtonText : WhiteButtonText;
+    const Button =
+      buttonConfig.type === 'green' ? CustomGreenButton : CustomWhiteButton;
 
     return (
       <Button
         key={key}
         show={true}
         isMargin={buttonConfig.text === '재개'}
-        onPress={buttonConfig.onClick}>
-        {buttonConfig.icon}
-        <TextComponent>{buttonConfig.text}</TextComponent>
+        onPress={buttonConfig.onClick}
+        icon={buttonConfig.icon}
+        weight={7}
+        size={16}>
+        {buttonConfig.text}
       </Button>
     );
   };
@@ -111,9 +114,6 @@ const Container = styled.View`
 
   border-radius: 20px 20px 0px 0px;
   background: ${GlobalColor.white};
-
-  /* box-shadow */
-  /* box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.04); */
 `;
 
 const TotalTime = styled.View`
@@ -148,39 +148,18 @@ const ButtonsContainer = styled.View`
   flex-direction: row;
 `;
 
-const CustomButton = styled.Pressable`
+const CustomButton = css`
   flex: 1;
   height: 48px;
-  padding: 0px 8px;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  align-self: stretch;
-  flex-direction: row;
-
-  border-radius: 8px;
-
   display: ${props => (props.show ? 'flex' : 'none')};
 `;
-const WhiteButton = styled(CustomButton)`
-  border: 1px solid ${GlobalColor.Main.main};
-  background-color: ${GlobalColor.white};
+const CustomWhiteButton = styled(WhiteButton)`
+  ${CustomButton}
   margin-right: ${props => (props.isMargin ? '29px' : '')};
 `;
-const GreenButton = styled(CustomButton)`
-  border: none;
+const CustomGreenButton = styled(GreenButton)`
+  ${CustomButton}
   background: ${GlobalColor.Main.main};
-`;
-
-const ButtonText = styled(Text7Bold)`
-  text-align: center;
-  font-size: 16px;
-`;
-const WhiteButtonText = styled(ButtonText)`
-  color: ${GlobalColor.Main.main};
-`;
-const GreenButtonText = styled(ButtonText)`
-  color: ${GlobalColor.white};
 `;
 
 const DescriptionText = styled(Text5Medium)`
