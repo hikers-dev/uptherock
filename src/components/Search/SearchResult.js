@@ -4,6 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
+import {HomeScreen} from '../../constants/ScreenNames';
 import {Text5Medium, Text6SemiBold, Text7Bold} from '../FontText';
 import {SEARCH_MOUNTAIN} from '../../constants/StorageKeys';
 import {handleRecentSearch} from '../../api/AsyncStorage';
@@ -41,7 +42,7 @@ const Item = ({item, height}) => {
   const onPress = () => {
     console.log(`${item.name} onPress`);
     handleRecentSearch(SEARCH_MOUNTAIN, item.name);
-    navigation.navigate('Mountain', {mountainId: item.id});
+    navigation.navigate(HomeScreen.MOUNTAIN, {mountainId: item.id});
   };
 
   return (

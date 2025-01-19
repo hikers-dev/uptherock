@@ -1,6 +1,8 @@
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
+import {HomeScreen} from '../../constants/ScreenNames';
+
 import SearchBox from '../Search/SearchBox';
 import Filters from './Filters';
 
@@ -11,7 +13,7 @@ export default function MapButtonsContainer() {
     <Container>
       <SearchButton
         onPress={() => {
-          navigation.navigate('Search');
+          navigation.navigate(HomeScreen.SEARCH);
         }}>
         <SearchBox justbutton={true} />
       </SearchButton>

@@ -1,28 +1,27 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
+import {HomeScreen} from '../constants/ScreenNames';
+
 import Home from '../pages/Home/Home';
 import Search from '../pages/Home/MountainSearch';
 import Mountain from '../pages/Home/Mountain';
 
 const HomeNavigator = createNativeStackNavigator({
   screens: {
-    Home: {
-      path: 'Home',
+    [HomeScreen.HOME]: {
       screen: Home,
     },
-    Search: {
-      path: 'Search',
+    [HomeScreen.SEARCH]: {
       screen: Search,
     },
-    Mountain: {
-      path: 'Mountain',
+    [HomeScreen.MOUNTAIN]: {
       screen: Mountain,
     },
   },
   screenOptions: {
     headerShown: false,
   },
-  initialRouteName: 'Home',
+  initialRouteName: HomeScreen.HOME,
 });
 
 export default HomeNavigator;
