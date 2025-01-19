@@ -8,6 +8,7 @@ import MapButtons from '../../components/Map/MapButtons';
 import DimensionToggle from '../../components/Map/DemensionToggle';
 import Information from '../../components/Map/Information';
 import MapAPI from '../../components/Map/MapAPI';
+import ModalStateHandler from '../../components/Map/ModalStateHandler';
 
 function Map() {
   const insets = useSafeAreaInsets();
@@ -29,6 +30,8 @@ function Map() {
 
         <Information />
       </AlignBottom>
+
+      <ModalStateHandler />
     </Container>
   );
 }

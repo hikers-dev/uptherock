@@ -1,19 +1,24 @@
 import styled, {css} from 'styled-components/native';
 
+import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
 import {useMapContext} from '../../context/MapContext';
-import {MapState} from '../../constants/Map';
-import Icons from '../../assets/svg';
-import GreenBoxModalHandler from './GreenBoxModalHandler';
-
-import Location from './Location';
+import {MapState, ModalState} from '../../constants/Map';
 import {GreenButton, WhiteButton} from '../Buttons';
 
+import Location from './Location';
+
 export default function Information() {
-  const {state, setState} = useMapContext();
+  const {state, setState, setModalState} = useMapContext();
 
   const buttonStates = {
+    [MapState.IDLE]: {
+      text: '시작',
+      icon: <Icons.StartIcon />,
+      onClick: () => setModalState(ModalState.SELECT),
+      type: 'white',
+    },
     [MapState.READY]: {
       text: '시작',
       icon: <Icons.StartIcon />,
@@ -36,9 +41,7 @@ export default function Information() {
       {
         text: '하산 완료',
         icon: null,
-        onClick: () => {
-          /* setState('complete') */
-        },
+        onClick: () => setModalState(ModalState.COMPLETE),
         type: 'green',
       },
     ],
@@ -74,14 +77,22 @@ export default function Information() {
     <Container>
       <Location state={state} />
 
-      <TotalTime>
-        <DescriptionText>총 시간</DescriptionText>
-        {/* 시간 정보 불러오는 기능 넣기. */}
-        <TimeText>-</TimeText>
-      </TotalTime>
+      <TimeContainer>
+        <TotalTime>
+          <DescriptionText>총 시간</DescriptionText>
+          {/* 시간 정보 불러오는 기능 넣기. */}
+          <TimeText>-</TimeText>
+        </TotalTime>
+        {state !== MapState.IDLE && (
+          <RestTime>
+            <RestTimeText>휴식 시간</RestTimeText>
+            <RestTimeValue>-</RestTimeValue>
+          </RestTime>
+        )}
+      </TimeContainer>
 
       <InfoContainer
-        style={{display: state !== MapState.READY ? 'flex' : 'none'}}>
+        style={{display: state !== MapState.IDLE ? 'flex' : 'none'}}>
         {infoItems.map((item, index) => (
           <TextContainer key={index}>
             <DescriptionText>{item.text}</DescriptionText>
@@ -93,8 +104,6 @@ export default function Information() {
         ))}
       </InfoContainer>
 
-      {/* 시작버튼 눌렀을 떄 다음 산을 등산하시겠습니까? 컴포넌트 뜨기 */}
-      {/* 하산 완료 버튼 눌렀을 때 하산을 종료하시겠습니까? 컴포넌트 뜨기*/}
       <ButtonsContainer>
         {state === MapState.PAUSED
           ? buttonStates.paused.map((btn, i) => renderButton(btn, i))
@@ -118,12 +127,39 @@ const Container = styled.View`
   background: ${GlobalColor.white};
 `;
 
+const TimeContainer = styled.View`
+  width: 100%;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+`;
+
 const TotalTime = styled.View`
   display: flex;
   padding: 0px 20px;
   flex-direction: column;
   align-items: center;
   gap: 5px;
+`;
+
+const RestTime = styled.View`
+  position: absolute;
+  right: 39px;
+  bottom: 4px; // 숫자 아래쪽으로 맞춤정렬
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+`;
+const RestTimeText = styled(Text5Medium)`
+  color: ${GlobalColor.GrayScale[50]};
+  font-size: 9px;
+  letter-spacing: -0.112px;
+`;
+const RestTimeValue = styled(Text7Bold)`
+  color: ${GlobalColor.GrayScale[100]};
+  font-size: 13px;
+  letter-spacing: -0.162px;
 `;
 
 const InfoContainer = styled.View`

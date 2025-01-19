@@ -1,14 +1,18 @@
 import {styled} from 'styled-components';
 
+import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
-import Icons from '../../assets/svg';
+import {useMapContext} from '../../context/MapContext';
+import {MapState} from '../../constants/Map';
 
 export default function Location({state}) {
+  const {location} = useMapContext();
+
   return (
-    <Container style={{display: state !== 'ready' ? 'flex' : 'none'}}>
+    <Container style={{display: state !== MapState.IDLE ? 'flex' : 'none'}}>
       <Icons.CourseLocationIcon />
-      <CustomText>location</CustomText>
+      <CustomText>{location}</CustomText>
     </Container>
   );
 }

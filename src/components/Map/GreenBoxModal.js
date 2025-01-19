@@ -3,13 +3,16 @@ import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
+import {useMapContext} from '../../context/MapContext';
+import {MapState, ModalState} from '../../constants/Map';
 
 export default function GreenBoxModal({head, children}) {
+  const {setState, setModalState} = useMapContext();
   const [modalVisible, setModalVisible] = useState(true);
 
   return (
-    <Container transparent={true} visible={modalVisible}>
-      <BackGround onPress={() => setModalVisible(false)}>
+    <Container transparent={true}>
+      <BackGround onPress={() => setModalState(ModalState.NULL)}>
         <GreenBox>
           <HeadText>{head}</HeadText>
           {children}
@@ -35,10 +38,11 @@ const GreenBox = styled.Pressable`
   border-radius: 16px;
   border: 1px solid ${GlobalColor.Main.main};
   background: ${GlobalColor.white};
-  padding: 20px;
+  /* padding: 20px; */
 `;
 
 const HeadText = styled(Text5Medium)`
   color: ${GlobalColor.GrayScale[110]};
   font-size: 15px;
+  margin: 20px 0 10px 20px;
 `;

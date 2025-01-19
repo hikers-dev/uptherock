@@ -1,5 +1,13 @@
 import * as React from 'react';
-import Svg, {Path, G, Defs, ClipPath, Filter, Rect} from 'react-native-svg';
+import Svg, {
+  Path,
+  G,
+  Defs,
+  ClipPath,
+  Filter,
+  Rect,
+  Circle,
+} from 'react-native-svg';
 
 import GlobalColor from '../GlobalColor';
 
@@ -360,6 +368,22 @@ const Icons = {
         strokeLinecap="round"
         strokeWidth={2}
         d="M15.75 20.25 8.25 12l7.5-8.25"
+      />
+    </Svg>
+  ),
+
+  InformationIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={props.width}
+      height={props.height}
+      fill="none"
+      {...props}>
+      <Circle cx={7} cy={7} r={5.88} stroke="#96A0B5" strokeWidth={1.26} />
+      <Path
+        stroke="#96A0B5"
+        strokeWidth={1.26}
+        d="M7.192 6.125v3.938M7 3.938V5.25"
       />
     </Svg>
   ),

@@ -72,7 +72,7 @@ export const GreenButton = ({
   const TextComponent = CustomTextList[weight];
 
   return (
-    <ColoredGreen style={style} {...props}>
+    <ColoredGreen style={[{borderRadius: 8}, style]} {...props}>
       {icon}
       <TextComponent
         style={{
@@ -98,7 +98,7 @@ export const WhiteButton = ({
   const TextComponent = CustomTextList[weight];
 
   return (
-    <ColoredWhite style={style} {...props}>
+    <ColoredWhite style={[{borderRadius: 8}, style]} {...props}>
       {icon}
       <TextComponent
         style={{
@@ -112,13 +112,39 @@ export const WhiteButton = ({
   );
 };
 
+export const GrayButton = ({
+  style,
+  icon = null,
+  weight,
+  size,
+  letterSpacing = 0,
+  children,
+  ...props
+}) => {
+  const TextComponent = CustomTextList[weight];
+
+  return (
+    <ColoredGray style={[{borderRadius: 8}, style]} {...props}>
+      {icon}
+      <TextComponent
+        style={{
+          color: GlobalColor.white,
+          fontSize: size,
+          letterSpacing: letterSpacing,
+        }}>
+        {children}
+      </TextComponent>
+    </ColoredGray>
+  );
+};
+
 const CustomButton = styled.Pressable`
   justify-content: center;
   align-items: center;
   flex-direction: row;
   gap: 6px;
 
-  border-radius: 8px;
+  /* border-radius: 8px; */
 `;
 
 const ColoredGreen = styled(CustomButton)`
@@ -128,4 +154,8 @@ const ColoredGreen = styled(CustomButton)`
 const ColoredWhite = styled(CustomButton)`
   border: 1px solid ${GlobalColor.Main.main};
   background: ${GlobalColor.white};
+`;
+
+const ColoredGray = styled(CustomButton)`
+  background: ${GlobalColor.GrayScale[50]};
 `;
