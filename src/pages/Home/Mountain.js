@@ -1,3 +1,4 @@
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
@@ -6,20 +7,24 @@ import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text6SemiBold, Text7Bold} from '../../components/FontText';
 
 export default function Mountain({MountainId}) {
+  const insets = useSafeAreaInsets();
   const navigation = useNavigation();
 
   return (
-    <Container>
-      <BackButtonContainer>
+    <Container
+      style={{
+        paddingRight: insets.right,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+      }}>
+      <BackButtonContainer style={{paddingTop: insets.top}}>
         <BackButton onPress={() => navigation.goBack()}>
           <Icons.SingleArrowIcon color={GlobalColor.white} />
         </BackButton>
       </BackButtonContainer>
-
       <CustomImage
         source={require('../../assets/test_images/mountain-1.png')}
       />
-
       <ContentContainer>
         <HeadInfoContainer>
           <LocationContainer>
@@ -52,7 +57,6 @@ export default function Mountain({MountainId}) {
 
         <DetailInfoContainer></DetailInfoContainer>
       </ContentContainer>
-
       <준비중화면>
         <준비중상자>
           <준비중화면Text>산 정보 페이지는 준비중입니다.</준비중화면Text>

@@ -41,6 +41,7 @@ export default function ModalStateHandler() {
           </SelectFooter>
         </GreenBoxModal>
       );
+
     case ModalState.COMPLETE:
       const buttonStyle = {borderRadius: 6, width: 112.5, height: 36};
 
@@ -71,6 +72,7 @@ export default function ModalStateHandler() {
           </CompleteFooter>
         </GreenBoxModal>
       );
+
     default:
       break;
   }

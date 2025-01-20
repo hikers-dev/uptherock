@@ -28,6 +28,7 @@ export default function Header() {
 const Container = styled.View`
   display: flex;
   width: 100%;
+  padding: 12px 0;
   align-items: center;
   gap: 16px;
   justify-content: space-between;

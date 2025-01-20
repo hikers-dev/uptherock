@@ -7,7 +7,8 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar
         animated={true}
-        backgroundColor="white"
+        translucent={true}
+        backgroundColor="transparent"
         barStyle="dark-content"
       />
       <BottomTab />

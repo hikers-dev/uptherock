@@ -5,12 +5,15 @@ import {HomeScreen} from '../../constants/ScreenNames';
 
 import SearchBox from '../Search/SearchBox';
 import Filters from './Filters';
+import MapAPI from '../Map/MapAPI';
 
 export default function MapButtonsContainer() {
   const navigation = useNavigation();
 
   return (
     <Container>
+      <MapAPI />
+
       <SearchButton
         onPress={() => {
           navigation.navigate(HomeScreen.SEARCH);
@@ -24,7 +27,8 @@ export default function MapButtonsContainer() {
 }
 
 const Container = styled.View`
-  margin: 12px 16px;
+  margin: 0 16px;
+  padding-top: 12px;
   align-items: center;
 `;
 

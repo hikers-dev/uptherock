@@ -38,6 +38,7 @@ export default function Wrapper() {
 const Container = styled.View`
   display: flex;
   flex: 1;
+  background: ${GlobalColor.white};
 `;
 
 const AlignBottom = styled.View`

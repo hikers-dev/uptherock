@@ -1,17 +1,15 @@
-import {useState} from 'react';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
 import {useMapContext} from '../../context/MapContext';
-import {MapState, ModalState} from '../../constants/Map';
+import {ModalState} from '../../constants/Map';
 
 export default function GreenBoxModal({head, children}) {
-  const {setState, setModalState} = useMapContext();
-  const [modalVisible, setModalVisible] = useState(true);
+  const {setModalState} = useMapContext();
 
   return (
-    <Container transparent={true}>
+    <Container transparent={true} statusBarTranslucent={true}>
       <BackGround onPress={() => setModalState(ModalState.NULL)}>
         <GreenBox>
           <HeadText>{head}</HeadText>

@@ -16,8 +16,7 @@ export default function HeaderContainer() {
 
 const Container = styled.View`
   display: flex;
-  padding: 12px 16px;
+  padding: 0 16px;
+  padding-bottom: 16px;
   align-items: center;
-  gap: 16px;
-  background: ${GlobalColor.white};
 `;
