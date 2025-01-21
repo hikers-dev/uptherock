@@ -1,14 +1,13 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text6SemiBold, Text7Bold} from '../../components/FontText';
+import HeaderBox from '../../components/HeaderBox';
 
 export default function Mountain({MountainId}) {
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
 
   return (
     <Container
@@ -17,14 +16,15 @@ export default function Mountain({MountainId}) {
         paddingBottom: insets.bottom,
         paddingLeft: insets.left,
       }}>
-      <BackButtonContainer style={{paddingTop: insets.top}}>
-        <BackButton onPress={() => navigation.goBack()}>
-          <Icons.SingleArrowIcon color={GlobalColor.white} />
-        </BackButton>
-      </BackButtonContainer>
+      <HeaderBox
+        style={{position: 'absolute', zIndex: 100, paddingTop: insets.top}}
+        color={GlobalColor.white}
+      />
+
       <CustomImage
         source={require('../../assets/test_images/mountain-1.png')}
       />
+
       <ContentContainer>
         <HeadInfoContainer>
           <LocationContainer>
@@ -57,6 +57,7 @@ export default function Mountain({MountainId}) {
 
         <DetailInfoContainer></DetailInfoContainer>
       </ContentContainer>
+
       <준비중화면>
         <준비중상자>
           <준비중화면Text>산 정보 페이지는 준비중입니다.</준비중화면Text>
@@ -86,22 +87,6 @@ const 준비중화면Text = styled(Text7Bold)`
 `;
 
 const Container = styled.View``;
-
-const BackButtonContainer = styled.View`
-  z-index: 100;
-  position: absolute;
-  display: flex;
-  width: 375px;
-  padding: 12px 6px;
-`;
-const BackButton = styled.Pressable`
-  display: flex;
-  width: 36px;
-  height: 36px;
-  padding: 6px;
-  justify-content: center;
-  align-items: center;
-`;
 
 const CustomImage = styled.Image`
   /* position: absolute; */
