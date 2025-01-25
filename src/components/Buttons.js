@@ -11,6 +11,7 @@ import {
   Text8ExtraBold,
   Text9Black,
 } from './FontText';
+import Icons from '../assets/svg';
 
 const CustomTextList = [
   null,
@@ -135,6 +136,59 @@ export const GrayButton = ({
         {children}
       </TextComponent>
     </ColoredGray>
+  );
+};
+
+export const WhiteReviewButton = ({style, ...props}) => {
+  const Container = styled.View`
+    flex: 1;
+    align-items: center;
+  `;
+  const GetOPBubble = styled.View`
+    position: absolute;
+    align-items: center;
+    z-index: 100;
+    top: -20px;
+  `;
+  const TextContainer = styled(Text4Regular)`
+    display: flex;
+    padding: 6px 8px;
+    flex-direction: column;
+    align-items: center;
+
+    border-radius: 4px;
+    background: ${GlobalColor.GrayScale[130]};
+
+    color: ${GlobalColor.white};
+    font-size: 12px;
+    letter-spacing: -0.15px;
+  `;
+  const Tail = styled.View`
+    position: absolute;
+    z-index: 101;
+    bottom: -5px;
+    border-top-width: 6px;
+    border-top-color: ${GlobalColor.GrayScale[130]};
+    border-right-width: 5px;
+    border-right-color: transparent;
+    border-left-width: 5px;
+    border-left-color: transparent;
+  `;
+
+  return (
+    <Container>
+      <GetOPBubble>
+        <TextContainer>OP 획득!</TextContainer>
+        <Tail></Tail>
+      </GetOPBubble>
+      <WhiteButton
+        style={[{width: '100%'}, style]}
+        weight={7}
+        size={16}
+        {...props}>
+        상세리뷰 쓰기
+      </WhiteButton>
+    </Container>
   );
 };
 
