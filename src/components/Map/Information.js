@@ -1,4 +1,4 @@
-import styled, {css} from 'styled-components/native';
+import styled from 'styled-components/native';
 
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
@@ -56,15 +56,17 @@ export default function Information() {
   ];
 
   const renderButton = (buttonConfig, key) => {
-    const Button =
-      buttonConfig.type === 'green' ? CustomGreenButton : CustomWhiteButton;
+    const Button = buttonConfig.type === 'green' ? GreenButton : WhiteButton;
+    const buttonStyle = {
+      flex: 1,
+      height: 48,
+    };
 
     return (
       <Button
         key={key}
-        show={true}
-        isMargin={buttonConfig.text === '재개'}
         onPress={buttonConfig.onClick}
+        style={buttonStyle}
         icon={buttonConfig.icon}
         weight={7}
         size={16}>
@@ -184,20 +186,7 @@ const ButtonsContainer = styled.View`
   display: flex;
   justify-content: space-between;
   flex-direction: row;
-`;
-
-const CustomButton = css`
-  flex: 1;
-  height: 48px;
-  display: ${props => (props.show ? 'flex' : 'none')};
-`;
-const CustomWhiteButton = styled(WhiteButton)`
-  ${CustomButton}
-  margin-right: ${props => (props.isMargin ? '29px' : '')};
-`;
-const CustomGreenButton = styled(GreenButton)`
-  ${CustomButton}
-  background: ${GlobalColor.Main.main};
+  gap: 29px;
 `;
 
 const DescriptionText = styled(Text5Medium)`

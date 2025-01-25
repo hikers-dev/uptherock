@@ -345,12 +345,12 @@ const Icons = {
   StarIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
-      width={16}
-      height={16}
+      width={props.size}
+      height={props.size}
       fill="none"
       {...props}>
       <Path
-        fill={props.focused ? GlobalColor.white : GlobalColor.Main.main}
+        fill={props.color || GlobalColor.GrayScale[50]}
         d="M7.38 1.766a.66.66 0 0 1 1.24 0l1.352 3.401a.674.674 0 0 0 .566.43l3.51.295c.595.05.836.826.383 1.232l-2.674 2.397a.721.721 0 0 0-.217.695l.818 3.584c.138.607-.493 1.087-1.003.762l-3.005-1.92a.646.646 0 0 0-.7 0l-3.005 1.92c-.51.325-1.141-.155-1.003-.762l.818-3.584a.721.721 0 0 0-.217-.695L1.57 7.124c-.454-.406-.212-1.183.383-1.232l3.51-.295a.674.674 0 0 0 .566-.43l1.353-3.401Z"
       />
     </Svg>
@@ -375,8 +375,8 @@ const Icons = {
   InformationIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
-      width={props.width}
-      height={props.height}
+      width={props.width || 16}
+      height={props.height || 16}
       fill="none"
       {...props}>
       <Circle cx={7} cy={7} r={5.88} stroke="#96A0B5" strokeWidth={1.26} />
@@ -405,6 +405,27 @@ const Icons = {
       <Circle cx={6} cy={12} r={3} fill="#011327" />
       <Circle cx={18} cy={18} r={3} fill="#011327" />
       <Circle cx={18} cy={6} r={3} fill="#011327" />
+    </Svg>
+  ),
+
+  CheckCircleIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={40}
+      height={40}
+      fill="none"
+      {...props}>
+      <Path
+        fill="#5AC563"
+        d="M38.333 20c0 10.125-8.208 18.334-18.333 18.334C9.875 38.334 1.667 30.125 1.667 20S9.875 1.667 20 1.667c10.125 0 18.333 8.208 18.333 18.333Z"
+      />
+      <Path
+        stroke="#fff"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={3.333}
+        d="M28.333 15.833 17.5 26.666l-5-5"
+      />
     </Svg>
   ),
 };

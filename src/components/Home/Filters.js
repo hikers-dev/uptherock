@@ -25,7 +25,13 @@ export default function Filters() {
           onPress={() => onPress(index)}
           selected={selectedFilter === index}>
           {typeof icon === 'function'
-            ? icon({focused: selectedFilter === index})
+            ? icon({
+                size: 16,
+                color:
+                  selectedFilter === index
+                    ? GlobalColor.white
+                    : GlobalColor.Main.main,
+              })
             : icon}
           <FilterText selected={selectedFilter === index}>{text}</FilterText>
         </FilterButton>

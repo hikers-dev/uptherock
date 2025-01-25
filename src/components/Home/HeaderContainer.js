@@ -1,7 +1,5 @@
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../GlobalColor';
-
 import Header from './Header';
 import AdvertiseBox from './AdvertiseBox';
 
