@@ -279,29 +279,7 @@ const Icons = {
           x={18.998}
           y={-0.001}
           colorInterpolationFilters="sRGB"
-          filterUnits="userSpaceOnUse">
-          {/* <FeFlood floodOpacity={0} result="BackgroundImageFix" />
-          <FeColorMatrix
-            in="SourceAlpha"
-            result="hardAlpha"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-          />
-          <FeMorphology
-            in="SourceAlpha"
-            operator="dilate"
-            radius={1}
-            result="effect1_dropShadow_1_39517"
-          />
-          <FeOffset />
-          <FeComposite in2="hardAlpha" operator="out" />
-          <FeColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0" />
-          <FeBlend in2="BackgroundImageFix" result="effect1_dropShadow_1_39517" />
-          <FeBlend
-            in="SourceGraphic"
-            in2="effect1_dropShadow_1_39517"
-            result="shape"
-          /> */}
-        </Filter>
+          filterUnits="userSpaceOnUse"></Filter>
       </Defs>
     </Svg>
   ),
@@ -425,6 +403,81 @@ const Icons = {
         strokeLinejoin="round"
         strokeWidth={3.333}
         d="M28.333 15.833 17.5 26.666l-5-5"
+      />
+    </Svg>
+  ),
+
+  KakaoIcon: props => (
+    <Svg
+      width={21}
+      height={20}
+      viewBox="0 0 21 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M10.62 1.667c-4.294 0-8.12 3.088-8.12 6.897 0 2.368 1.48 4.457 3.734 5.699l-.949 3.618c-.084.32.267.575.536.39l4.156-2.866c.35.035.707.056.643.056 5.147 0 8.547-3.089 8.547-6.897 0-3.81-3.4-6.897-8.547-6.897"
+        fill="#011327"
+      />
+    </Svg>
+  ),
+
+  GoogleIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={20}
+      height={20}
+      viewBox="0 0 48 48"
+      {...props}>
+      <Path
+        fill="#FFC107"
+        d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917"
+      />
+      <Path
+        fill="#FF3D00"
+        d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691"
+      />
+      <Path
+        fill="#4CAF50"
+        d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.9 11.9 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44"
+      />
+      <Path
+        fill="#1976D2"
+        d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917"
+      />
+    </Svg>
+  ),
+
+  NaverIcon: props => (
+    <Svg
+      width={21}
+      height={20}
+      viewBox="0 0 21 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        d="m12.993 10.554-5.875-8.47H2.25v15.833h5.103V9.446l5.863 8.47h4.867V2.085h-5.09z"
+        fill="#2BC36F"
+      />
+    </Svg>
+  ),
+
+  XIcon: props => (
+    <Svg
+      width={20}
+      height={21}
+      viewBox="0 0 20 21"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M10 19.667a9.167 9.167 0 1 0 0-18.334 9.167 9.167 0 0 0 0 18.334m4.609-13.775a.625.625 0 0 1 0 .883L10.884 10.5l3.725 3.725a.625.625 0 0 1-.884.884L10 11.384l-3.725 3.725a.625.625 0 0 1-.884-.884L9.116 10.5 5.391 6.775a.625.625 0 1 1 .884-.883L10 9.616l3.725-3.724a.625.625 0 0 1 .884 0"
+        fill="#CCC"
       />
     </Svg>
   ),
