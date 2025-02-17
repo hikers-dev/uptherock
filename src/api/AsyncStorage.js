@@ -1,5 +1,30 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+/*
+ *
+ * * Get Usage
+ * const searchData = await getItemByObject(key);
+ *
+ * Using with Async Function Like This
+ * useEffect(() => {
+ *    const fetchSomething = async () => {
+ *      const result = await getItemByString("{storageKey}");
+ *      setValue(result);
+ *    };
+ *    fetchSomething();
+ *  }, []);
+ *
+ * // Object is Json
+ *
+ * * Set Usage
+ * await setItemByObject(key, [value, ...searchData]);
+ *
+ * * Value Should be String
+ * await setItemByObject(key, true); <= NO
+ * await setItemByObject(key, "true"); <= OK
+ *
+ */
+
 export const setItemByString = async (key, value) => {
   try {
     await AsyncStorage.setItem(key, value);
