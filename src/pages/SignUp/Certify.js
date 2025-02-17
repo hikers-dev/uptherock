@@ -90,7 +90,7 @@ export default function Certify() {
       <VerifiedScreen visible={verified} statusBarTranslucent={true}>
         <Background>
           <LottieView
-            source={require('../../assets/CheckAnimation.json')}
+            source={require('../../assets/animations/CheckAnimation.json')}
             style={{width: 100, height: 100}}
             autoPlay
             loop={false}
