@@ -34,7 +34,7 @@ export default function Complete() {
         />
       </MountainImg> */}
       <MountainImg onLayout={imgHeightSetting} style={{height: imgHeight}}>
-        <Icons.CheckCircleIcon />
+        <Icons.CheckCircleIcon size={40} />
 
         {/* <LittleGray /> */}
 

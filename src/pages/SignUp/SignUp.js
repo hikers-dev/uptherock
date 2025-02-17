@@ -47,10 +47,6 @@ export default function SignUpUI() {
             </Naver>
           </SNSButtons>
         </SNS>
-
-        <AlreadyHasAccount onPress={() => console.log('계정 확인하기')}>
-          <AHAText>이미 계정이 있나요?</AHAText>
-        </AlreadyHasAccount>
       </ButtonsContainer>
     </Container>
   );
@@ -69,8 +65,8 @@ const Center = styled.View`
   gap: 20px;
 `;
 const MainIcon = styled.Image`
-  width: 49.718px;
-  height: 48.843px;
+  width: 70px;
+  height: 70px;
 `;
 const MainText = styled(Text7Bold)`
   text-align: center;
@@ -80,7 +76,7 @@ const MainText = styled(Text7Bold)`
 `;
 
 const ButtonsContainer = styled.View`
-  padding: 0 16px;
+  padding: 10px 16px;
   align-items: center;
   gap: 16px;
 `;
@@ -119,13 +115,4 @@ const Google = styled(ButtonCommonStyle)`
 `;
 const Naver = styled(ButtonCommonStyle)`
   flex: 1;
-`;
-
-const AlreadyHasAccount = styled(ButtonCommonStyle)`
-  width: 100%;
-  margin-bottom: 20px;
-`;
-const AHAText = styled(Text7Bold)`
-  color: ${GlobalColor.GrayScale[100]};
-  font-size: 16px;
 `;

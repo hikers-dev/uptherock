@@ -1,22 +1,34 @@
 import {useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
+import RequestService from '../../api/DatabaseApiController';
+
+import {useSignUpContext} from '../../context/SignUpContext';
+import {SignUpScreen} from '../../constants/ScreenNames';
+import Icons from '../../assets/svg';
+import GlobalColor from '../../GlobalColor';
+import {Text4Regular} from '../../components/FontText';
+import {GrayButton} from '../../components/Buttons';
 
 import CommonFormat from '../../components/SignUp/CommonFormat';
-import {GrayButton} from '../../components/Buttons';
-import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
-import {Text4Regular} from '../../components/FontText';
 
 // TODO: 키패드가 numeric으로 잘 뜨는건지 확인 필요.
 
 export default function PhoneNumber() {
-  const [number, setNumber] = useState('');
+  const navigator = useNavigation();
+  const {phoneNumber, setPhoneNumber} = useSignUpContext();
+
   const [wrong, setWrong] = useState(false);
 
   const onPressHandler = () => {
-    if (/^(01[016789]{1})-?[0-9]{3,4}-?[0-9]{4}$/.test(number))
-      console.log('전화번호 저장하고 다음화면으로(번호 인증)');
-    else setWrong(true);
+    if (/^(01[016789]{1})-?[0-9]{3,4}-?[0-9]{4}$/.test(phoneNumber)) {
+      // 인증번호 메시지 전송
+      RequestService.sendSMSPost(phoneNumber.replace(/\-/g, ''))
+        .then(req => console.log(req.data.message))
+        .catch(err => console.log(err.response.data));
+
+      navigator.navigate(SignUpScreen.CERTIFY);
+    } else setWrong(true);
   };
 
   return (
@@ -25,18 +37,22 @@ export default function PhoneNumber() {
       subTitle={
         '허위/중복 가입을 막고, 악성 사용자를 제재하는 데 사용해요. 입력한 번호는 절대 공개되지 않아요.'
       }>
-      <InputContainer isInputted={number} isWorng={wrong}>
+      <InputContainer isInputted={phoneNumber} isWorng={wrong}>
         <GetNumber
           keyboardType="numeric"
           maxLength={13}
-          value={number
-            .replace(/[^0-9]/g, '')
-            .replace(/^(\d{0,3})(\d{0,3}|\d{4})(\d{0,4})$/g, '$1-$2-$3')
-            .replace(/(\-{1,2})$/g, '')}
-          onChangeText={text => setNumber(text)}
+          value={phoneNumber}
+          onChangeText={text =>
+            setPhoneNumber(
+              text
+                .replace(/[^0-9]/g, '')
+                .replace(/^(\d{0,3})(\d{0,3}|\d{4})(\d{0,4})$/g, '$1-$2-$3')
+                .replace(/(\-{1,2})$/g, ''),
+            )
+          }
         />
-        {number && (
-          <XButton onPress={() => setNumber('')}>
+        {phoneNumber && (
+          <XButton onPress={() => setPhoneNumber('')}>
             <Icons.XIcon />
           </XButton>
         )}
@@ -48,16 +64,16 @@ export default function PhoneNumber() {
         </WrongNumber>
       )}
 
-      <AlignFlexEnd>
+      <JustifyFlexEnd>
         <BottomButton
           onPress={() => onPressHandler()}
           weight={7}
           size={17}
-          disabled={!number}
-          isInputted={number}>
+          disabled={!phoneNumber}
+          isInputted={phoneNumber}>
           계속하기
         </BottomButton>
-      </AlignFlexEnd>
+      </JustifyFlexEnd>
     </CommonFormat>
   );
 }
@@ -70,12 +86,16 @@ const InputContainer = styled.View`
     props.isWorng
       ? GlobalColor.red
       : props.isInputted
-      ? GlobalColor.Main.main // 색 다른거임
-      : GlobalColor.GrayScale[50]}; // 색 다른거임 바꿔야 함
+      ? GlobalColor.Main.main
+      : GlobalColor.GrayScale[45]};
   margin-bottom: 14px;
 `;
 const GetNumber = styled.TextInput`
+  color: ${GlobalColor.GrayScale[125]};
   flex: 1;
+  font-family: 'Pretendard-Regular';
+  font-size: 19px;
+  font-weight: 500;
 `;
 const XButton = styled.Pressable``;
 
@@ -84,7 +104,7 @@ const WrongNumber = styled(Text4Regular)`
   font-size: 12px;
 `;
 
-const AlignFlexEnd = styled.KeyboardAvoidingView`
+const JustifyFlexEnd = styled.KeyboardAvoidingView`
   flex: 1;
   justify-content: flex-end;
   margin-bottom: 20px;

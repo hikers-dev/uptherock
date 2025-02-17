@@ -49,10 +49,11 @@ const Container = styled.View`
 
 const SearchInput = styled.TextInput.attrs({
   placeholder: '산 검색하기',
-  placeholderTextColor: GlobalColor.GrayScale[50],
+  placeholderTextColor: GlobalColor.GrayScale[45],
 })`
   flex: 1;
   margin-right: 10px;
+  color: ${GlobalColor.GrayScale[125]};
   font-family: 'Pretendard-Regular';
   font-weight: 400;
   font-size: 16px;

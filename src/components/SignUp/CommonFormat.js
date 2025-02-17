@@ -6,7 +6,12 @@ import GlobalColor from '../../GlobalColor';
 import HeaderBox from '../HeaderBox';
 import {Text5Medium, Text7Bold} from '../FontText';
 
-export default function CommonFormat({title, subTitle, children}) {
+export default function CommonFormat({
+  title,
+  subTitle,
+  header = true,
+  children,
+}) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -17,7 +22,7 @@ export default function CommonFormat({title, subTitle, children}) {
         paddingBottom: insets.bottom,
         paddingLeft: insets.left,
       }}>
-      <HeaderBox />
+      {header ? <HeaderBox /> : <Blank />}
       <ContentContainer>
         <TextContainer>
           <Title>{title}</Title>
@@ -33,6 +38,9 @@ const Container = styled.View`
   flex: 1;
   background-color: ${GlobalColor.white};
 `;
+const Blank = styled.View`
+  height: 60px;
+`;
 const ContentContainer = styled.View`
   flex: 1;
   padding: 0 20px;
@@ -43,10 +51,10 @@ const TextContainer = styled.View`
   margin-bottom: 30px;
 `;
 const Title = styled(Text7Bold)`
-  /* color: ${GlobalColor.GrayScale[10]}; */
+  color: ${GlobalColor.GrayScale[125]};
   font-size: 23px;
 `;
 const SubTitle = styled(Text5Medium)`
-  /* color: ${GlobalColor.GrayScale[10]}; */
+  color: ${GlobalColor.GrayScale[105]};
   font-size: 14.3px;
 `;

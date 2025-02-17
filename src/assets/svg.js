@@ -337,8 +337,10 @@ const Icons = {
   SingleArrowIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
-      width={24}
-      height={24}
+      width={props.size || 24}
+      height={props.size || 24}
+      viewBox="0 0 24 24"
+      rotation={props.rotate}
       fill="none"
       {...props}>
       <Path
@@ -389,12 +391,13 @@ const Icons = {
   CheckCircleIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
-      width={40}
-      height={40}
+      width={props.size}
+      height={props.size}
+      viewBox="0 0 40 40"
       fill="none"
       {...props}>
       <Path
-        fill="#5AC563"
+        fill={props.color || '#5AC563'}
         d="M38.333 20c0 10.125-8.208 18.334-18.333 18.334C9.875 38.334 1.667 30.125 1.667 20S9.875 1.667 20 1.667c10.125 0 18.333 8.208 18.333 18.333Z"
       />
       <Path
@@ -478,6 +481,31 @@ const Icons = {
         clipRule="evenodd"
         d="M10 19.667a9.167 9.167 0 1 0 0-18.334 9.167 9.167 0 0 0 0 18.334m4.609-13.775a.625.625 0 0 1 0 .883L10.884 10.5l3.725 3.725a.625.625 0 0 1-.884.884L10 11.384l-3.725 3.725a.625.625 0 0 1-.884-.884L9.116 10.5 5.391 6.775a.625.625 0 1 1 .884-.883L10 9.616l3.725-3.724a.625.625 0 0 1 .884 0"
         fill="#CCC"
+      />
+    </Svg>
+  ),
+
+  RadioCircleIcon: props => (
+    <Svg
+      width={24}
+      height={24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12.0002 21.5C17.247 21.5 21.5002 17.2467 21.5002 12C21.5002 6.75329 17.247 2.5 12.0002 2.5C6.75354 2.5 2.50024 6.75329 2.50024 12C2.50024 17.2467 6.75354 21.5 12.0002 21.5ZM12.0002 23C18.0754 23 23.0002 18.0751 23.0002 12C23.0002 5.92487 18.0754 1 12.0002 1C5.92511 1 1.00024 5.92487 1.00024 12C1.00024 18.0751 5.92511 23 12.0002 23Z"
+        fill={props.checked ? GlobalColor.Main.main : GlobalColor.GrayScale[45]}
+      />
+      <Circle
+        cx={12.0002}
+        cy={12}
+        r={6.25}
+        fill={props.checked ? GlobalColor.Main.main : null}
+        // stroke="#5AC563"
+        strokeWidth={1.5}
       />
     </Svg>
   ),
