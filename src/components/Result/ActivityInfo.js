@@ -4,19 +4,28 @@ import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
 
 import ResultItemBox from './ResultItemBox';
+import {useMapContext} from '../../context/MapContext';
 
 export default function ActivityInfo() {
   // 구조 생각해보기
+  const {
+    totalDistance,
+    averageSpeed,
+    totalCalories,
+    totalTime,
+    restTime,
+    totalAltitude,
+  } = useMapContext();
   const DATAS = [
     [
-      {value: 3.14, text: '이동거리(km)'},
-      {value: 3.6, text: '평균 속도(km/h)'},
-      {value: 620.69, text: '소모 칼로리(Kcal)'},
+      {value: totalDistance, text: '이동거리(km)'},
+      {value: averageSpeed, text: '평균 속도(km/h)'},
+      {value: totalCalories, text: '소모 칼로리(Kcal)'},
     ],
     [
-      {value: '2시간30분', text: '총 시간'},
-      {value: '40분', text: '휴식시간'},
-      {value: 1240, text: '누적고도(m)'},
+      {value: totalTime, text: '총 시간'},
+      {value: restTime, text: '휴식시간'},
+      {value: totalAltitude, text: '누적고도(m)'},
     ],
   ];
 

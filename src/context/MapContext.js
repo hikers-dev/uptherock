@@ -10,7 +10,17 @@ export function MapProvider({children}) {
 
   const [isCertificated, setIsCertificated] = useState(false);
   const [location, setLocation] = useState('');
-
+  const [userLocation, setUserLocation] = useState([127.0276, 37.4979]);
+  const [cameraRef, setCameraRef] = useState(null);
+  const [totalDistance, setTotalDistance] = useState(0);
+  const [totalAltitude, setTotalAltitude] = useState(0);
+  const [currentAltitude, setCurrentAltitude] = useState(0);
+  const [averageSpeed, setaverageSpeed] = useState(0);
+  const [totalCalories, setTotalCalories] = useState(0);
+  const [isUserInteraction, setIsUserInteraction] = useState(false);
+  const [totalTime, setTotalTime] = useState(0);
+  const [restTime, setRestTime] = useState(0);
+  const [matchedLocationHistory, setMatchedLocationHistory] = useState([]);
   return (
     <MapContext.Provider
       value={{
@@ -22,6 +32,28 @@ export function MapProvider({children}) {
         setIsCertificated,
         location,
         setLocation,
+        userLocation,
+        setUserLocation,
+        cameraRef,
+        setCameraRef,
+        totalDistance,
+        setTotalDistance,
+        totalTime,
+        setTotalTime,
+        totalAltitude,
+        setTotalAltitude,
+        averageSpeed,
+        setaverageSpeed,
+        totalCalories,
+        setTotalCalories,
+        currentAltitude,
+        setCurrentAltitude,
+        isUserInteraction,
+        setIsUserInteraction,
+        restTime,
+        setRestTime,
+        matchedLocationHistory,
+        setMatchedLocationHistory,
       }}>
       {children}
     </MapContext.Provider>

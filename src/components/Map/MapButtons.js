@@ -1,13 +1,20 @@
 import styled from 'styled-components/native';
 
+import MapboxGL from '@rnmapbox/maps';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
 import Icons from '../../assets/svg';
+import {useMapContext} from '../../context/MapContext';
 
 export default function MapButtons() {
+  const {userLocation, cameraRef, setIsUserInteraction} = useMapContext();
   const onPhoto = () => console.log('촬영');
   const onWeather = () => console.log('날씨');
-  const onLocation = () => console.log('위치');
+  const onLocation = () => {
+    setIsUserInteraction(false);
+    cameraRef.current.moveTo(userLocation);
+    console.log('위치');
+  };
 
   return (
     <Container>

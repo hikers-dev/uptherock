@@ -7,6 +7,10 @@ import {getItemByString} from './api/AsyncStorage';
 import {IS_LOGINED} from './constants/StorageKeys';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
+import {MapProvider} from './context/MapContext';
+import React, {useEffect} from 'react';
+import {PermissionsAndroid, StatusBar} from 'react-native';
+
 
 const AppContext = createContext();
 
@@ -30,6 +34,24 @@ export default function App() {
         setIsLogined(result == 'true'),
       );
     fetchLogin();
+  }, []);
+
+    useEffect(() => {
+    const requestLocationPermission = async () => {
+      try {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        );
+        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+          console.log('위치 정보 허용됨');
+        } else {
+          console.log('위치 정보 거부됨');
+        }
+      } catch (err) {
+        console.warn(err);
+      }
+    };
+    requestLocationPermission();
   }, []);
 
   return (

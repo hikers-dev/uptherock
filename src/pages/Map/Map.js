@@ -11,26 +11,17 @@ import MapAPI from '../../components/Map/MapAPI';
 import ModalStateHandler from '../../components/Map/ModalStateHandler';
 
 function Map() {
-  const insets = useSafeAreaInsets();
-
   return (
-    <Container
-      style={{
-        paddingBottom: insets.bottom,
-      }}>
+    <Container>
       <MapAPI />
-
       <Certification />
-
       <AlignBottom>
         <BottomContainer>
           <MapButtons />
           <DimensionToggle />
         </BottomContainer>
-
         <Information />
       </AlignBottom>
-
       <ModalStateHandler />
     </Container>
   );

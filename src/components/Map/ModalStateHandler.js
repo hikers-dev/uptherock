@@ -20,7 +20,7 @@ export default function ModalStateHandler() {
   switch (modalState) {
     case ModalState.SELECT:
       // 근처 산 리스트 불러오기
-      const curMountains = ['관악산', '모악산'];
+      const curMountains = ['관악산'];
 
       return (
         <GreenBoxModal head={'다음 산을 등산하시겠습니까?'}>
