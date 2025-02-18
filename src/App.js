@@ -1,16 +1,12 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
-import {StatusBar, Text, TextInput} from 'react-native';
+import {StatusBar, Text, TextInput, PermissionsAndroid} from 'react-native';
 import {createContext, useContext, useEffect, useState} from 'react';
 
 import {getItemByString} from './api/AsyncStorage';
 import {IS_LOGINED} from './constants/StorageKeys';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
-import {MapProvider} from './context/MapContext';
-import React, {useEffect} from 'react';
-import {PermissionsAndroid, StatusBar} from 'react-native';
-
 
 const AppContext = createContext();
 
@@ -36,7 +32,7 @@ export default function App() {
     fetchLogin();
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     const requestLocationPermission = async () => {
       try {
         const granted = await PermissionsAndroid.request(
