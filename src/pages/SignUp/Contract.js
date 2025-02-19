@@ -46,6 +46,7 @@ export default function Contract() {
     await setItemByString(IS_LOGINED, 'true');
     await setItemByString(NICKNAME, nickName);
     setIsLogined(true);
+    console.log('goToMainScreen_Login');
   };
 
   const onPressHandler = () => {

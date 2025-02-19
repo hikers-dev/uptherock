@@ -113,8 +113,8 @@ export default function Information() {
   const infoItems = [
     {text: '이동거리', value: totalDistance.toFixed(2), unit: 'km'},
     {text: '산행속도', value: averageSpeed.toFixed(2), unit: 'km/h'},
-    {text: '누적고도', value: totalAltitude, unit: 'm'},
-    {text: '현재고도', value: currentAltitude, unit: 'm'},
+    {text: '누적고도', value: totalAltitude.toFixed(2), unit: 'm'},
+    {text: '현재고도', value: currentAltitude.toFixed(2), unit: 'm'},
   ];
 
   const renderButton = (buttonConfig, key) => {

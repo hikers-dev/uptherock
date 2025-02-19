@@ -39,13 +39,7 @@ const createFilters = () => [
     text: ['눈 덮인 설산!', '겨울철 등산로'],
     image: require('../assets/test_images/theme-ad-img-winter.png'),
   }),
-  filterItemCreator(
-    '가을 단풍',
-    <Image
-      source={require('../assets/filters/maple.png')}
-      style={{width: 19, height: 19}}
-    />,
-  ),
+  filterItemCreator('가을 단풍'),
   filterItemCreator('봄 철쭉'),
   filterItemCreator('여름 계곡'),
   filterItemCreator('실시간인기'),

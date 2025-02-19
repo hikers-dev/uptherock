@@ -16,12 +16,13 @@ const fetchMatchedRoute = async locations => {
   if (locations.length < 2) return;
   const profile = 'walking';
   const coordinates = locations.map(loc => loc.join(',')).join(';');
-  const url = `http://api.mapbox.com/matching/v5/mapbox/${profile}/${coordinates}?geometries=geojson&access_token=${accessTokenPK}`;
+  const url = `https://api.mapbox.com/matching/v5/mapbox/${profile}/${coordinates}?geometries=geojson&access_token=${accessTokenPK}`;
   try {
     const response = await fetch(url);
     const data = await response.json();
 
     if (data.code === 'Ok') {
+      console.log('Map Matching API 응답:', data);
       return data.matchings[0].geometry.coordinates;
     } else {
       console.error('Map Matching API 에러:', data);
@@ -173,22 +174,12 @@ export default function MapAPI({
     <Container style={{height: height, width: width}}>
       <MapboxGL.MapView
         style={{flex: 1}}
-        //styleURL=통해 3d 잘보이는 스타일
-        styleURL={'mapbox://styles/mapbox/outdoors-v11'}
         onRegionDidChange={() => setIsUserInteraction(true)}>
         <MapboxGL.Camera
           ref={cameraRef}
           zoomLevel={currentZoom}
           centerCoordinate={userLocation}
-          pitch={60}
         />
-        {/* 3d 지형 추가 */}
-        <MapboxGL.RasterDemSource
-          id="mapbox-dem"
-          url={'mapbox://mapbox.mapbox-terrain-dem-v1'}
-          tileSize={512}
-        />
-        <MapboxGL.Terrain sourceID="mapbox-dem" exaggeration={3.0} />
         <MapboxGL.UserLocation
           onUpdate={location => {
             const newLocation = [
@@ -251,10 +242,15 @@ export default function MapAPI({
           padding: 10,
         }}>
         <Text>
+          총 이동거리: {totalDistance.toFixed(2)}M 누적 고도:{' '}
+          {totalAltitude.toFixed(2)}M
+        </Text>
+        <Text>
           현재 위치: {userLocation[1]}, {userLocation[0]}
         </Text>
         <Text>현재 줌 레벨: {currentZoom}</Text>
         <Text>
+          {' '}
           조작 여부: {isUserInteraction ? '사용자 조작 중' : '자동 추적'}
         </Text>
       </View>
