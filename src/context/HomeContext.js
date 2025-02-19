@@ -22,10 +22,9 @@ const filterItemCreator = (text, icon = null, ad = null) => {
 };
 
 const createFilters = () => [
-  filterItemCreator('⛰낮은산'),
-  filterItemCreator('🏔중간산'),
-  filterItemCreator('🗻높은산'),
-  filterItemCreator('🌋엄높산'),
+  filterItemCreator('가벼운산행'),
+  filterItemCreator('본격적산행'),
+  filterItemCreator('고난도산행'),
   filterItemCreator(
     '명산100',
     <Image
@@ -33,22 +32,12 @@ const createFilters = () => [
       style={{width: 14, height: 18.667}}
     />,
   ),
-  filterItemCreator('4 이상', props => <Icons.StarIcon {...props} />),
-  filterItemCreator('대중교통가능'),
-  filterItemCreator('겨울 설경', null, {
-    text: ['눈 덮인 설산!', '겨울철 등산로'],
-    image: require('../assets/test_images/theme-ad-img-winter.png'),
-  }),
-  filterItemCreator(
-    '가을 단풍',
-    <Image
-      source={require('../assets/filters/maple.png')}
-      style={{width: 19, height: 19}}
-    />,
-  ),
-  filterItemCreator('봄 철쭉'),
-  filterItemCreator('여름 계곡'),
-  filterItemCreator('실시간인기'),
+  filterItemCreator('다람쥐 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('제비붓꽃 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('노루 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('산개나리 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('황조롱이 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('수달 출현', props => <Icons.StarIcon {...props} />),
 ];
 
 export function useHomeContext() {
