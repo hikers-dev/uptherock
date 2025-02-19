@@ -5,14 +5,14 @@ import {HomeScreen} from '../../constants/ScreenNames';
 
 import SearchBox from '../Search/SearchBox';
 import Filters from './Filters';
-import MapAPI from '../Map/MapAPI';
+import MapInHome from './MapInHome';
 
 export default function MapButtonsContainer() {
   const navigation = useNavigation();
 
   return (
     <Container>
-      <MapAPI />
+      <MapInHome />
 
       <SearchButton
         onPress={() => {

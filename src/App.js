@@ -3,7 +3,7 @@ import SystemNavigationBar from 'react-native-system-navigation-bar';
 import {StatusBar, Text, TextInput, PermissionsAndroid} from 'react-native';
 import {createContext, useContext, useEffect, useState} from 'react';
 
-import {getItemByString} from './api/AsyncStorage';
+import {getItemByString, setItemByString} from './api/AsyncStorage';
 import {IS_LOGINED} from './constants/StorageKeys';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
@@ -25,10 +25,15 @@ export default function App() {
   const [isLogined, setIsLogined] = useState(false);
 
   useEffect(() => {
-    const fetchLogin = async () =>
+    const fetchLogin = async () => {
       await getItemByString(IS_LOGINED).then(result =>
         setIsLogined(result == 'true'),
       );
+
+      // just for testing sign up
+      // await setItemByString(IS_LOGINED, 'false');
+      // setIsLogined(false);
+    };
     fetchLogin();
   }, []);
 

@@ -325,11 +325,12 @@ const Icons = {
       xmlns="http://www.w3.org/2000/svg"
       width={props.size}
       height={props.size}
+      viewBox="0 0 24 24"
       fill="none"
       {...props}>
       <Path
         fill={props.color || GlobalColor.GrayScale[50]}
-        d="M7.38 1.766a.66.66 0 0 1 1.24 0l1.352 3.401a.674.674 0 0 0 .566.43l3.51.295c.595.05.836.826.383 1.232l-2.674 2.397a.721.721 0 0 0-.217.695l.818 3.584c.138.607-.493 1.087-1.003.762l-3.005-1.92a.646.646 0 0 0-.7 0l-3.005 1.92c-.51.325-1.141-.155-1.003-.762l.818-3.584a.721.721 0 0 0-.217-.695L1.57 7.124c-.454-.406-.212-1.183.383-1.232l3.51-.295a.674.674 0 0 0 .566-.43l1.353-3.401Z"
+        d="M10.885.778a1.188 1.188 0 0 1 2.23 0l2.434 6.123c.174.437.568.736 1.019.774l6.32.53c1.07.09 1.504 1.487.688 2.218l-4.814 4.314a1.298 1.298 0 0 0-.39 1.252l1.472 6.45c.249 1.094-.888 1.958-1.804 1.372l-5.41-3.457a1.162 1.162 0 0 0-1.26 0l-5.41 3.457c-.916.586-2.053-.278-1.804-1.371l1.471-6.45a1.298 1.298 0 0 0-.389-1.253L.424 10.423c-.816-.73-.382-2.128.689-2.218l6.319-.53A1.213 1.213 0 0 0 8.45 6.9L10.885.778Z"
       />
     </Svg>
   ),
@@ -371,8 +372,9 @@ const Icons = {
   ShareIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
-      width={24}
-      height={24}
+      width={props.size}
+      height={props.size}
+      viewBox="0 0 24 24"
       fill="none"
       {...props}>
       <Path
@@ -506,6 +508,54 @@ const Icons = {
         fill={props.checked ? GlobalColor.Main.main : null}
         // stroke="#5AC563"
         strokeWidth={1.5}
+      />
+    </Svg>
+  ),
+
+  ImageIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={24}
+      height={24}
+      fill="none"
+      {...props}>
+      <Path
+        stroke="#011327"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M2.808 18.5h14.384c.723 0 1.308-.585 1.308-1.308V2.808c0-.723-.585-1.308-1.308-1.308H2.808c-.723 0-1.308.585-1.308 1.308v14.384c0 .723.585 1.308 1.308 1.308Z"
+      />
+      <Path
+        stroke="#011327"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="m3.135 18.5 9.546-8.997a.654.654 0 0 1 .837 0l4.982 3.57M6.73 8.692a1.962 1.962 0 1 0 0-3.923 1.962 1.962 0 0 0 0 3.923Z"
+      />
+    </Svg>
+  ),
+
+  MediaIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={24}
+      height={24}
+      fill="none"
+      {...props}>
+      <Path
+        stroke="#011327"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M17.192 1.5H2.808c-.723 0-1.308.585-1.308 1.308v14.384c0 .723.585 1.308 1.308 1.308h14.384c.723 0 1.308-.585 1.308-1.308V2.808c0-.723-.585-1.308-1.308-1.308Z"
+      />
+      <Path
+        stroke="#011327"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M7.686 12.916v-5.65a.536.536 0 0 1 .81-.457l4.839 2.812a.536.536 0 0 1 0 .928l-4.839 2.825a.536.536 0 0 1-.81-.458Z"
       />
     </Svg>
   ),

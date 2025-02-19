@@ -46,6 +46,7 @@ export default function Certify() {
       })
       .catch(err => console.log(err.response.data));
 
+    // 테스트용
     setVerified(true);
   };
 

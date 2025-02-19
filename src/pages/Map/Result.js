@@ -10,7 +10,7 @@ import ActivityInfo from '../../components/Result/ActivityInfo';
 import CourseReview from '../../components/Result/CourseReview';
 import Complete from '../../components/Result/Complete';
 
-export default function Mountain() {
+export default function Result() {
   const insets = useSafeAreaInsets();
 
   const [scrollAble, setScrollAble] = useState(true);

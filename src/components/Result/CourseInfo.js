@@ -20,7 +20,7 @@ export default function CourseInfo({setScrollAble}) {
         {/* 지도 버튼들 여기에 넣을건데 정말 넣는 게 맞을지 아직 잘 모르겠음 */}
 
         {/* 맵 API 크기 어떻게 할 지 생각해보기 api 사용하는 곳 전부 */}
-        <MapAPI height={mapHeight} />
+        {/* <MapAPI height={mapHeight} /> */}
       </MapView>
     </ResultItemBox>
   );
