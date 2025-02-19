@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
-import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
+import {useAppContext} from '../../App';
 import RequestService from '../../api/DatabaseApiController';
 import {useSignUpContext} from '../../context/SignUpContext';
 import Icons from '../../assets/svg';
@@ -10,11 +10,11 @@ import {Text6SemiBold, Text7Bold} from '../../components/FontText';
 import {GrayButton} from '../../components/Buttons';
 
 import CommonFormat from '../../components/SignUp/CommonFormat';
+import {NICKNAME, IS_LOGINED} from '../../constants/StorageKeys';
 
 // TODO: 마지막 가입완료 화면이 3초정도간 뜬 뒤, 스플래시화면이 딱 뜨고 넘어가면 좋을 것 같긴하다.
 
 export default function Contract() {
-  const navigator = useNavigation();
   const [allAccept, setAllAccept] = useState(false);
   // 사실상 임시 변수임 이런거 동의는 어떤식으로 해야되는거지?
   const [TOS, setTOS] = useState(false); // 이용약관
@@ -23,6 +23,7 @@ export default function Contract() {
   const [signUp, setSignUp] = useState(false);
   const [showSignUpScreen, setShowSignUpScreen] = useState(false);
 
+  const {setIsLogined} = useAppContext();
   const {
     nickName,
     phoneNumber,
@@ -43,6 +44,7 @@ export default function Contract() {
 
   const goToMainScreen_Login = async () => {
     await setItemByString(IS_LOGINED, 'true');
+    await setItemByString(NICKNAME, nickName);
     setIsLogined(true);
   };
 

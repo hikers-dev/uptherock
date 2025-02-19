@@ -7,16 +7,17 @@ import ResultItemBox from './ResultItemBox';
 
 export default function ActivityInfo() {
   // 구조 생각해보기
+
   const DATAS = [
     [
-      {value: 0, text: '이동거리(km)'},
-      {value: 0, text: '평균 속도(km/h)'},
-      {value: 0, text: '소모 칼로리(Kcal)'},
+      {value: 1, text: '이동거리(km)'},
+      {value: 1, text: '평균 속도(km/h)'},
+      {value: 1, text: '소모 칼로리(Kcal)'},
     ],
     [
-      {value: 0, text: '총 시간'},
-      {value: 0, text: '휴식시간'},
-      {value: 0, text: '누적고도(m)'},
+      {value: 1, text: '총 시간'},
+      {value: 1, text: '휴식시간'},
+      {value: 1, text: '누적고도(m)'},
     ],
   ];
 
