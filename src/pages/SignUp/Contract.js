@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import styled from 'styled-components/native';
 
 import {useAppContext} from '../../App';
+import {setItemByString} from '../../api/AsyncStorage';
 import RequestService from '../../api/DatabaseApiController';
 import {useSignUpContext} from '../../context/SignUpContext';
 import Icons from '../../assets/svg';

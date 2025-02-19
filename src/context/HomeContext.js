@@ -22,10 +22,9 @@ const filterItemCreator = (text, icon = null, ad = null) => {
 };
 
 const createFilters = () => [
-  filterItemCreator('⛰낮은산'),
-  filterItemCreator('🏔중간산'),
-  filterItemCreator('🗻높은산'),
-  filterItemCreator('🌋엄높산'),
+  filterItemCreator('가벼운산행'),
+  filterItemCreator('본격적산행'),
+  filterItemCreator('고난도산행'),
   filterItemCreator(
     '명산100',
     <Image
@@ -43,6 +42,12 @@ const createFilters = () => [
   filterItemCreator('봄 철쭉'),
   filterItemCreator('여름 계곡'),
   filterItemCreator('실시간인기'),
+  filterItemCreator('다람쥐 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('제비붓꽃 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('노루 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('산개나리 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('황조롱이 출현', props => <Icons.StarIcon {...props} />),
+  filterItemCreator('수달 출현', props => <Icons.StarIcon {...props} />),
 ];
 
 export function useHomeContext() {
