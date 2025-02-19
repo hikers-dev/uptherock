@@ -3,7 +3,8 @@ import {Dimensions, Text, View} from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
 import styled from 'styled-components/native';
 import {useMapContext} from '../../context/MapContext';
-import {use} from 'react';
+import axios from 'axios';
+import {MapState, ModalState} from '../../constants/Map';
 
 const accessToken =
   'sk.eyJ1IjoieWFob2hlaGUiLCJhIjoiY201YnlnanlvNGZzNTJrcjBkOWptNXRyMiJ9.8B0IXh-_cse8lR-PR0WgqQ';
@@ -13,12 +14,9 @@ MapboxGL.setAccessToken(accessToken);
 // Map Matching API 호출 함수
 const fetchMatchedRoute = async locations => {
   if (locations.length < 2) return;
-
   const profile = 'walking';
-
   const coordinates = locations.map(loc => loc.join(',')).join(';');
-  const url = `https://api.mapbox.com/matching/v5/mapbox/${profile}/${coordinates}?geometries=geojson&access_token=${accessTokenPK}`;
-
+  const url = `http://api.mapbox.com/matching/v5/mapbox/${profile}/${coordinates}?geometries=geojson&access_token=${accessTokenPK}`;
   try {
     const response = await fetch(url);
     const data = await response.json();
@@ -34,7 +32,7 @@ const fetchMatchedRoute = async locations => {
     return null;
   }
 };
-
+// 이동거리 계산
 const haversine = (coord1, coord2) => {
   const toRad = value => (value * Math.PI) / 180;
   const R = 6371e3; // 지구 반지름 (미터)
@@ -42,18 +40,21 @@ const haversine = (coord1, coord2) => {
   const lat2 = toRad(coord2[1]);
   const deltaLat = toRad(coord2[1] - coord1[1]);
   const deltaLon = toRad(coord2[0] - coord1[0]);
-
   const a =
     Math.sin(deltaLat / 2) * Math.sin(deltaLat / 2) +
     Math.cos(lat1) *
       Math.cos(lat2) *
       Math.sin(deltaLon / 2) *
       Math.sin(deltaLon / 2);
-
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c; // 결과값: 미터 단위 거리
 };
-
+// 칼로리 소모량 계산
+const calculateCaloriesBurned = (totalTime, met = 7, weight = 70) => {
+  // totalTime이 밀리초 단위이므로 시간으로 변환
+  const hours = totalTime / (1000 * 60 * 60);
+  return met * weight * hours;
+};
 export default function MapAPI({
   height = Dimensions.get('window').height,
   width = Dimensions.get('window').width,
@@ -74,6 +75,9 @@ export default function MapAPI({
     isUserInteraction,
     matchedLocationHistory,
     setMatchedLocationHistory,
+    totalTime,
+    restTime,
+    averageSpeed,
   } = useMapContext();
 
   const cameraRef = useRef(null);
@@ -81,16 +85,17 @@ export default function MapAPI({
   const prevAltitudeRef = useRef(null);
   const [currentZoom, setCurrentZoom] = useState(13);
   const [locationHistory, setLocationHistory] = useState([]);
-
+  //카메라 세팅
   useEffect(() => {
     setCameraRef(cameraRef);
   }, []);
-
+  // 사용자 위치 추적
   useEffect(() => {
     if (!isUserInteraction && cameraRef.current && userLocation) {
       cameraRef.current.moveTo(userLocation);
     }
   }, [userLocation]);
+  // 맵 매칭
   useEffect(() => {
     if (locationHistory.length > 1) {
       fetchMatchedRoute(locationHistory).then(matchedRoute => {
@@ -101,16 +106,89 @@ export default function MapAPI({
     }
   }, [locationHistory]);
 
+  // 서버로 데이터 전송
+  const serverUrl = 'http://15.164.101.201:8080/record';
+  const postData = async payload => {
+    console.log('📡 axios 요청 시작됨...');
+
+    try {
+      console.log('📡 POST 요청 데이터:', JSON.stringify(payload, null, 2));
+
+      const response = await axios.post(serverUrl, payload, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      console.log('✅ 서버 응답 상태 코드:', response.status);
+      console.log('✅ 서버 응답 데이터:', response.data);
+    } catch (error) {
+      console.error('❌ 서버 요청 실패:', error);
+
+      if (error.response) {
+        console.error(
+          '❌ 서버 응답 오류:',
+          error.response.status,
+          error.response.data,
+        );
+      } else if (error.request) {
+        console.error('❌ 요청이 전송되지 않음:', error.request);
+      } else {
+        console.error('❌ 요청 설정 오류:', error.message);
+      }
+    }
+  };
+  useEffect(() => {
+    if (modalState === ModalState.COMPLETE) {
+      const sendPostRequest = async () => {
+        const caloriesBurned = calculateCaloriesBurned(totalTime);
+        const payload = {
+          mountainName: '관악산',
+          totalTime: totalTime || 0,
+          restTime: restTime || 0,
+          distance: totalDistance || 0,
+          speed: averageSpeed || 0,
+          accumulatedAltitude: totalAltitude || 0,
+          currentAltitude: currentAltitude || 0,
+          caloriesBurned: caloriesBurned || 0,
+          geoJsonCoordinates: JSON.stringify({
+            type: 'LineString',
+            coordinates:
+              // matchedLocationHistory && matchedLocationHistory.length > 0
+              //   ? matchedLocationHistory
+              //   : [[0, 0]],
+              locationHistory.length > 0 ? locationHistory : [[0, 0]],
+          }),
+        };
+
+        console.log('📡 postData() 호출됨:', payload);
+        await postData(payload);
+      };
+
+      sendPostRequest();
+    }
+  }, [modalState]);
+
   return (
     <Container style={{height: height, width: width}}>
       <MapboxGL.MapView
         style={{flex: 1}}
+        //styleURL=통해 3d 잘보이는 스타일
+        styleURL={'mapbox://styles/mapbox/outdoors-v11'}
         onRegionDidChange={() => setIsUserInteraction(true)}>
         <MapboxGL.Camera
           ref={cameraRef}
           zoomLevel={currentZoom}
           centerCoordinate={userLocation}
+          pitch={60}
         />
+        {/* 3d 지형 추가 */}
+        <MapboxGL.RasterDemSource
+          id="mapbox-dem"
+          url={'mapbox://mapbox.mapbox-terrain-dem-v1'}
+          tileSize={512}
+        />
+        <MapboxGL.Terrain sourceID="mapbox-dem" exaggeration={3.0} />
         <MapboxGL.UserLocation
           onUpdate={location => {
             const newLocation = [
@@ -173,15 +251,10 @@ export default function MapAPI({
           padding: 10,
         }}>
         <Text>
-          총 이동거리: {totalDistance.toFixed(2)}M 누적 고도:{' '}
-          {totalAltitude.toFixed(2)}M
-        </Text>
-        <Text>
           현재 위치: {userLocation[1]}, {userLocation[0]}
         </Text>
         <Text>현재 줌 레벨: {currentZoom}</Text>
         <Text>
-          {' '}
           조작 여부: {isUserInteraction ? '사용자 조작 중' : '자동 추적'}
         </Text>
       </View>

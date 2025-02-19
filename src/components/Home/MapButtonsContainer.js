@@ -12,7 +12,7 @@ export default function MapButtonsContainer() {
 
   return (
     <Container>
-      <MapAPI />
+      {/* <MapAPI /> */}
 
       <SearchButton
         onPress={() => {

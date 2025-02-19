@@ -111,7 +111,7 @@ export default function Information() {
 
   // value 에 데이터 불러오는 기능 넣기.
   const infoItems = [
-    {text: '이동거리', value: totalDistance.toFixed(2), unit: 'Km'},
+    {text: '이동거리', value: totalDistance.toFixed(2), unit: 'km'},
     {text: '산행속도', value: averageSpeed.toFixed(2), unit: 'km/h'},
     {text: '누적고도', value: totalAltitude, unit: 'm'},
     {text: '현재고도', value: currentAltitude, unit: 'm'},
