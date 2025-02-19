@@ -4,7 +4,7 @@ import styled from 'styled-components/native';
 import LottieView from 'lottie-react-native';
 
 import {useAppContext} from '../../App';
-import {IS_LOGINED} from '../../constants/StorageKeys';
+import {IS_LOGINED, NICKNAME} from '../../constants/StorageKeys';
 import {setItemByString} from '../../api/AsyncStorage';
 import RequestService from '../../api/DatabaseApiController';
 import {useSignUpContext} from '../../context/SignUpContext';
@@ -31,6 +31,8 @@ export default function Certify() {
 
   const goToMainScreen_Login = async () => {
     await setItemByString(IS_LOGINED, 'true');
+    // 서버에서 유저의 닉네임을 받아와 스토리지에 저장하는 코드 있어야 할것 같아요~
+    // await setItemByString(NICKNAME, nickName);
     setIsLogined(true);
   };
 
