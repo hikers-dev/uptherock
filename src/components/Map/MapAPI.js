@@ -84,7 +84,7 @@ export default function MapAPI({
   const cameraRef = useRef(null);
   const prevLocationRef = useRef(userLocation);
   const prevAltitudeRef = useRef(null);
-  const [currentZoom, setCurrentZoom] = useState(17);
+  const [currentZoom, setCurrentZoom] = useState(13);
   const [locationHistory, setLocationHistory] = useState([]);
   //카메라 세팅
   useEffect(() => {
@@ -92,12 +92,8 @@ export default function MapAPI({
   }, []);
   // 사용자 위치 추적
   useEffect(() => {
-    if (cameraRef.current && userLocation) {
-      cameraRef.current.setCamera({
-        centerCoordinate: userLocation,
-        zoomLevel: currentZoom,
-        animationDuration: 0, // 애니메이션 없이 즉시 설정
-      });
+    if (!isUserInteraction && cameraRef.current && userLocation) {
+      cameraRef.current.moveTo(userLocation);
     }
   }, [userLocation]);
   // 맵 매칭
