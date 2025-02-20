@@ -157,6 +157,7 @@ const DateText = styled.TextInput.attrs({
   font-family: 'Pretendard-Regular';
   font-weight: 400;
   font-size: 20px;
+  color: ${GlobalColor.black};
   border-bottom-width: 1px;
   border-bottom-color: ${GlobalColor.Main[90]};
   padding: 0;
