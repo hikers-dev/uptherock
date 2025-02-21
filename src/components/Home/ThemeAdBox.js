@@ -10,7 +10,7 @@ export default function ThemeAdBox() {
 
   return (
     filters[selectedFilter]?.ad != null && (
-      <Container>
+      <Container onPress={() => console.log(`${filters[selectedFilter].text}`)}>
         <CustomImage source={filters[selectedFilter].ad.image} />
 
         <GradientContainer
@@ -29,18 +29,18 @@ export default function ThemeAdBox() {
           </TextContainer>
         </GradientContainer>
 
-        <BottunContainer>
+        {/* <BottunContainer>
           <BUTTON
             onPress={() => console.log(`${filters[selectedFilter].text}`)}>
             <ButtonText>관련 게시글 보러가기</ButtonText>
           </BUTTON>
-        </BottunContainer>
+        </BottunContainer> */}
       </Container>
     )
   );
 }
 
-const Container = styled.View`
+const Container = styled.Pressable`
   display: flex;
   margin: 12px 16px;
   height: 128px;
@@ -70,7 +70,7 @@ const GradientContainer = styled(LinearGradient)`
 const TextContainer = styled.View`
   position: absolute;
   left: 15px;
-  bottom: 8px;
+  bottom: 23px;
 `;
 
 const TEXT = styled(Text7Bold)`
