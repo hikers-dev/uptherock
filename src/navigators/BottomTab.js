@@ -6,7 +6,7 @@ import HomeNavigator from './HomeNavigator';
 import HistoryPage from '../pages/History';
 import NavigationPage from './MapNavigator';
 import UpTheRockPage from '../pages/UpTheRock';
-import ProfilePage from '../pages/Profile';
+import ComunityPage from '../pages/Comunity';
 
 import Icons from '../assets/svg';
 
@@ -44,10 +44,10 @@ const Tabs = createBottomTabNavigator({
       },
     },
     Profile: {
-      screen: ProfilePage,
+      screen: ComunityPage,
       options: {
-        tabBarLabel: '마이페이지',
-        tabBarIcon: ({focused}) => <Icons.TabProfileIcon focused={focused} />,
+        tabBarLabel: '커뮤니티',
+        tabBarIcon: ({focused}) => <Icons.TabComunityIcon focused={focused} />,
       },
     },
   },

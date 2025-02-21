@@ -1,9 +1,9 @@
 import {Text, View} from 'react-native';
 
-export default function Profile() {
+export default function Comunity() {
   return (
     // <View>
-    <Text>Profile</Text>
+    <Text>커뮤니티</Text>
     // </View>
   );
 }
