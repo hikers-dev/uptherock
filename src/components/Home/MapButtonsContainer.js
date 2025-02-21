@@ -12,6 +12,8 @@ export default function MapButtonsContainer() {
 
   return (
     <Container>
+      <MapInHome />
+
       <SearchButton
         onPress={() => {
           navigation.navigate(HomeScreen.SEARCH);
