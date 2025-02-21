@@ -55,7 +55,7 @@
     "longitude": 127.0612184,
     "altitude_m": 306,
     "polygon": "구룡산/대모산.geojson",
-    "character": "제비붓꽃",
+    "character": "노루",
     "difficulty": "가벼운 산행",
     "famous_100": false
   },
@@ -103,7 +103,7 @@
     "longitude": 126.9441358,
     "altitude_m": 487,
     "polygon": "",
-    "character": "산개나리",
+    "character": "황조롱이",
     "difficulty": "본격적 산행",
     "famous_100": false
   },
@@ -115,7 +115,7 @@
     "longitude": 127.0790068,
     "altitude_m": 293,
     "polygon": "구룡산/대모산.geojson",
-    "character": "제비붓꽃",
+    "character": "노루",
     "difficulty": "가벼운 산행",
     "famous_100": false
   },
@@ -283,7 +283,7 @@
     "longitude": 127.0952449,
     "altitude_m": 508,
     "polygon": "",
-    "character": "노루",
+    "character": "황조롱이",
     "difficulty": "본격적 산행",
     "famous_100": true
   },
@@ -307,7 +307,7 @@
     "longitude": 127.0813401,
     "altitude_m": 637,
     "polygon": "",
-    "character": "노루",
+    "character": "황조롱이",
     "difficulty": "고난도 산행",
     "famous_100": true
   },
@@ -379,7 +379,7 @@
     "longitude": 127.0130039,
     "altitude_m": 293,
     "polygon": "",
-    "character": "제비붓꽃",
+    "character": "황조롱이",
     "difficulty": "가벼운 산행",
     "famous_100": false
   },
