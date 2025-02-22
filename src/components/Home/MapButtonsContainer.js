@@ -27,7 +27,7 @@ export default function MapButtonsContainer() {
 }
 
 const Container = styled.View`
-  margin: 0 16px;
+  padding: 0 16px;
   padding-top: 12px;
   align-items: center;
 `;
