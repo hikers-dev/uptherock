@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-/*
+/**
  *
  * * Get Usage
  * const searchData = await getItemByObject(key);
