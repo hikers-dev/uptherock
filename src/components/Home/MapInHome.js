@@ -15,17 +15,22 @@ import {Text4Regular, Text8ExtraBold} from '../FontText';
 import {useHomeContext} from '../../context/HomeContext';
 
 Mapbox.setAccessToken(
-  'sk.eyJ1IjoieWFob2hlaGUiLCJhIjoiY201YnlnanlvNGZzNTJrcjBkOWptNXRyMiJ9.8B0IXh-_cse8lR-PR0WgqQ',
+  'pk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbHk2d3JwajMwYTF3MmxwdTl5Mmw5OHloIn0.HvugEZDY5j1Qag2l3dxf5g',
 );
 
 export default function MapInHome({
   height = Dimensions.get('window').height,
   width = Dimensions.get('window').width,
 }) {
+  /** 홈 필터링 */
   const {selectedFilter} = useHomeContext();
+  /** 핀을 터치했는가 */
   const [selected, setSelected] = useState('');
+  /** 산 전체 범위 geojson */
   const [geoJson, setGeoJson] = useState(JSON);
+  /** mountain_data.json 의 개별 데이터가 저장됨 */
   const [mountain, setMountain] = useState(JSON);
+  /** 핀들의 위치를 결정하는 shape 변수 */
   const [pointFeatures, setPointFeatures] = useState({});
 
   const filtering = [
@@ -76,7 +81,11 @@ export default function MapInHome({
 
   return (
     <Container style={{height: height, width: width}}>
-      <Mapbox.MapView style={{flex: 1}} view>
+      {/* // <Container> */}
+      <Mapbox.MapView
+        style={{flex: 1}}
+        view
+        styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
         <Mapbox.Camera
           defaultSettings={{
             centerCoordinate: [127.8, 35.5], // [경도:lon, 위도:lat]
@@ -110,6 +119,22 @@ export default function MapInHome({
                 <Tail />
               </CustomPin>
             </MarkerView>
+
+            <Mapbox.Camera
+              /**
+               * 맵의 크기가 화면 보여지는 영역보다 큰 핸드폰 스크린 크기로 설정되어서
+               * centerCoordinate해도 중간이 중간이 아님
+               * -0.07을 해서 대충 맞췄지만 좋은 방법은 아님
+               */
+              centerCoordinate={[mountain.longitude, mountain.latitude - 0.07]}
+              /**
+               * TODO: 산의 크기에 맞춰 조절할 수 있는 방법 찾기
+               * TODO:
+               *  현재 줌 레벨이 산의 크기에 맞춰 조절된 줌 레벨보다 크다면
+               *  그대로 두기.. zoomLevel을 변수화 시키면 구현 가능할 듯
+               */
+              zoomLevel={10}
+            />
           </>
         ) : (
           // 선택하지 않았을 때
