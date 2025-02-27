@@ -7,6 +7,7 @@ import {getItemByString, setItemByString} from './api/AsyncStorage';
 import {IS_LOGINED} from './constants/StorageKeys';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
+import {Linking} from 'react-native';
 
 const AppContext = createContext();
 
@@ -55,6 +56,27 @@ export default function App() {
     requestLocationPermission();
   }, []);
 
+  useEffect(() => {
+    const requestBatteryOptimization = async () => {
+      try {
+        RNAndroidLocationEnabler.promptForEnableLocationIfNeeded({
+          interval: 10000,
+          fastInterval: 5000,
+        })
+          .then(() => {
+            console.log('✅ 위치 서비스 활성화됨');
+          })
+          .catch(err => {
+            console.error('❌ 위치 서비스 활성화 실패:', err);
+          });
+
+        Linking.openSettings(); // 사용자에게 배터리 최적화 설정 해제 요청
+      } catch (error) {
+        console.error('❌ 배터리 최적화 요청 실패:', error);
+      }
+    };
+    requestBatteryOptimization();
+  }, []);
   return (
     <SafeAreaProvider>
       <StatusBar

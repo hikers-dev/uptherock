@@ -21,6 +21,7 @@ export function MapProvider({children}) {
   const [totalTime, setTotalTime] = useState(0);
   const [restTime, setRestTime] = useState(0);
   const [matchedLocationHistory, setMatchedLocationHistory] = useState([]);
+  const [locationHistory, setLocationHistory] = useState([]);
   return (
     <MapContext.Provider
       value={{
@@ -54,6 +55,8 @@ export function MapProvider({children}) {
         setRestTime,
         matchedLocationHistory,
         setMatchedLocationHistory,
+        locationHistory,
+        setLocationHistory,
       }}>
       {children}
     </MapContext.Provider>
