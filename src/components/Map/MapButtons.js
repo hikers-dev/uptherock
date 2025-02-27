@@ -11,8 +11,6 @@ export default function MapButtons() {
   const onPhoto = () => console.log('촬영');
   const onWeather = () => console.log('날씨');
   const onLocation = () => {
-    setIsUserInteraction(false);
-    cameraRef.current.moveTo(userLocation);
     console.log('위치');
   };
 
