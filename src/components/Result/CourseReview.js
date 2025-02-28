@@ -1,17 +1,93 @@
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
-import ResultItemBox from './ResultItemBox';
+
+import {MapScreen} from '../../constants/ScreenNames';
 import Icons from '../../assets/svg';
-import {Text7Bold} from '../FontText';
 import GlobalColor from '../../GlobalColor';
+import {Text7Bold} from '../FontText';
 import {GreenButton, WhiteReviewButton} from '../Buttons';
 
+import ResultItemBox from './ResultItemBox';
+import StarRating from './StarRating';
+import {Animated, Easing, useAnimatedValue} from 'react-native';
+import {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+
 // TODO: 상세리뷰 작성 여부 상태에 따라 버튼 변화
-// TODO: 별 갯수 조절 기능
 // TODO: 상세리뷰 화면 및 기능
+// TODO: 별 갯수 변화 애니메이션 ( PanResponder, Animated(Reanimated) )
 
 export default function CourseReview() {
-  const starDetailCategories = ['경치', '등산로', '안내시설'];
+  const navigation = useNavigation();
 
+  const [totalStar, setTotalStar] = useState(0.0);
+  const [viewStar, setViewStar] = useState(0);
+  const [routeStar, setRouteStar] = useState(0);
+  const [infoStar, setInfoStar] = useState(0);
+
+  const [isSaved, setIsSaved] = useState(false);
+  const [isDetailReview, setIsDetailReview] = useState(false);
+
+  // const ratingAnim = useSharedValue(0);
+
+  // // totalStar가 변경될 때 애니메이션 실행
+  // useEffect(() => {
+  //   ratingAnim.value = withTiming(totalStar, {
+  //     duration: 150,
+  //   });
+  // }, [totalStar]);
+
+  // const animatedStyle = useAnimatedStyle(() => ({
+  //   width: (ratingAnim.value / 5) * 224,
+  // }));
+
+  useEffect(() => {
+    const avg = (viewStar + routeStar + infoStar) / 3;
+    setTotalStar(avg);
+  }, [viewStar, routeStar, infoStar]);
+
+  const starDetailCategories = [
+    {
+      text: '경치',
+      coment: [
+        '추천하지 않아요',
+        '뷰가 아쉬워요',
+        '그냥 평범해요',
+        '경치가 아름다워요',
+        '세상에 둘도없는 장관이에요',
+      ],
+      value: viewStar,
+      setValue: setViewStar,
+    },
+    {
+      text: '등산로',
+      coment: [
+        '등산하기 매우 불편했어요',
+        '아쉽게 조성되어 있어요',
+        '괜찮게 정비되어 있어요',
+        '잘 정비되어 있어요',
+        '완벽하게 정비되어 있어요',
+      ],
+      value: routeStar,
+      setValue: setRouteStar,
+    },
+    {
+      text: '안내시설',
+      coment: [
+        '매우 낙후되어 있어요',
+        '낙후되어 있어요',
+        '괜찮게 정비되어 있어요',
+        '잘 정비되어 있어요',
+        '완벽하게 정비되어 있어요',
+      ],
+      value: infoStar,
+      setValue: setInfoStar,
+    },
+  ];
   const buttonStyle = {height: 48, flex: 1};
 
   return (
@@ -20,33 +96,42 @@ export default function CourseReview() {
         <TotalStars>
           <TextContainer>
             <GrayText>전체 별점 </GrayText>
-            <GrayText style={{color: GlobalColor.Main.main}}>0.00</GrayText>
+            <GrayText style={{color: GlobalColor.Main.main}}>
+              {totalStar.toFixed(2)}
+            </GrayText>
           </TextContainer>
 
           <StarsContainer>
-            <Icons.StarIcon size={44} color={'red'} />
-            <Icons.StarIcon size={44} />
-            <Icons.StarIcon size={44} />
-            <Icons.StarIcon size={44} />
-            <Icons.StarIcon size={44} />
+            <StarBackground />
+            {/* <StarRatingView style={animatedStyle} /> */}
+            <Icons.InvisibleStarIcon height={47} background={'white'} />
           </StarsContainer>
         </TotalStars>
 
         {/* 상세리뷰 작성했는지에 따라 변화 */}
         <StarDetails>
           {starDetailCategories.map(item => (
-            <Item key={item}>
-              <For>{item}</For>
-              {/* 설정한 별 갯수에 따라 코멘트가 달라져야 함 */}
-              <GrayText>뷰가 아쉬워요</GrayText>
-              {/* 터치한 곳에 따라 갯수가 정해짐. 스와이프로 정할 수도 있으면 좋을 듯 */}
-              <StarsContainer>
-                <Icons.StarIcon size={30} />
-                <Icons.StarIcon size={30} />
-                <Icons.StarIcon size={30} />
-                <Icons.StarIcon size={30} />
-                <Icons.StarIcon size={30} />
+            <Item key={item.text}>
+              <For>{item.text}</For>
+              <GrayText style={{display: item.value ? 'flex' : 'none'}}>
+                {item.coment[item.value - 1]}
+              </GrayText>
+              {/* 스와이프로 정할 수도 있으면 좋을 듯 */}
+              <StarsContainer style={{gap: 7}}>
+                {[1, 2, 3, 4, 5].map(index => (
+                  <StarButton
+                    key={index}
+                    onPressIn={() => item.setValue(index)}>
+                    <Icons.StarIcon
+                      size={25}
+                      color={index <= item.value ? GlobalColor.Main.main : null}
+                    />
+                  </StarButton>
+                ))}
               </StarsContainer>
+              {/* 일단 포기
+              <StarRating setValue={item.setValue} />
+              */}
             </Item>
           ))}
         </StarDetails>
@@ -56,10 +141,30 @@ export default function CourseReview() {
 
         {/* 별점 등록 했는지, 상세리뷰 작성 했는지에 따라 변화해야 함 */}
         <ButtonContainer>
-          <WhiteReviewButton style={buttonStyle} />
-          <GreenButton style={buttonStyle} weight={7} size={16}>
-            저장
-          </GreenButton>
+          {isDetailReview ? (
+            <GreenButton onPress={() => navigation.navigate(MapScreen.REVIEW)}>
+              상세리뷰 수정하기
+            </GreenButton>
+          ) : (
+            <>
+              {/* 상세리뷰 일단 사라져서 주석처리 */}
+              {/* <WhiteReviewButton
+                onPress={() => navigation.navigate(MapScreen.REVIEW)}
+                style={buttonStyle}
+              /> */}
+
+              {!isSaved && (
+                // 별점 세 개 다 안 주면 회색버튼 이어야 함.
+                <GreenButton
+                  onPress={() => console.log('저장하세용')}
+                  style={buttonStyle}
+                  weight={7}
+                  size={16}>
+                  저장
+                </GreenButton>
+              )}
+            </>
+          )}
         </ButtonContainer>
       </Container>
     </ResultItemBox>
@@ -72,13 +177,23 @@ const Container = styled.View`
 
 const TotalStars = styled.View`
   align-items: center;
-  background-color: red;
   margin-bottom: 24px;
 `;
 const TextContainer = styled.View`
   align-items: center;
   flex-direction: row;
-  background-color: blue;
+  margin-bottom: 6px;
+`;
+
+const StarBackground = styled.View`
+  position: absolute;
+  width: 224px;
+  height: 44px;
+  background-color: ${GlobalColor.GrayScale[50]};
+`;
+const StarRatingView = styled.View`
+  position: absolute;
+  height: 44px;
 `;
 
 const StarDetails = styled.View`
@@ -103,12 +218,11 @@ const For = styled(Text7Bold)`
   font-size: 16px;
   letter-spacing: -0.2px;
 `;
+const StarButton = styled.Pressable``;
 
 const StarsContainer = styled.View`
   align-items: center;
   flex-direction: row;
-  gap: 2px;
-  background-color: green;
 `;
 const GrayText = styled(Text7Bold)`
   color: ${GlobalColor.GrayScale[60]};

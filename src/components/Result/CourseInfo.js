@@ -1,10 +1,12 @@
 import {useState} from 'react';
 import styled from 'styled-components/native';
 
-import ResultItemBox from './ResultItemBox';
-import MapAPI from '../../components/Map/MapAPI';
+import {useResultContext} from '../../context/ResultContext';
 
-export default function CourseInfo({setScrollAble}) {
+import ResultItemBox from './ResultItemBox';
+
+export default function CourseInfo() {
+  const {setScrollAble} = useResultContext();
   const [mapHeight, setMapHeight] = useState(0);
 
   const mapHeightSetting = e =>

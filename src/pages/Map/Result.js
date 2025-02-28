@@ -1,7 +1,7 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useState} from 'react';
 import styled from 'styled-components/native';
 
+import {ResultProvider, useResultContext} from '../../context/ResultContext';
 import GlobalColor from '../../GlobalColor';
 import HeaderBox from '../../components/HeaderBox';
 
@@ -10,10 +10,9 @@ import ActivityInfo from '../../components/Result/ActivityInfo';
 import CourseReview from '../../components/Result/CourseReview';
 import Complete from '../../components/Result/Complete';
 
-export default function Result() {
+function Result() {
   const insets = useSafeAreaInsets();
-
-  const [scrollAble, setScrollAble] = useState(true);
+  const {scrollAble} = useResultContext();
 
   return (
     <Container
@@ -28,7 +27,7 @@ export default function Result() {
       <ContentsContainer scrollEnabled={scrollAble}>
         <Complete />
 
-        <CourseInfo setScrollAble={setScrollAble} />
+        <CourseInfo />
 
         <ActivityInfo />
 
@@ -37,6 +36,14 @@ export default function Result() {
         <CourseReview />
       </ContentsContainer>
     </Container>
+  );
+}
+
+export default function Wrapper() {
+  return (
+    <ResultProvider>
+      <Result />
+    </ResultProvider>
   );
 }
 
