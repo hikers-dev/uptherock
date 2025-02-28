@@ -115,7 +115,8 @@ export default function MapAPI({
       setTotalDistance(prev => prev + distance);
 
       const altitudeDiff =
-        newAltitude - (prevAltitudeRef.current || newAltitude);
+        newAltitude - (prevAltitudeRef.current ?? newAltitude);
+      prevAltitudeRef.current = newAltitude; // 먼저 업데이트
       if (altitudeDiff > 0) {
         setTotalAltitude(prev => prev + altitudeDiff);
       }
