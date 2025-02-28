@@ -1,0 +1,79 @@
+import styled from 'styled-components/native';
+
+import GlobalColor from '@/GlobalColor';
+import {Text4Regular, Text6SemiBold, Text7Bold} from '../FontText';
+import {useHistoryContext} from '../../context/HistoryContext';
+
+export default function Profile() {
+  const {userNickname} = useHistoryContext();
+
+  return (
+    <Container>
+      <InfoContainer>
+        <Name>{userNickname}</Name>
+        <InfoDetail>
+          <InfoText>{20}대</InfoText>
+          <Dot />
+          <InfoText>{'남자'}</InfoText>
+          <Line />
+          <InfoText>
+            등산<NumberText>{7}</NumberText>회
+          </InfoText>
+          <Line />
+          <InfoText>
+            배지수<NumberText>{100}</NumberText>
+          </InfoText>
+        </InfoDetail>
+      </InfoContainer>
+      <ProfileImage />
+    </Container>
+  );
+}
+
+const Container = styled.View`
+  border-width: 8px;
+  border-color: ${GlobalColor.GrayScale[20]};
+  padding: 20px;
+  flex-direction: row;
+  justify-content: space-between;
+`;
+const InfoContainer = styled.View`
+  gap: 3px;
+`;
+const Name = styled(Text6SemiBold)`
+  color: ${GlobalColor.GrayScale[130]};
+  font-size: 18px;
+  letter-spacing: -0.225px;
+`;
+const InfoDetail = styled.View`
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+`;
+const InfoText = styled(Text4Regular)`
+  color: ${GlobalColor.GrayScale[110]};
+  font-size: 14px;
+  letter-spacing: -0.175px;
+`;
+const NumberText = styled(Text7Bold)`
+  color: ${GlobalColor.Main.main};
+  font-size: 14px;
+  letter-spacing: -0.175px;
+`;
+const Dot = styled.View`
+  width: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: ${GlobalColor.GrayScale[40]};
+`;
+const Line = styled.View`
+  width: 1px;
+  height: 80%;
+  background: ${GlobalColor.GrayScale[40]};
+`;
+const ProfileImage = styled.View`
+  width: 90px;
+  height: 90px;
+  border-radius: 45px;
+  background: ${GlobalColor.GrayScale[40]};
+`;

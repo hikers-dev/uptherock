@@ -15,4 +15,12 @@ export const HomeScreen = {
   MOUNTAIN: 'Mountain',
 };
 
-export const MapScreen = {MAP: 'Map', RESULT: 'Result'};
+export const MapScreen = {MAP: 'Map', RESULT: 'Result', REVIEW: 'Review'};
+
+export const HistoryScreen = {
+  HISTORY: 'History',
+  INFO: 'Info',
+  BADGE: 'badge',
+  HISTORIES: 'Histories',
+  DETAIL: 'Detail',
+};

@@ -3,8 +3,8 @@ import {createStaticNavigation} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
 import HomeNavigator from './HomeNavigator';
-import HistoryPage from '../pages/History';
-import NavigationPage from './MapNavigator';
+import {HistoryNavigator} from './HistoryNavigators';
+import MapNavigator from './MapNavigator';
 import UpTheRockPage from '../pages/UpTheRock';
 import ComunityPage from '../pages/Comunity';
 
@@ -20,15 +20,15 @@ const Tabs = createBottomTabNavigator({
         tabBarIcon: ({focused}) => <Icons.TabHomeIcon focused={focused} />,
       },
     },
-    History: {
-      screen: HistoryPage,
+    HistoryNavigator: {
+      screen: HistoryNavigator,
       options: {
         tabBarLabel: '기록',
         tabBarIcon: ({focused}) => <Icons.TabHistoryIcon focused={focused} />,
       },
     },
-    Navigation: {
-      screen: NavigationPage,
+    MapNavigator: {
+      screen: MapNavigator,
       options: {
         tabBarLabel: '등산하기',
         tabBarIcon: ({focused}) => (
