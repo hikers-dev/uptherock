@@ -2,7 +2,6 @@ import React, {useEffect, useRef, useState} from 'react';
 import {View, Dimensions, StyleSheet, Text} from 'react-native';
 import BackgroundService from 'react-native-background-actions';
 import Geolocation from '@react-native-community/geolocation';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import MapboxGL from '@rnmapbox/maps';
 import axios from 'axios';
 import styled from 'styled-components/native';
@@ -76,11 +75,8 @@ export default function MapAPI({
               `📍 위치 업데이트: ${latitude}, ${longitude}, 고도: ${altitude}`,
             );
 
-            const newLocation = [
-              position.coords.longitude,
-              position.coords.latitude,
-            ];
-            const newAltitude = position.coords.altitude;
+            const newLocation = [longitude, latitude];
+            const newAltitude = altitude;
 
             if (state === 'start' || state === 'ready') {
               setLocationHistory(prev => [...prev, newLocation]);
@@ -89,20 +85,16 @@ export default function MapAPI({
             if (state === 'start') {
               const distance =
                 haversine(prevLocationRef.current, newLocation) / 1000;
-              setTotalDistance(prev => prev + distance);
+              if (distance > 0.01) {
+                // 🔹 GPS 미세한 흔들림 방지
+                setTotalDistance(prev => prev + distance);
+              }
 
               const altitudeDiff =
                 newAltitude - (prevAltitudeRef.current ?? newAltitude);
-              prevAltitudeRef.current = newAltitude; // 먼저 업데이트
-              if (
-                prevAltitudeRef.current !== null &&
-                newAltitude > prevAltitudeRef.current
-              ) {
-                setTotalAltitude(
-                  prev => prev + (newAltitude - prevAltitudeRef.current),
-                );
+              if (prevAltitudeRef.current !== null && altitudeDiff > 0) {
+                setTotalAltitude(prev => prev + altitudeDiff);
               }
-              prevAltitudeRef.current = newAltitude; // ✅ 업데이트 위치 변경
             }
 
             prevLocationRef.current = newLocation;
