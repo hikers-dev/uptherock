@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {View, Dimensions, StyleSheet, Text} from 'react-native';
 import BackgroundService from 'react-native-background-actions';
 import Geolocation from '@react-native-community/geolocation';
@@ -76,34 +76,39 @@ export default function MapAPI({
               `📍 위치 업데이트: ${latitude}, ${longitude}, 고도: ${altitude}`,
             );
 
-            const newLocation = [longitude, latitude];
+            const newLocation = [
+              position.coords.longitude,
+              position.coords.latitude,
+            ];
+            const newAltitude = position.coords.altitude;
 
-            // 🔹 이동 거리 계산 (이전 위치와 비교)
-            if (prevLocationRef.current) {
-              const distance = haversine(prevLocationRef.current, newLocation);
+            if (state === 'start' || state === 'ready') {
+              setLocationHistory(prev => [...prev, newLocation]);
+            }
+
+            if (state === 'start') {
+              const distance =
+                haversine(prevLocationRef.current, newLocation) / 1000;
               setTotalDistance(prev => prev + distance);
+
+              const altitudeDiff =
+                newAltitude - (prevAltitudeRef.current ?? newAltitude);
+              prevAltitudeRef.current = newAltitude; // 먼저 업데이트
+              if (
+                prevAltitudeRef.current !== null &&
+                newAltitude > prevAltitudeRef.current
+              ) {
+                setTotalAltitude(
+                  prev => prev + (newAltitude - prevAltitudeRef.current),
+                );
+              }
+              prevAltitudeRef.current = newAltitude; // ✅ 업데이트 위치 변경
             }
+
             prevLocationRef.current = newLocation;
-
-            // 🔹 누적 고도 계산 (이전 고도보다 높아진 경우만 추가)
-            if (
-              prevAltitudeRef.current !== null &&
-              altitude > prevAltitudeRef.current
-            ) {
-              setTotalAltitude(
-                prev => prev + (altitude - prevAltitudeRef.current),
-              );
-            }
-            prevAltitudeRef.current = altitude;
-
-            // 🔹 위치 및 고도 정보 업데이트
-            setLocationHistory(prev => [...prev, newLocation]);
-            AsyncStorage.setItem(
-              'trackingData',
-              JSON.stringify(locationHistory),
-            );
+            prevAltitudeRef.current = newAltitude;
+            setCurrentAltitude(newAltitude);
             setUserLocation(newLocation);
-            setCurrentAltitude(altitude);
           },
           error => console.error('❌ 위치 오류:', error),
           {enableHighAccuracy: true, timeout: 15000, maximumAge: 5000},
@@ -206,10 +211,9 @@ export default function MapAPI({
         <MapboxGL.MapView style={styles.map}>
           <MapboxGL.Camera
             ref={cameraRef}
-            zoomLevel={14}
+            zoomLevel={16}
             centerCoordinate={userLocation}
             animationMode="none"
-            followUserLocation={true}
             followUserMode="normal"
             animationDuration={0}
           />
