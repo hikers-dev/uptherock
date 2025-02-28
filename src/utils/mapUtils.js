@@ -3,7 +3,7 @@ export const fetchMatchedRoute = async locations => {
   if (locations.length < 2) return null;
 
   const accessTokenPK =
-    'pk.eyJ1IjoiaHl1bmpvbmciLCJhIjoiY2x5bWJnOWd1MGg2NTJrb2poaGNsd3F1cSJ9.oT2Nd1d7u7UAeS7L-lovBw';
+    'sk.eyJ1IjoiaHl1bmpvbmciLCJhIjoiY203b2FicmdpMDB0YTJrc2Rld2l3dXUybCJ9.mZcOlrElVaSOl6sy_oDPSg';
   const profile = 'walking'; // 'walking', 'cycling', 'driving' 가능
   const coordinates = locations.map(loc => loc.join(',')).join(';');
   const url = `https://api.mapbox.com/matching/v5/mapbox/${profile}/${coordinates}?geometries=geojson&access_token=${accessTokenPK}`;
@@ -52,17 +52,4 @@ export const calculateCaloriesBurned = (totalTime, met = 7, weight = 70) => {
   if (!totalTime) return 0;
   const hours = totalTime / (1000 * 60 * 60); // 밀리초 → 시간 변환
   return met * weight * hours;
-};
-
-// 📌 현재 시간 포맷 (예: '2024-02-26 14:30:00' 형태로 변환)
-export const formatCurrentTime = () => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
-  const seconds = String(now.getSeconds()).padStart(2, '0');
-
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 };

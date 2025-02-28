@@ -1,10 +1,11 @@
 import React, {useEffect, useRef} from 'react';
-import {View, Dimensions, StyleSheet} from 'react-native';
+import {View, Dimensions, StyleSheet, Text} from 'react-native';
 import BackgroundService from 'react-native-background-actions';
 import Geolocation from '@react-native-community/geolocation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MapboxGL from '@rnmapbox/maps';
 import axios from 'axios';
+import styled from 'styled-components/native';
 import {
   haversine,
   calculateCaloriesBurned,
@@ -12,9 +13,13 @@ import {
 } from '../../utils/mapUtils';
 import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
+import {AppState} from 'react-native';
+import {PowerManager} from 'react-native-device-info';
+console.log('✅ MapState:', MapState);
+console.log('✅ MapState.START:', MapState?.START);
 
 const MAPBOX_ACCESS_TOKEN =
-  'pk.eyJ1IjoiaHl1bmpvbmciLCJhIjoiY2x5bWJnOWd1MGg2NTJrb2poaGNsd3F1cSJ9.oT2Nd1d7u7UAeS7L-lovBw';
+  'sk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbTdvZWZ2a2QwNjNsMmpxeTZwb2xxb2FtIn0.4rLgH2rikcXsShYwH8MjxQ';
 MapboxGL.setAccessToken(MAPBOX_ACCESS_TOKEN);
 
 const options = {
@@ -23,9 +28,13 @@ const options = {
   taskDesc: '경로를 기록하고 있습니다.',
   taskIcon: {name: 'ic_launcher', type: 'mipmap'},
   parameters: {delay: 5000}, // 5초마다 업데이트
+  forceCloseOnTaskRemoval: false,
 };
 
-export default function MapAPI() {
+export default function MapAPI({
+  height = Dimensions.get('window').height,
+  width = Dimensions.get('window').width,
+}) {
   const {
     userLocation,
     setUserLocation,
@@ -46,80 +55,103 @@ export default function MapAPI() {
   const cameraRef = useRef(null);
   const prevLocationRef = useRef(userLocation);
   const prevAltitudeRef = useRef(null);
-
+  console.log(userLocation);
   // ✅ 백그라운드에서 실행할 위치 추적 작업
+
+  // ✅ BackgroundService.startForeground()를 활용하여 백그라운드 유지
   const trackingTask = async taskDataArguments => {
-    try {
-      const {delay} = taskDataArguments;
-      console.log('📌 백그라운드 위치 추적 시작!');
+    const {delay} = taskDataArguments;
+    console.log('📌 백그라운드 위치 추적 시작!');
 
-      if (!BackgroundService.isRunning()) {
-        BackgroundService.startForeground(); // 🚀 포그라운드 유지
-      }
+    if (!BackgroundService.isRunning()) {
+      await BackgroundService.startForeground();
+    }
 
-      let trackingHistory = [...locationHistory];
-      while (BackgroundService.isRunning()) {
-        try {
-          Geolocation.getCurrentPosition(
-            position => {
-              const {latitude, longitude, altitude} = position.coords;
-              console.log(`📍 위치 업데이트: ${latitude}, ${longitude}`);
+    while (BackgroundService.isRunning()) {
+      try {
+        Geolocation.getCurrentPosition(
+          position => {
+            const {latitude, longitude, altitude} = position.coords;
+            console.log(
+              `📍 위치 업데이트: ${latitude}, ${longitude}, 고도: ${altitude}`,
+            );
 
-              const newLocation = [longitude, latitude];
-              trackingHistory.push(newLocation);
-              setLocationHistory([...trackingHistory]); // ✅ 상태 업데이트
+            const newLocation = [longitude, latitude];
 
-              // 거리 및 고도 업데이트
-              if (state === MapState.START) {
-                const distance =
-                  haversine(prevLocationRef.current, newLocation) / 1000;
-                setTotalDistance(prev => prev + distance);
+            // 🔹 이동 거리 계산 (이전 위치와 비교)
+            if (prevLocationRef.current) {
+              const distance = haversine(prevLocationRef.current, newLocation);
+              setTotalDistance(prev => prev + distance);
+            }
+            prevLocationRef.current = newLocation;
 
-                const altitudeDiff =
-                  newAltitude - (prevAltitudeRef.current ?? newAltitude);
-                prevAltitudeRef.current = newAltitude; // 먼저 업데이트
-                if (altitudeDiff > 0) {
-                  setTotalAltitude(prev => prev + altitudeDiff);
-                }
-              }
-
-              AsyncStorage.setItem(
-                'trackingData',
-                JSON.stringify(trackingHistory),
+            // 🔹 누적 고도 계산 (이전 고도보다 높아진 경우만 추가)
+            if (
+              prevAltitudeRef.current !== null &&
+              altitude > prevAltitudeRef.current
+            ) {
+              setTotalAltitude(
+                prev => prev + (altitude - prevAltitudeRef.current),
               );
-              prevLocationRef.current = newLocation;
-              prevAltitudeRef.current = altitude;
-              setUserLocation(newLocation);
-              setCurrentAltitude(altitude);
-            },
-            error => {
-              console.error('❌ 위치 오류:', error);
-            },
-            {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
-          );
-        } catch (error) {
-          console.error('❌ Geolocation 내부 오류:', error);
-        }
+            }
+            prevAltitudeRef.current = altitude;
 
-        await new Promise(resolve => setTimeout(resolve, delay));
+            // 🔹 위치 및 고도 정보 업데이트
+            setLocationHistory(prev => [...prev, newLocation]);
+            AsyncStorage.setItem(
+              'trackingData',
+              JSON.stringify(locationHistory),
+            );
+            setUserLocation(newLocation);
+            setCurrentAltitude(altitude);
+          },
+          error => console.error('❌ 위치 오류:', error),
+          {enableHighAccuracy: true, timeout: 15000, maximumAge: 5000},
+        );
+      } catch (error) {
+        console.error('❌ Geolocation 내부 오류:', error);
       }
-    } catch (error) {
-      console.error('❌ trackingTask 오류:', error);
+
+      await new Promise(resolve => setTimeout(resolve, delay));
     }
   };
 
   // ✅ `MapState.START`가 되면 자동으로 트래킹 시작
   useEffect(() => {
-    if (state === MapState.START && !BackgroundService.isRunning()) {
+    if (state && state === MapState.START && !BackgroundService.isRunning()) {
       console.log('🚀 트래킹 자동 시작');
-      BackgroundService.start(trackingTask, options);
+
+      try {
+        BackgroundService.start(trackingTask, options);
+      } catch (error) {
+        console.error('❌ BackgroundService 실행 오류:', error);
+      }
     }
+
     return () => {
       if (state !== MapState.START && BackgroundService.isRunning()) {
-        BackgroundService.stop();
+        try {
+          BackgroundService.stop();
+        } catch (error) {
+          console.error('❌ BackgroundService 종료 오류:', error);
+        }
       }
     };
   }, [state]);
+
+  useEffect(() => {
+    const handleAppStateChange = nextAppState => {
+      if (nextAppState === 'background') {
+        console.log('🚨 앱이 백그라운드로 전환됨! 다시 포그라운드 유지');
+        BackgroundService.start(trackingTask, options);
+      }
+    };
+
+    AppState.addEventListener('change', handleAppStateChange);
+    return () => {
+      AppState.removeEventListener('change', handleAppStateChange);
+    };
+  }, []);
 
   // ✅ Map Matching 적용
   useEffect(() => {
@@ -169,43 +201,71 @@ export default function MapAPI() {
   }, [modalState]);
 
   return (
-    <View style={{flex: 1}}>
-      <MapboxGL.MapView style={styles.map}>
-        <MapboxGL.Camera
-          ref={cameraRef}
-          zoomLevel={14}
-          centerCoordinate={userLocation}
-          animationMode="none"
-        />
+    <Container style={{height: height, width: width}}>
+      <View style={{flex: 1}}>
+        <MapboxGL.MapView style={styles.map}>
+          <MapboxGL.Camera
+            ref={cameraRef}
+            zoomLevel={14}
+            centerCoordinate={userLocation}
+            animationMode="none"
+            followUserLocation={true}
+            followUserMode="normal"
+            animationDuration={0}
+          />
+          <MapboxGL.UserLocation visible={true} />
+          {/* 원본 GPS 경로 (푸른색) */}
+          {locationHistory.length > 1 && (
+            <MapboxGL.ShapeSource
+              id="originalRoute"
+              shape={{type: 'LineString', coordinates: locationHistory}}>
+              <MapboxGL.LineLayer
+                id="originalLineLayer"
+                style={{lineColor: 'blue', lineWidth: 3}}
+              />
+            </MapboxGL.ShapeSource>
+          )}
 
-        {/* 원본 GPS 경로 (푸른색) */}
-        {locationHistory.length > 1 && (
-          <MapboxGL.ShapeSource
-            id="originalRoute"
-            shape={{type: 'LineString', coordinates: locationHistory}}>
-            <MapboxGL.LineLayer
-              id="originalLineLayer"
-              style={{lineColor: 'blue', lineWidth: 3}}
-            />
-          </MapboxGL.ShapeSource>
-        )}
+          {/* Map Matching 적용된 경로 (빨간색) */}
+          {matchedLocationHistory.length > 1 && (
+            <MapboxGL.ShapeSource
+              id="matchedRoute"
+              shape={{type: 'LineString', coordinates: matchedLocationHistory}}>
+              <MapboxGL.LineLayer
+                id="matchedLineLayer"
+                style={{lineColor: 'red', lineWidth: 3}}
+              />
+            </MapboxGL.ShapeSource>
+          )}
+        </MapboxGL.MapView>
 
-        {/* Map Matching 적용된 경로 (빨간색) */}
-        {matchedLocationHistory.length > 1 && (
-          <MapboxGL.ShapeSource
-            id="matchedRoute"
-            shape={{type: 'LineString', coordinates: matchedLocationHistory}}>
-            <MapboxGL.LineLayer
-              id="matchedLineLayer"
-              style={{lineColor: 'red', lineWidth: 3}}
-            />
-          </MapboxGL.ShapeSource>
-        )}
-      </MapboxGL.MapView>
-    </View>
+        {/* 📍 현재 위치 표시 */}
+        <View style={styles.infoBox}>
+          <Text style={styles.infoText}>
+            📍 현재 위치: {userLocation[1]}, {userLocation[0]}
+          </Text>
+        </View>
+      </View>
+    </Container>
   );
 }
 
 const styles = StyleSheet.create({
   map: {flex: 1},
+  infoBox: {
+    position: 'absolute',
+    top: 20,
+    left: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+    padding: 10,
+    borderRadius: 10,
+  },
+  infoText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+  },
 });
+const Container = styled.View`
+  position: absolute;
+`;

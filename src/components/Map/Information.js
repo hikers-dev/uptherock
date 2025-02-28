@@ -6,10 +6,9 @@ import {Text5Medium, Text7Bold} from '../FontText';
 import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
 import {GreenButton, WhiteButton} from '../Buttons';
-import {useInterval} from '../../hooks/useInterval';
+import {useInterval, formatTime, useTrackingTime} from '../../utils/timeUtils';
 
 import Location from './Location';
-import {useEffect, useState} from 'react';
 
 export default function Information() {
   const {
@@ -27,52 +26,7 @@ export default function Information() {
     averageSpeed,
     setaverageSpeed,
   } = useMapContext();
-  const [startTime, setStartTime] = useState(null);
-  const [pausedStartTime, setPausedStartTime] = useState(0);
-
-  useEffect(() => {
-    if (state === MapState.START) {
-      setStartTime(Date.now());
-    } else if (state === MapState.PAUSED) {
-      setPausedStartTime(Date.now());
-    }
-  }, [state]);
-
-  useInterval(
-    () => {
-      setTotalTime(prev => prev + 1000);
-    },
-    (state === MapState.START || state === MapState.PAUSED) &&
-      modalState !== ModalState.COMPLETE
-      ? 1000
-      : null,
-  );
-
-  useInterval(
-    () => {
-      setRestTime(prev => prev + 1000);
-    },
-    state === MapState.PAUSED && modalState !== ModalState.COMPLETE
-      ? 1000
-      : null,
-  );
-
-  const formatTime = ms => {
-    const seconds = Math.floor((ms / 1000) % 60);
-    const minutes = Math.floor((ms / (1000 * 60)) % 60);
-    const hours = Math.floor((ms / (1000 * 60 * 60)) % 24);
-    const pad = num => (num < 10 ? `0${num}` : num);
-    return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-  };
-
-  useInterval(
-    () => {
-      if (state === MapState.START) {
-        setaverageSpeed(totalDistance / ((totalTime - restTime) / 3600000));
-      }
-    },
-    state === MapState.START ? 1000 : null,
-  );
+  useTrackingTime();
 
   const buttonStates = {
     [MapState.IDLE]: {
@@ -143,7 +97,7 @@ export default function Information() {
 
       <TimeContainer>
         <TotalTime>
-          <DescriptionText>총 시간</DescriptionText>
+          <DescriptionText>등산 시간</DescriptionText>
           <TimeText>{formatTime(totalTime)}</TimeText>
         </TotalTime>
         {state !== MapState.IDLE && (
