@@ -8,8 +8,8 @@ import Mapbox, {
 } from '@rnmapbox/maps';
 import styled from 'styled-components/native';
 
-import {geojsonfiles} from '../../assets/datas/GetGeoJsons';
-import mountain_data from '@/assets/datas/mountain_data.json';
+// import {geojsonfiles} from '../../assets/datas/GetGeoJsons';
+import mountain_data from '@/assets/datas/mountain_data';
 import GlobalColor from '@/GlobalColor.js';
 import {Text4Regular, Text8ExtraBold} from '../FontText';
 import {useHomeContext} from '../../context/HomeContext';
@@ -60,7 +60,7 @@ export default function MapInHome({
               type: 'Point',
               coordinates: [item.longitude, item.latitude],
             },
-            properties: {id: item.id, name: item.name},
+            properties: {id: item.id, name: item.name, geojson: item.polygon},
           })),
       }),
     [selectedFilter],
@@ -74,7 +74,7 @@ export default function MapInHome({
     const item = event.features[0].properties;
     const name = item.name;
     setSelected(name);
-    setGeoJson(geojsonfiles[name]);
+    setGeoJson(item.geojson);
     // mountain_data 의 id가 거의 index와 흡사하기때문에 이 방식이 가능했음
     setMountain(mountain_data[item.id - 1]);
   };
