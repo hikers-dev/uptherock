@@ -16,6 +16,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/개운산-마로니에마당.png'),
+    locate: '서울특별시 성북구',
   },
   {
     id: 2,
@@ -29,6 +30,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/개웅산-개웅산정상.png'),
+    locate: '서울특별시 구로구',
   },
   {
     id: 3,
@@ -42,6 +44,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/개화산-개화산정상.png'),
+    locate: '서울특별시 강서구',
   },
   {
     id: 4,
@@ -55,6 +58,7 @@ export default mountain_data = [
     difficulty: '본격적 산행',
     famous_100: true,
     badge: require('./badges/관악산-연주대.png'),
+    locate: '서울특별시 관악구',
   },
   {
     id: 5,
@@ -68,6 +72,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/구룡산-구룡산정상.png'),
+    locate: '서울특별시 서초구',
   },
   {
     id: 6,
@@ -81,6 +86,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/낙산-낙산정상.png'),
+    locate: '서울특별시 종로구',
   },
   {
     id: 7,
@@ -94,6 +100,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/남산-남산정상.png'),
+    locate: '서울특별시 중구',
   },
   {
     id: 8,
@@ -107,6 +114,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/남한산-남한산정상.png'),
+    locate: '경기도 광주시',
   },
   {
     id: 9,
@@ -120,6 +128,7 @@ export default mountain_data = [
     difficulty: '본격적 산행',
     famous_100: false,
     badge: require('./badges/노고산-노고산정상.png'),
+    locate: '경기도 양주시',
   },
   {
     id: 10,
@@ -133,6 +142,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/대모산-대모산정상.png'),
+    locate: '서울특별시 강남구',
   },
   {
     id: 11,
@@ -146,6 +156,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/대현산-대현산정상.png'),
+    locate: '서울특별시 성동구',
   },
   {
     id: 12,
@@ -159,6 +170,7 @@ export default mountain_data = [
     difficulty: '고난도 산행',
     famous_100: true,
     badge: require('./badges/도봉산-신선대.png'),
+    locate: '서울특별시 도봉구',
   },
   {
     id: 13,
@@ -172,6 +184,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/매봉산(성동구)-매봉산정상.png'),
+    locate: '서울특별시 성동구',
   },
   {
     id: 14,
@@ -185,6 +198,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: '',
+    locate: '서울특별시 양천구',
   },
   {
     id: 15,
@@ -198,6 +212,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: '',
+    locate: '서울특별시 동대문구',
   },
   {
     id: 16,
@@ -211,6 +226,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/배봉산-배봉산정상.png'),
+    locate: '서울특별시 은평구',
   },
   {
     id: 17,
@@ -224,6 +240,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/백련산-은평정.png'),
+    locate: '서울특별시 강서구',
   },
   {
     id: 18,
@@ -237,6 +254,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/봉제산-봉제산정상.png'),
+    locate: '서울특별시 중랑구',
   },
   {
     id: 19,
@@ -250,6 +268,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/봉화산-봉화산정상.png'),
+    locate: '서울특별시 종로구',
   },
   {
     id: 20,
@@ -263,6 +282,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/북악산-백악마루.png'),
+    locate: '경기도 고양시',
   },
   {
     id: 21,
@@ -276,6 +296,7 @@ export default mountain_data = [
     difficulty: '본격적 산행',
     famous_100: true,
     badge: require('./badges/북한산-백운대.png'),
+    locate: '경기도 고양시',
   },
   {
     id: 22,
@@ -289,6 +310,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: true,
     badge: require('./badges/북한산-우이암.png'),
+    locate: '경기도 고양시',
   },
   {
     id: 23,
@@ -302,6 +324,7 @@ export default mountain_data = [
     difficulty: '고난도 산행',
     famous_100: true,
     badge: require('./badges/북한산-비봉.png'),
+    locate: '서울특별시 노원구',
   },
   {
     id: 24,
@@ -315,6 +338,7 @@ export default mountain_data = [
     difficulty: '본격적 산행',
     famous_100: true,
     badge: require('./badges/불암산-불암산정상.png'),
+    locate: '서울특별시 관악구',
   },
   {
     id: 25,
@@ -328,6 +352,7 @@ export default mountain_data = [
     difficulty: '본격적 산행',
     famous_100: false,
     badge: require('./badges/삼성산-삼성산정상.png'),
+    locate: '서울특별시 노원구',
   },
   {
     id: 26,
@@ -341,6 +366,7 @@ export default mountain_data = [
     difficulty: '고난도 산행',
     famous_100: true,
     badge: require('./badges/수락산-주봉.png'),
+    locate: '서울특별시 광진구',
   },
   {
     id: 27,
@@ -354,6 +380,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/아차산-아차산정상.png'),
+    locate: '서울특별시 서대문구',
   },
   {
     id: 28,
@@ -367,6 +394,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/안산-봉수대.png'),
+    locate: '서울특별시 은평구',
   },
   {
     id: 29,
@@ -380,6 +408,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/앵봉산-매봉.png'),
+    locate: '서울특별시 마포구',
   },
   {
     id: 30,
@@ -393,6 +422,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/와우산-와우정.png'),
+    locate: '서울특별시 양천구',
   },
   {
     id: 31,
@@ -406,6 +436,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/용왕산-용왕정.png'),
+    locate: '서울특별시 서초구',
   },
   {
     id: 32,
@@ -419,6 +450,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/우면산-소망탑.png'),
+    locate: '서울특별시 성동구',
   },
   {
     id: 33,
@@ -432,6 +464,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/응봉산-응봉산정.png'),
+    locate: '서울특별시 서초구',
   },
   {
     id: 34,
@@ -445,6 +478,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/인릉산-인릉산정상.png'),
+    locate: '서울특별시 종로구',
   },
   {
     id: 35,
@@ -458,6 +492,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/인왕산-인왕산정상.png'),
+    locate: '서울특별시 강동구',
   },
   {
     id: 36,
@@ -471,6 +506,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/일자산-일자산정상.png'),
+    locate: '서울특별시 동대문구',
   },
   {
     id: 37,
@@ -484,6 +520,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/천장산-천장산정상.png'),
+    locate: '경기도 성남시',
   },
   {
     id: 38,
@@ -497,6 +534,7 @@ export default mountain_data = [
     difficulty: '본격적 산행',
     famous_100: true,
     badge: require('./badges/청계산-매봉.png'),
+    locate: '서울특별시 노원구',
   },
   {
     id: 39,
@@ -510,6 +548,7 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/초안산-정상헬기장.png'),
+    locate: '서울특별시 금천구',
   },
   {
     id: 40,
@@ -523,5 +562,6 @@ export default mountain_data = [
     difficulty: '가벼운 산행',
     famous_100: false,
     badge: require('./badges/호암산-국기대.png'),
+    locate: '서울특별시 금천구',
   },
 ];
