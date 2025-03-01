@@ -1,5 +1,103 @@
-import {Text} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {useEffect} from 'react';
+import styled from 'styled-components/native';
 
-export default function Detail() {
-  return <Text>등산 히스토리</Text>;
+import RequestService from '@/api/DatabaseApiController';
+import {ResultProvider, useResultContext} from '../../context/ResultContext';
+import GlobalColor from '../../GlobalColor';
+import mountain_data from '@/assets/datas/mountain_data';
+
+import HeaderBox from '../../components/HeaderBox';
+import CourseInfo from '../../components/Result/CourseInfo';
+import ActivityInfo from '../../components/Result/ActivityInfo';
+import CourseReview from '../../components/Result/CourseReview';
+import Complete from '../../components/Result/Complete';
+
+function Detail({userId, id}) {
+  const insets = useSafeAreaInsets();
+  const {
+    scrollAble,
+    setMountainName,
+    setMountainPeakName,
+    setClimbDate,
+    setDistance,
+    setSpeed,
+    setCaloriesBurned,
+    setTotalTime,
+    setRestTime,
+    setAccumulatedAltitude,
+  } = useResultContext();
+
+  useEffect(() => {
+    // RequestService.getHikingbyId(userId, id)
+    RequestService.getHikingbyId('갓현우', id)
+      .then(req => {
+        const data = req.data;
+        setMountainName(data.mountainName);
+        // setMountainPeakName(mountain_data[mountain_id - 1].peak_name);
+        const date = new Date(data.hikeDate);
+        setClimbDate(
+          `${date.getFullYear()}년 ${date.getMonth()}월 ${date.getDate()}일 ${
+            ['일', '월', '화', '수', '목', '금', '토'][date.getDay()]
+          }요일 ${date.getHours()}:${date.getMinutes()}`,
+        ); // 0000년 00월 00일 0요일 00:00
+        setDistance(data.distance);
+        setSpeed(data.speed);
+        setCaloriesBurned(data.caloriesBurned);
+        setTotalTime(data.totalTime);
+        setRestTime(data.restTime);
+        setAccumulatedAltitude(data.accumulatedAltitude);
+      })
+      .catch(err => console.log(err.response.data));
+  }, []);
+
+  return (
+    <Container
+      style={{
+        paddingTop: insets.top,
+        paddingRight: insets.right,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+      }}>
+      <HeaderBox head={'등산 히스토리'} isShareButton={true} />
+
+      <ContentsContainer scrollEnabled={scrollAble}>
+        <Complete isHistory={true} />
+
+        <CourseInfo />
+
+        <ActivityInfo />
+
+        {/* <GettedMP /> */}
+
+        <CourseReview />
+      </ContentsContainer>
+    </Container>
+  );
 }
+
+export default function Wrapper({route}) {
+  const {userId, id} = route.params;
+
+  return (
+    <ResultProvider>
+      <Detail userId={userId} id={id} />
+    </ResultProvider>
+  );
+}
+
+const Container = styled.View`
+  flex: 1;
+  background: ${GlobalColor.GrayScale[20]};
+`;
+
+const ContentsContainer = styled.ScrollView.attrs({
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: {
+    gap: 16,
+    alignItems: 'center',
+    paddingBottom: 16,
+  },
+})`
+  padding: 0 16px;
+`;

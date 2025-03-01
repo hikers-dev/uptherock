@@ -6,14 +6,14 @@ import {useResultContext} from '../../context/ResultContext';
 import ResultItemBox from './ResultItemBox';
 
 export default function CourseInfo() {
-  const {setScrollAble} = useResultContext();
+  const {setScrollAble, mountainPeakName} = useResultContext();
   const [mapHeight, setMapHeight] = useState(0);
 
   const mapHeightSetting = e =>
     setMapHeight((e.nativeEvent.layout.width * 18) / 31);
 
   return (
-    <ResultItemBox title={'코스 정보'} course={'봉황산 A코스'} info={true}>
+    <ResultItemBox title={'코스 정보'} course={mountainPeakName} info={true}>
       <MapView
         onLayout={mapHeightSetting}
         style={{height: mapHeight}}

@@ -4,12 +4,40 @@ const ResultContext = createContext();
 
 export function ResultProvider({children}) {
   const [scrollAble, setScrollAble] = useState(true);
+  const [mountainName, setMountainName] = useState('');
+  const [mountainPeakName, setMountainPeakName] = useState('');
+  const [climbDate, setClimbDate] = useState('');
+  // const [somethingGeojsonDataforCourseInfo, _] = useState('');
+  const [distance, setDistance] = useState(0.0);
+  const [speed, setSpeed] = useState(0.0);
+  const [caloriesBurned, setCaloriesBurned] = useState(0);
+  const [totalTime, setTotalTime] = useState(0);
+  const [restTime, setRestTime] = useState(0);
+  const [accumulatedAltitude, setAccumulatedAltitude] = useState(0);
 
   return (
     <ResultContext.Provider
       value={{
         scrollAble,
         setScrollAble,
+        mountainName,
+        setMountainName,
+        mountainPeakName,
+        setMountainPeakName,
+        climbDate,
+        setClimbDate,
+        distance,
+        setDistance,
+        speed,
+        setSpeed,
+        caloriesBurned,
+        setCaloriesBurned,
+        totalTime,
+        setTotalTime,
+        restTime,
+        setRestTime,
+        accumulatedAltitude,
+        setAccumulatedAltitude,
       }}>
       {children}
     </ResultContext.Provider>

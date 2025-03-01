@@ -51,6 +51,30 @@ class RequestService {
       },
       {headers: {'Content-Type': 'application/json'}},
     );
+
+  /* posting hike informations here
+  postHiking = () => axios.post(`${TOKEN_URL}/hiking`, {
+    // params: {userId},
+    // headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+  });
+  */
+
+  getRecentHiking = userId =>
+    axios.get(`${TOKEN_URL}/hiking/${userId}/recent`, {
+      // params: {userId},
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
+
+  getAllHiking = (userId, page = 1, limit = 5) =>
+    axios.get(`${TOKEN_URL}/hiking/${userId}/all`, {
+      params: {page, limit},
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
+
+  getHikingbyId = (userId, id) =>
+    axios.get(`${TOKEN_URL}/hiking/${userId}/${id}`, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
 }
 
 export default new RequestService();

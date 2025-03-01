@@ -22,6 +22,7 @@ function Result() {
         paddingBottom: insets.bottom,
         paddingLeft: insets.left,
       }}>
+      {/* 돌아가기버튼 막거나 누르면 홈으로 돌아가게 해야됨 */}
       <HeaderBox head={'등산 결과 확인'} isShareButton={true} />
 
       <ContentsContainer scrollEnabled={scrollAble}>

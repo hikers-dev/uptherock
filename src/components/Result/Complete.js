@@ -1,10 +1,13 @@
 import {useState} from 'react';
 import styled from 'styled-components/native';
 
+import {useResultContext} from '../../context/ResultContext';
 import {Text5Medium, Text7Bold} from '../../components/FontText';
 import Icons from '../../assets/svg';
+import LinearGradient from 'react-native-linear-gradient';
 
-export default function Complete() {
+export default function Complete({isHistory = false}) {
+  const {mountainName, climbDate} = useResultContext();
   const [imgHeight, setImgHeight] = useState(0);
 
   const imgHeightSetting = e =>
@@ -12,44 +15,58 @@ export default function Complete() {
 
   return (
     <>
-      {/* 등산 직후인지 기록하기에서 들어온건지에 따라 달라져야함 */}
-      {/* <MountainImg
-        onLayout={heightSetting}
-        style={{height: height}}
-        start={{x: 0, y: 0}}
-        end={{x: 0, y: 1}}
-        locations={[0.5, 0.7, 1]}
-        colors={[
-          'rgba(0, 0, 0, 0.24)',
-          'rgba(0, 0, 0, 0.34)',
-          'rgba(0, 0, 0, 0.74)',
-        ]}>
-        <TextContainer>
-          <MountainName>봉황산</MountainName>
-          <When>2024년 7월 24일 금요일 10:13~14:30</When>
-        </TextContainer>
+      {isHistory ? (
+        <>
+          <GradientImgContainer
+            onLayout={imgHeightSetting}
+            style={{height: imgHeight}}
+            start={{x: 0, y: 0}}
+            end={{x: 0, y: 1}}
+            locations={[0.5, 0.7, 1]}
+            colors={[
+              'rgba(0, 0, 0, 0.24)',
+              'rgba(0, 0, 0, 0.34)',
+              'rgba(0, 0, 0, 0.74)',
+            ]}>
+            <TextContainer>
+              <MountainName>{mountainName}</MountainName>
+              <When>{climbDate}</When>
+            </TextContainer>
 
-        <CustomImage
-          source={require('../../assets/test_images/mountain-1.png')}
-        />
-      </MountainImg> */}
-      <MountainImg onLayout={imgHeightSetting} style={{height: imgHeight}}>
-        <Icons.CheckCircleIcon size={40} />
+            <CustomImage
+              source={require('../../assets/test_images/mountain-1.png')}
+            />
+          </GradientImgContainer>
+        </>
+      ) : (
+        <>
+          <MountainImg onLayout={imgHeightSetting} style={{height: imgHeight}}>
+            <Icons.CheckCircleIcon size={40} />
 
-        {/* <LittleGray /> */}
+            {/* <LittleGray /> */}
 
-        <CustomImage
-          source={require('../../assets/test_images/mountain-1.png')}
-        />
-      </MountainImg>
+            <CustomImage
+              source={require('../../assets/test_images/mountain-1.png')}
+            />
+          </MountainImg>
 
-      <CompleteText>관악산 등산완료</CompleteText>
-      <CompleteTimeText>2024년 7월 24일 금요일 10:13~14:30</CompleteTimeText>
+          {/* 완등이면 {산이름} {산정상} 완등! 이렇게 떠야함 */}
+          <CompleteText>{mountainName} 등산완료</CompleteText>
+          <CompleteTimeText>{climbDate}</CompleteTimeText>
+        </>
+      )}
     </>
   );
 }
 
 // 산 이미지 박스
+const GradientImgContainer = styled(LinearGradient)`
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  /* align-items: center; */
+  justify-content: center;
+`;
 const MountainImg = styled.View`
   width: 100%;
   border-radius: 16px;

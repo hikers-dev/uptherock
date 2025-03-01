@@ -1,23 +1,31 @@
 import styled from 'styled-components/native';
 
+import {useResultContext} from '../../context/ResultContext';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
 
 import ResultItemBox from './ResultItemBox';
 
 export default function ActivityInfo() {
-  // 구조 생각해보기
+  const {
+    distance,
+    speed,
+    caloriesBurned,
+    totalTime,
+    restTime,
+    accumulatedAltitude,
+  } = useResultContext();
 
   const DATAS = [
     [
-      {value: 1, text: '이동거리(km)'},
-      {value: 1, text: '평균 속도(km/h)'},
-      {value: 1, text: '소모 칼로리(Kcal)'},
+      {value: distance, text: '이동거리(km)'},
+      {value: speed, text: '평균 속도(km/h)'},
+      {value: caloriesBurned, text: '소모 칼로리(Kcal)'},
     ],
     [
-      {value: 1, text: '총 시간'},
-      {value: 1, text: '휴식시간'},
-      {value: 1, text: '누적고도(m)'},
+      {value: totalTime, text: '총 시간'},
+      {value: restTime, text: '휴식시간'},
+      {value: accumulatedAltitude, text: '누적고도(m)'},
     ],
   ];
 
