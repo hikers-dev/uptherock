@@ -41,7 +41,7 @@ export default function Certify() {
     RequestService.verifySMSPost(phoneNumber.replace(/\-/g, ''), number)
       .then(req => setVerified(true)) // req.data.message == "인증 성공"
       .catch(err => setWrong(true));
-    RequestService.duplicatedPhoneGet(phoneNumber.replace(/\-/g, ''))
+    RequestService.duplicatedPhoneGet(phoneNumber)
       .then(req => {
         if (req.data == '전화번호 사용 가능') console.log('회원가입 진행');
         else if (req.data == '전화번호 사용 불가능(중복)') setLogIn(true);
@@ -49,7 +49,7 @@ export default function Certify() {
       .catch(err => console.log(err.response.data));
 
     // 테스트용
-    setVerified(true);
+    // setVerified(true);
   };
 
   return (
