@@ -21,7 +21,7 @@ const MapNavigator = createNativeStackNavigator({
   screenOptions: {
     headerShown: false,
   },
-  initialRouteName: MapScreen.RESULT,
+  initialRouteName: MapScreen.MAP,
 });
 
 export default MapNavigator;
