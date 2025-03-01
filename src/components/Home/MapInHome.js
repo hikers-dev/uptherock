@@ -8,7 +8,6 @@ import Mapbox, {
 } from '@rnmapbox/maps';
 import styled from 'styled-components/native';
 
-// import {geojsonfiles} from '../../assets/datas/GetGeoJsons';
 import mountain_data from '@/assets/datas/mountain_data';
 import GlobalColor from '@/GlobalColor.js';
 import {Text4Regular, Text8ExtraBold} from '../FontText';
@@ -88,8 +87,14 @@ export default function MapInHome({
         styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
         <Mapbox.Camera
           defaultSettings={{
-            centerCoordinate: [127.8, 35.5], // [경도:lon, 위도:lat]
+            // [경도:lon, 위도:lat]
+            /* 전체 대한민국
+            centerCoordinate: [127.8, 35.5],
             zoomLevel: 6,
+            */
+            // 서울 뷰
+            centerCoordinate: [127, 37.4],
+            zoomLevel: 9,
             pitch: 0,
             heading: 0,
           }}
