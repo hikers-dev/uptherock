@@ -1,6 +1,10 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {useEffect, useState} from 'react';
 import styled from 'styled-components/native';
 
+import {NICKNAME} from '@/constants/StorageKeys';
+import {getItemByString} from '@/api/AsyncStorage';
+import RequestService from '@/api/DatabaseApiController';
 import {ResultProvider, useResultContext} from '../../context/ResultContext';
 import GlobalColor from '../../GlobalColor';
 import HeaderBox from '../../components/HeaderBox';
@@ -12,7 +16,51 @@ import Complete from '../../components/Result/Complete';
 
 function Result() {
   const insets = useSafeAreaInsets();
-  const {scrollAble} = useResultContext();
+  const {
+    scrollAble,
+    setMountainName,
+    setMountainPeakName,
+    setClimbDate,
+    setDistance,
+    setSpeed,
+    setCaloriesBurned,
+    setTotalTime,
+    setRestTime,
+    setAccumulatedAltitude,
+    setIsCompleted,
+  } = useResultContext();
+  const [userNickname, setUserNickname] = useState('');
+
+  useEffect(() => {
+    const fetchNickname = async () => {
+      const result = await getItemByString(NICKNAME);
+      setUserNickname(result);
+    };
+    fetchNickname();
+  }, []);
+
+  useEffect(() => {
+    RequestService.getRecentHiking(userNickname)
+      .then(req => {
+        const data = req.data;
+        setMountainName(data.mountainName);
+        setMountainPeakName(mountain_data[data.mountainId - 1]?.peak_name);
+        const date = new Date(data.hikeDate);
+        setClimbDate(
+          `${date.getFullYear()}년 ${date.getMonth()}월 ${date.getDate()}일 ${
+            ['일', '월', '화', '수', '목', '금', '토'][date.getDay()]
+          }요일 ${date.getHours()}:${date.getMinutes()}`,
+        ); // 0000년 00월 00일 0요일 00:00
+        setDistance(data.distance);
+        setSpeed(data.speed);
+        setCaloriesBurned(data.caloriesBurned);
+        setTotalTime(data.totalTime);
+        setRestTime(data.restTime);
+        setAccumulatedAltitude(data.accumulatedAltitude);
+        setIsCompleted(data.isCompleted);
+      })
+      .catch(err => console.log(err.response.data));
+  }, [userNickname]);
 
   return (
     <Container
