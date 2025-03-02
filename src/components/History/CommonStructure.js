@@ -1,7 +1,8 @@
 import styled from 'styled-components/native';
-import {Text7Bold} from '../FontText';
-import GlobalColor from '../../GlobalColor';
+
 import Icons from '../../assets/svg';
+import GlobalColor from '../../GlobalColor';
+import {Text7Bold} from '../FontText';
 
 export default function CommonStructure({head, children}) {
   return (

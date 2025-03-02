@@ -7,7 +7,8 @@ import Icons from '../../assets/svg';
 import LinearGradient from 'react-native-linear-gradient';
 
 export default function Complete({isHistory = false}) {
-  const {mountainName, climbDate} = useResultContext();
+  const {mountainName, climbDate, mountainPeakName, isCompleted} =
+    useResultContext();
   const [imgHeight, setImgHeight] = useState(0);
 
   const imgHeightSetting = e =>
@@ -50,8 +51,11 @@ export default function Complete({isHistory = false}) {
             />
           </MountainImg>
 
-          {/* 완등이면 {산이름} {산정상} 완등! 이렇게 떠야함 */}
-          <CompleteText>{mountainName} 등산완료</CompleteText>
+          <CompleteText>
+            {isCompleted
+              ? `${mountainName} ${mountainPeakName} 완등!`
+              : `${mountainName} 등산완료`}
+          </CompleteText>
           <CompleteTimeText>{climbDate}</CompleteTimeText>
         </>
       )}

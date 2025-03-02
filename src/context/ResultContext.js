@@ -14,6 +14,7 @@ export function ResultProvider({children}) {
   const [totalTime, setTotalTime] = useState(0);
   const [restTime, setRestTime] = useState(0);
   const [accumulatedAltitude, setAccumulatedAltitude] = useState(0);
+  const [isCompleted, setIsCompleted] = useState(false);
 
   return (
     <ResultContext.Provider
@@ -38,6 +39,8 @@ export function ResultProvider({children}) {
         setRestTime,
         accumulatedAltitude,
         setAccumulatedAltitude,
+        isCompleted,
+        setIsCompleted,
       }}>
       {children}
     </ResultContext.Provider>

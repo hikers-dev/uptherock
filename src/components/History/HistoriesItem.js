@@ -1,18 +1,21 @@
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
+import {HistoryScreen} from '../../constants/ScreenNames';
+import {useHistoryContext} from '../../context/HistoryContext';
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
 import {Text4Regular, Text6SemiBold} from '../FontText';
-import {useHistoryContext} from '../../context/HistoryContext';
-import {useNavigation} from '@react-navigation/native';
-import {HistoryScreen} from '../../constants/ScreenNames';
 
 export default function HistoriesItem({id, date, route, locate, time, km, m}) {
   const {userNickname} = useHistoryContext();
   const navigation = useNavigation();
 
   const onPressHandler = () => {
-    navigation.navigate(HistoryScreen.DETAIL, {userId: userNickname, id: id});
+    navigation.navigate(HistoryScreen.DETAIL, {
+      userId: userNickname,
+      id: id,
+    });
   };
 
   return (

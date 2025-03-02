@@ -26,15 +26,16 @@ function Detail({userId, id}) {
     setTotalTime,
     setRestTime,
     setAccumulatedAltitude,
+    setIsCompleted,
   } = useResultContext();
 
   useEffect(() => {
-    // RequestService.getHikingbyId(userId, id)
-    RequestService.getHikingbyId('갓현우', id)
+    // RequestService.getHikingbyId('갓현우', id)
+    RequestService.getHikingbyId(userId, id)
       .then(req => {
         const data = req.data;
         setMountainName(data.mountainName);
-        // setMountainPeakName(mountain_data[mountain_id - 1].peak_name);
+        setMountainPeakName(mountain_data[data.mountainId - 1]?.peak_name);
         const date = new Date(data.hikeDate);
         setClimbDate(
           `${date.getFullYear()}년 ${date.getMonth()}월 ${date.getDate()}일 ${
@@ -47,6 +48,7 @@ function Detail({userId, id}) {
         setTotalTime(data.totalTime);
         setRestTime(data.restTime);
         setAccumulatedAltitude(data.accumulatedAltitude);
+        setIsCompleted(data.isCompleted);
       })
       .catch(err => console.log(err.response.data));
   }, []);
