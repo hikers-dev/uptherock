@@ -28,6 +28,7 @@ const options = {
   taskIcon: {name: 'ic_launcher', type: 'mipmap'},
   parameters: {delay: 5000}, // 5초마다 업데이트
   forceCloseOnTaskRemoval: false,
+  foregroundServiceType: 'location',
 };
 
 export default function MapAPI({
@@ -63,10 +64,16 @@ export default function MapAPI({
     console.log('📌 백그라운드 위치 추적 시작!');
 
     if (!BackgroundService.isRunning()) {
-      await BackgroundService.startForeground();
+      await BackgroundService.startForeground({
+        taskTitle: '위치 추적 중',
+        taskDesc: '백그라운드에서 위치 추적 실행 중',
+        taskIcon: {name: 'ic_launcher', type: 'mipmap'},
+        foregroundServiceType: 'location', // ✅ 추가됨
+      });
     }
 
     while (BackgroundService.isRunning()) {
+      // 위치 업데이트 예외 처리 강화
       try {
         Geolocation.getCurrentPosition(
           position => {
@@ -76,17 +83,16 @@ export default function MapAPI({
             );
 
             const newLocation = [longitude, latitude];
-            const newAltitude = altitude;
+            const newAltitude = altitude ?? 0; // null 방지
 
-            if (state === 'start' || state === 'ready') {
+            if (state === MapState.START || state === MapState.READY) {
               setLocationHistory(prev => [...prev, newLocation]);
             }
 
-            if (state === 'start') {
+            if (state === MapState.START) {
               const distance =
                 haversine(prevLocationRef.current, newLocation) / 1000;
               if (distance > 0.01) {
-                // 🔹 GPS 미세한 흔들림 방지
                 setTotalDistance(prev => prev + distance);
               }
 
@@ -119,6 +125,14 @@ export default function MapAPI({
       console.log('🚀 트래킹 자동 시작');
 
       try {
+        // ✅ 명확하게 `startForeground` 먼저 실행
+        BackgroundService.startForeground({
+          taskTitle: '위치 추적 중',
+          taskDesc: '백그라운드에서 위치 추적 실행 중',
+          taskIcon: {name: 'ic_launcher', type: 'mipmap'},
+          foregroundServiceType: 'location',
+        });
+
         BackgroundService.start(trackingTask, options);
       } catch (error) {
         console.error('❌ BackgroundService 실행 오류:', error);
@@ -137,17 +151,14 @@ export default function MapAPI({
   }, [state]);
 
   useEffect(() => {
-    const handleAppStateChange = nextAppState => {
+    const subscription = AppState.addEventListener('change', nextAppState => {
       if (nextAppState === 'background') {
         console.log('🚨 앱이 백그라운드로 전환됨! 다시 포그라운드 유지');
         BackgroundService.start(trackingTask, options);
       }
-    };
+    });
 
-    AppState.addEventListener('change', handleAppStateChange);
-    return () => {
-      AppState.removeEventListener('change', handleAppStateChange);
-    };
+    return () => subscription.remove();
   }, []);
 
   // ✅ Map Matching 적용

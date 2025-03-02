@@ -1,6 +1,12 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
-import {StatusBar, Text, TextInput, PermissionsAndroid} from 'react-native';
+import {
+  StatusBar,
+  Text,
+  TextInput,
+  PermissionsAndroid,
+  Alert,
+} from 'react-native';
 import {createContext, useContext, useEffect, useState} from 'react';
 
 import {getItemByString, setItemByString} from './api/AsyncStorage';
@@ -8,19 +14,15 @@ import {IS_LOGINED} from './constants/StorageKeys';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
 import {Linking, Platform} from 'react-native';
-import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 
 const AppContext = createContext();
 
 export default function App() {
-  // Text 적용 : 시스템 텍스트 크기를 무시하고 앱에서 지정한 크기를 사용함.
+  // 시스템 텍스트 크기 무시 설정
   Text.defaultProps = Text.defaultProps || {};
   Text.defaultProps.allowFontScaling = false;
-
-  // TextInput 적용 : 시스템 텍스트 크기를 무시하고 앱에서 지정한 크기를 사용함.
   TextInput.defaultProps = TextInput.defaultProps || {};
   TextInput.defaultProps.allowFontScaling = false;
-  // https://adjh54.tistory.com/559#1.%20App.tsx-1-4
 
   SystemNavigationBar.setNavigationColor('white');
 
@@ -29,12 +31,8 @@ export default function App() {
   useEffect(() => {
     const fetchLogin = async () => {
       await getItemByString(IS_LOGINED).then(result =>
-        setIsLogined(result == 'true'),
+        setIsLogined(result === 'true'),
       );
-
-      // just for testing sign up
-      // await setItemByString(IS_LOGINED, 'false');
-      // setIsLogined(false);
     };
     fetchLogin();
   }, []);
@@ -42,22 +40,29 @@ export default function App() {
   useEffect(() => {
     const requestLocationPermission = async () => {
       try {
-        // 1. 포그라운드 위치 권한 요청
+        // 1️⃣ 포그라운드 위치 권한 요청
         const fineLocationGranted = await PermissionsAndroid.request(
           PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+          {
+            title: '위치 권한 요청',
+            message: '앱이 위치 정보를 사용하려면 권한이 필요합니다.',
+            buttonNeutral: '나중에',
+            buttonNegative: '거부',
+            buttonPositive: '허용',
+          },
         );
 
         if (fineLocationGranted === PermissionsAndroid.RESULTS.GRANTED) {
-          console.log('포그라운드 위치 권한 허용됨');
+          console.log('✅ 포그라운드 위치 권한 허용됨');
 
-          // 2. Android 10(Q) 이상에서 백그라운드 위치 권한 요청
+          // 2️⃣ Android 10(Q) 이상에서 백그라운드 위치 권한 요청
           if (Platform.Version >= 29) {
             const backgroundLocationGranted = await PermissionsAndroid.request(
               PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
               {
                 title: '백그라운드 위치 권한 요청',
                 message:
-                  '앱이 백그라운드에서도 위치를 추적할 수 있도록 허용해주세요.',
+                  '앱이 백그라운드에서도 위치를 추적하려면 "항상 허용"을 선택해주세요.',
                 buttonNeutral: '나중에',
                 buttonNegative: '거부',
                 buttonPositive: '허용',
@@ -67,29 +72,55 @@ export default function App() {
             if (
               backgroundLocationGranted === PermissionsAndroid.RESULTS.GRANTED
             ) {
-              console.log('백그라운드 위치 권한 허용됨');
+              console.log('✅ 백그라운드 위치 권한 허용됨');
             } else {
-              console.log('백그라운드 위치 권한 거부됨');
+              console.log('❌ 백그라운드 위치 권한 거부됨');
+
+              // 3️⃣ Android 11+에서는 설정으로 이동해야 함
               if (Platform.Version >= 30) {
-                // Android 11 이상에서는 설정 앱으로 이동 유도
-                console.log(
-                  '설정 앱에서 직접 백그라운드 권한을 허용해야 합니다.',
+                Alert.alert(
+                  '백그라운드 위치 권한 필요',
+                  '앱이 백그라운드에서도 위치를 추적하려면 설정에서 "항상 허용"을 선택해주세요.',
+                  [
+                    {
+                      text: '설정으로 이동',
+                      onPress: () => Linking.openSettings(),
+                    },
+                  ],
                 );
-                Linking.openSettings();
               }
             }
           }
         } else {
-          console.log('포그라운드 위치 권한 거부됨');
+          console.log('❌ 포그라운드 위치 권한 거부됨');
+          Alert.alert(
+            '위치 권한 필요',
+            '앱이 정상적으로 동작하려면 위치 권한이 필요합니다.\n설정에서 권한을 활성화해주세요.',
+            [{text: '설정으로 이동', onPress: () => Linking.openSettings()}],
+          );
         }
       } catch (err) {
-        console.warn(err);
+        console.error('🚨 위치 권한 요청 중 오류 발생:', err);
       }
     };
 
     requestLocationPermission();
   }, []);
-
+  const requestNotificationPermission = async () => {
+    if (Platform.OS === 'android' && Platform.Version >= 33) {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+      );
+      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+        console.log('✅ 알림 권한 허용됨');
+      } else {
+        console.log('❌ 알림 권한 거부됨');
+      }
+    }
+  };
+  useEffect(() => {
+    requestNotificationPermission();
+  }, []);
   return (
     <SafeAreaProvider>
       <StatusBar
