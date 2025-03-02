@@ -1,42 +1,16 @@
-import {useState} from 'react';
 import {FlatList} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../GlobalColor';
-import {HomeScreen} from '../../constants/ScreenNames';
-import {Text5Medium, Text6SemiBold, Text7Bold} from '../FontText';
 import {SEARCH_MOUNTAIN} from '../../constants/StorageKeys';
+import {HomeScreen} from '../../constants/ScreenNames';
 import {handleRecentSearch} from '../../api/AsyncStorage';
+import mountain_data from '@/assets/datas/mountain_data';
+import GlobalColor from '../../GlobalColor';
+import {Text4Regular, Text6SemiBold, Text7Bold} from '../FontText';
+import Icons from '../../assets/svg';
 
-const MOUNTAIN_DATA = [
-  {
-    id: 1,
-    name: '응봉산',
-    description: '산쟁이들의 서울 아경 명소',
-    img: require('../../assets/test_images/mountain-1.png'),
-  },
-  {
-    id: 2,
-    name: '북한산',
-    description: '북한산 description',
-    img: require('../../assets/test_images/mountain-1.png'),
-  },
-  {id: 3, name: '1', description: '청계산 description'},
-  {id: 4, name: '2', description: '청계산 description'},
-  {id: 5, name: '3', description: '청계산 description'},
-  {id: 6, name: '4', description: '청계산 description'},
-  {id: 7, name: '5', description: '청계산 description'},
-  {id: 8, name: '6', description: '청계산 description'},
-  {id: 9, name: '7', description: '청계산 description'},
-  {id: 10, name: '8', description: '청계산 description'},
-  {id: 11, name: '9', description: '아차산 description'},
-  {id: 12, name: '0', description: '아차산 description'},
-  {id: 13, name: '-', description: '아차산 description'},
-  {id: 14, name: '=', description: '아차산 description'},
-];
-
-const Item = ({item, height}) => {
+const Item = ({item}) => {
   const navigation = useNavigation();
 
   const onPress = () => {
@@ -47,43 +21,43 @@ const Item = ({item, height}) => {
 
   return (
     <ItemContainer onPress={onPress}>
-      {item.img && <ItemImage source={item.img} style={{height: height}} />}
+      <ItemImage source={require('../../assets/test_images/mountain-1.png')} />
 
-      <ItemTextContainer>
-        <ItemName>{item.name}</ItemName>
-        {item.description && (
-          <ItemDescription>{item.description}</ItemDescription>
-        )}
-      </ItemTextContainer>
+      <InfoContainer>
+        <MountainName>{item.name}</MountainName>
+        {/* 이거 정상이름이 아니라 코스 이름이 들어가는거네 */}
+        <MountainPeakName>{item.peak_name}</MountainPeakName>
+        <DetailInfoContainer>
+          <DetailInfoText>2시간30분 ∙ 어려움 ∙ </DetailInfoText>
+          <Icons.StarIcon size={12} color={GlobalColor.Main.main} />
+          <DetailInfoText>4</DetailInfoText>
+        </DetailInfoContainer>
+      </InfoContainer>
     </ItemContainer>
   );
 };
 
 export default function SearchResult({search}) {
-  const [height, setHeight] = useState(0);
-
-  const onLayout = e => {
-    // 17:10 비율
-    setHeight((e.nativeEvent.layout.width * 10) / 17);
-  };
+  const filtered_data = mountain_data.filter(item =>
+    item.name.includes(search),
+  );
 
   return (
-    <Container onLayout={onLayout}>
+    <Container>
       <TextContainer>
         <ResultText>검색결과</ResultText>
-        <ResultNumber>총 {MOUNTAIN_DATA.length}건</ResultNumber>
+        <ResultNumber>총 {filtered_data.length}건</ResultNumber>
       </TextContainer>
 
       <FlatList
-        data={MOUNTAIN_DATA}
-        renderItem={({item}) => <Item item={item} height={height} />}
+        data={filtered_data}
+        renderItem={({item}) => <Item item={item} />}
         keyExtractor={item => item.id.toString()}
         contentContainerStyle={{
           gap: 12,
-          bottom: 12,
+          paddingBottom: 12,
         }}
         showsVerticalScrollIndicator={false}
-        onEndReached={() => console.log('onEndReached')}
       />
     </Container>
   );
@@ -101,13 +75,11 @@ const TextContainer = styled.View`
   bottom: 20px;
   gap: 8px;
 `;
-
 const ResultText = styled(Text7Bold)`
   color: ${GlobalColor.GrayScale[130]};
   font-size: 20px;
   letter-spacing: -0.25px;
 `;
-
 const ResultNumber = styled(Text6SemiBold)`
   color: ${GlobalColor.GrayScale[60]};
   font-size: 15px;
@@ -115,33 +87,36 @@ const ResultNumber = styled(Text6SemiBold)`
 `;
 
 const ItemContainer = styled.Pressable`
-  display: flex;
-  border: 1px solid ${GlobalColor.GrayScale[30]};
-`;
-
-const ItemTextContainer = styled.View`
-  display: flex;
   flex-direction: row;
+  gap: 16px;
   align-items: center;
-  padding: 7px;
-  gap: 9px;
 `;
 
-const ItemName = styled(Text7Bold)`
+const ItemImage = styled.Image`
+  width: 100px;
+  height: 100px;
+  border-radius: 4px;
+`;
+
+const InfoContainer = styled.View`
+  gap: 5px;
+`;
+const MountainName = styled(Text6SemiBold)`
+  color: ${GlobalColor.GrayScale[60]};
+  font-size: 13px;
+  letter-spacing: -0.162px;
+`;
+const MountainPeakName = styled(Text7Bold)`
   color: ${GlobalColor.GrayScale[110]};
   font-size: 15px;
   letter-spacing: -0.187px;
 `;
-
-const ItemDescription = styled(Text5Medium)`
-  color: ${GlobalColor.GrayScale[70]};
-  font-size: 14px;
-  letter-spacing: -0.175px;
+const DetailInfoContainer = styled.View`
+  flex-direction: row;
+  align-items: center;
 `;
-
-const ItemImage = styled.Image`
-  /* position: absolute; */
-
-  width: 100%;
-  height: 200px;
+const DetailInfoText = styled(Text4Regular)`
+  color: ${GlobalColor.GrayScale[130]};
+  font-size: 12px;
+  letter-spacing: -0.15px;
 `;

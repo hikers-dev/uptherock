@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
 import {Dimensions} from 'react-native';
 import Mapbox, {
   CircleLayer,
@@ -9,9 +10,10 @@ import Mapbox, {
 import styled from 'styled-components/native';
 
 import mountain_data from '@/assets/datas/mountain_data';
+import {HomeScreen} from '../../constants/ScreenNames';
+import {useHomeContext} from '../../context/HomeContext';
 import GlobalColor from '@/GlobalColor.js';
 import {Text4Regular, Text8ExtraBold} from '../FontText';
-import {useHomeContext} from '../../context/HomeContext';
 
 Mapbox.setAccessToken(
   'pk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbHk2d3JwajMwYTF3MmxwdTl5Mmw5OHloIn0.HvugEZDY5j1Qag2l3dxf5g',
@@ -21,6 +23,7 @@ export default function MapInHome({
   height = Dimensions.get('window').height,
   width = Dimensions.get('window').width,
 }) {
+  const navigation = useNavigation();
   /** 홈 필터링 */
   const {selectedFilter} = useHomeContext();
   /** 핀을 터치했는가 */
@@ -65,11 +68,15 @@ export default function MapInHome({
     [selectedFilter],
   );
 
-  const onPressHandler = event => {
-    setSelected('');
+  const handleMapPress = event => {
+    if (selected) setSelected('');
   };
 
-  const pointPress = event => {
+  const handleShapePress = event => {
+    navigation.navigate(HomeScreen.MOUNTAIN, {mountainId: mountain.id});
+  };
+
+  const handlePointPress = event => {
     const item = event.features[0].properties;
     const name = item.name;
     setSelected(name);
@@ -84,7 +91,8 @@ export default function MapInHome({
       <Mapbox.MapView
         style={{flex: 1}}
         view
-        styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
+        styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft"
+        onPress={handleMapPress}>
         <Mapbox.Camera
           defaultSettings={{
             // [경도:lon, 위도:lat]
@@ -106,7 +114,7 @@ export default function MapInHome({
             <ShapeSource
               id="fillSource"
               shape={geoJson}
-              onPress={onPressHandler}>
+              onPress={handleShapePress}>
               <FillLayer
                 id="fillLayer"
                 style={{fillColor: 'rgba(255, 0, 0, 0.5)'}}
@@ -116,7 +124,7 @@ export default function MapInHome({
             <MarkerView
               coordinate={[mountain.longitude, mountain.latitude]}
               anchor={{x: 0.5, y: 1}}>
-              <CustomPin>
+              <CustomPin onPress={handleShapePress}>
                 <TextContainer>
                   <Name>{mountain.name}</Name>
                   <Altitude>({mountain.altitude_m}m)</Altitude>
@@ -132,12 +140,10 @@ export default function MapInHome({
                * -0.07을 해서 대충 맞췄지만 좋은 방법은 아님
                */
               centerCoordinate={[mountain.longitude, mountain.latitude - 0.07]}
-              /**
-               * TODO: 산의 크기에 맞춰 조절할 수 있는 방법 찾기
-               * TODO:
-               *  현재 줌 레벨이 산의 크기에 맞춰 조절된 줌 레벨보다 크다면
-               *  그대로 두기.. zoomLevel을 변수화 시키면 구현 가능할 듯
-               */
+              //  TODO: 산의 크기에 맞춰 조절할 수 있는 방법 찾기
+              //  TODO:
+              //   현재 줌 레벨이 산의 크기에 맞춰 조절된 줌 레벨보다 크다면
+              //   그대로 두기.. zoomLevel을 변수화 시키면 구현 가능할 듯
               zoomLevel={10}
             />
           </>
@@ -146,7 +152,7 @@ export default function MapInHome({
           <ShapeSource
             id="pointSource"
             shape={pointFeatures}
-            onPress={pointPress}>
+            onPress={handlePointPress}>
             <CircleLayer
               id="circleLayer"
               style={{
@@ -167,7 +173,7 @@ const Container = styled.View`
   position: absolute;
 `;
 
-const CustomPin = styled.View`
+const CustomPin = styled.Pressable`
   align-items: center;
 `;
 const TextContainer = styled.View`

@@ -1,13 +1,17 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
+import mountain_data from '@/assets/datas/mountain_data';
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text6SemiBold, Text7Bold} from '../../components/FontText';
+
 import HeaderBox from '../../components/HeaderBox';
 
-export default function Mountain({MountainId}) {
+export default function Mountain({route}) {
+  const {mountainId} = route.params;
   const insets = useSafeAreaInsets();
+  const mountain = mountain_data[mountainId - 1];
 
   return (
     <Container
@@ -30,15 +34,15 @@ export default function Mountain({MountainId}) {
           <LocationContainer>
             {/* 색상 바꿔야 함 */}
             <Icons.CourseLocationIcon />
-            <LocationText>경기도 고양시</LocationText>
+            <LocationText>{mountain?.locate}</LocationText>
           </LocationContainer>
 
-          <TitleText>북한산</TitleText>
+          <TitleText>{mountain.name}</TitleText>
           <DescriptionText>기네스북에도 오른 서울의 대표산</DescriptionText>
 
           <ReviewContainer>
             <Rate>
-              <Icons.StarIcon />
+              <Icons.StarIcon size={16} />
               <RateText>4.5</RateText>
             </Rate>
             <Review>
