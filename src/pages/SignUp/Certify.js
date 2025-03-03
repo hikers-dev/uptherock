@@ -30,9 +30,12 @@ export default function Certify() {
   const [logIn, setLogIn] = useState(false);
 
   const goToMainScreen_Login = async () => {
+    // 닉네임 저장
+    RequestService.findUserId(phoneNumber)
+      .then(async req => await setItemByString(NICKNAME, req.data.userId))
+      .catch(err => console.log('에러남 ㅠㅠㅠ'));
+
     await setItemByString(IS_LOGINED, 'true');
-    // 서버에서 유저의 닉네임을 받아와 스토리지에 저장하는 코드 있어야 할것 같아요~
-    // await setItemByString(NICKNAME, nickName);
     setIsLogined(true);
   };
 

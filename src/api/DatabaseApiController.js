@@ -52,6 +52,11 @@ class RequestService {
       {headers: {'Content-Type': 'application/json'}},
     );
 
+  findUserId = phoneNumber =>
+    axios.post(`${TOKEN_URL}/auth/find-user-id/${phoneNumber}`, null, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
+
   /* posting hike informations here
   postHiking = () => axios.post(`${TOKEN_URL}/hiking`, {
     // params: {userId},
