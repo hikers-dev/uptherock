@@ -49,7 +49,11 @@ export default function Certify() {
         if (req.data == '전화번호 사용 가능') console.log('회원가입 진행');
         else if (req.data == '전화번호 사용 불가능(중복)') setLogIn(true);
       })
-      .catch(err => console.log(err.response.data));
+      .catch(err =>
+        console.log(
+          `locate=[src/pages/SignUp/Certify.js]: ${err.response.data}`,
+        ),
+      );
 
     // 테스트용
     // setVerified(true);

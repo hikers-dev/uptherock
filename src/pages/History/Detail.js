@@ -50,7 +50,11 @@ function Detail({userId, id}) {
         setAccumulatedAltitude(data.accumulatedAltitude);
         setIsCompleted(data.isCompleted);
       })
-      .catch(err => console.log(err.response.data));
+      .catch(err =>
+        console.log(
+          `locate=[src/pages/History/Detail.js]: ${err.response.data}`,
+        ),
+      );
   }, []);
 
   return (

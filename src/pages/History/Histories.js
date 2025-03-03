@@ -17,7 +17,11 @@ export default function Histories() {
     // RequestService.getAllHiking('갓현우', 1, 10 * page)
     RequestService.getAllHiking(userNickname, 1, 10 * page)
       .then(req => setUserHistories(req.data.content))
-      .catch(err => console.log(err.response.data));
+      .catch(err =>
+        console.log(
+          `locate=[src/pages/History/Histories.js]: ${err.response.data}`,
+        ),
+      );
   }, [page]);
 
   const dateHandler = date =>
