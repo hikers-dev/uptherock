@@ -15,7 +15,7 @@ export function MapProvider({children}) {
   const [totalDistance, setTotalDistance] = useState(0);
   const [totalAltitude, setTotalAltitude] = useState(0);
   const [currentAltitude, setCurrentAltitude] = useState(0);
-  const [averageSpeed, setaverageSpeed] = useState(0);
+  const [averageSpeed, setAverageSpeed] = useState(0);
   const [totalCalories, setTotalCalories] = useState(0);
   const [isUserInteraction, setIsUserInteraction] = useState(false);
   const [totalTime, setTotalTime] = useState(0);
@@ -44,7 +44,7 @@ export function MapProvider({children}) {
         totalAltitude,
         setTotalAltitude,
         averageSpeed,
-        setaverageSpeed,
+        setAverageSpeed,
         totalCalories,
         setTotalCalories,
         currentAltitude,

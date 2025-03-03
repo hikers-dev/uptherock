@@ -62,6 +62,7 @@ export default function ModalStateHandler() {
             <GreenButton
               onPress={() => {
                 setModalState(ModalState.NULL);
+                setState(MapState.IDLE);
                 navigation.navigate(MapScreen.RESULT);
               }}
               style={buttonStyle}
