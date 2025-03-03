@@ -9,6 +9,7 @@ import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
 import {Linking, Platform} from 'react-native';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
+import LottieView from 'lottie-react-native';
 
 const AppContext = createContext();
 
@@ -25,6 +26,7 @@ export default function App() {
   SystemNavigationBar.setNavigationColor('white');
 
   const [isLogined, setIsLogined] = useState(false);
+  const [splash, setSplash] = useState(true);
 
   useEffect(() => {
     const fetchLogin = async () => {
@@ -36,10 +38,7 @@ export default function App() {
       // await setItemByString(IS_LOGINED, 'false');
       // setIsLogined(false);
     };
-    fetchLogin();
-  }, []);
 
-  useEffect(() => {
     const requestLocationPermission = async () => {
       try {
         // 1. 포그라운드 위치 권한 요청
@@ -87,7 +86,11 @@ export default function App() {
       }
     };
 
+    fetchLogin();
     requestLocationPermission();
+    setTimeout(() => {
+      setSplash(false);
+    }, 2000);
   }, []);
 
   return (
@@ -98,9 +101,18 @@ export default function App() {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <AppContext.Provider value={{isLogined, setIsLogined}}>
-        {isLogined ? <BottomTab /> : <SignUpNavigator />}
-      </AppContext.Provider>
+      {splash ? (
+        <LottieView
+          style={{width: '100%', height: '100%'}}
+          source={require('@/assets/animations/splash.json')}
+          autoPlay
+          loop={false}
+        />
+      ) : (
+        <AppContext.Provider value={{isLogined, setIsLogined}}>
+          {isLogined ? <BottomTab /> : <SignUpNavigator />}
+        </AppContext.Provider>
+      )}
     </SafeAreaProvider>
   );
 }
