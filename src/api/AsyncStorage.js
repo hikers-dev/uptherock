@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import {BADGE} from '../constants/StorageKeys';
+
 /**
  *
  * * Get Usage
@@ -90,4 +92,14 @@ export const handleRecentSearch = async (key, value) => {
 
   // 스토리지 저장
   await setItemByObject(key, [value, ...searchData]);
+};
+
+export const handleAddBadge = async value => {
+  const badges = await getItemByObject(BADGE);
+  const badgeIdList = badges.map(badge => badge.id);
+
+  // 이미 보유중인 뱃지면 저장 안 함
+  if (badgeIdList.includes(value.id)) return;
+
+  await setItemByObject(BADGE, [...badges, value]);
 };

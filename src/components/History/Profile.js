@@ -1,11 +1,11 @@
 import styled from 'styled-components/native';
 
+import {useHistoryContext} from '../../context/HistoryContext';
 import GlobalColor from '@/GlobalColor';
 import {Text4Regular, Text6SemiBold, Text7Bold} from '../FontText';
-import {useHistoryContext} from '../../context/HistoryContext';
 
 export default function Profile() {
-  const {userNickname} = useHistoryContext();
+  const {userNickname, getBadgesCount} = useHistoryContext();
 
   return (
     <Container>
@@ -21,7 +21,7 @@ export default function Profile() {
           </InfoText>
           <Line />
           <InfoText>
-            배지수<NumberText>{100}</NumberText>
+            배지수<NumberText>{getBadgesCount()}</NumberText>
           </InfoText>
         </InfoDetail>
       </InfoContainer>

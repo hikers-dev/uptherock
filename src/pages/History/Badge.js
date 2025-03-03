@@ -2,46 +2,53 @@
 import {FlatList} from 'react-native';
 import styled from 'styled-components/native';
 
+import {useHistoryContext} from '../../context/HistoryContext';
 import mountain_data from '@/assets/datas/mountain_data';
 import GlobalColor from '../../GlobalColor';
-
-import CommonStructure from '../../components/History/CommonStructure';
 import {Text7Bold} from '../../components/FontText';
 
+import CommonStructure from '../../components/History/CommonStructure';
+
 export default function Badge() {
-  /** 요기 ASYNCSTORAGE로 관리하는거 만들어야함 */
-  const earnedBadgesIndex = [1, 5, 8];
+  const {earnedBadges} = useHistoryContext();
+  const earnedBadgesList = earnedBadges.map(item => item.id);
 
   const sortedDatas = datas => {
-    const earnedBadges = [];
-    const unearnedBadges = [];
+    const earned = [];
+    const unearned = [];
 
     datas.forEach(item => {
+      const index = earnedBadgesList.indexOf(item.id);
+
       if (!item.badge);
-      else if (earnedBadgesIndex.includes(item.id)) earnedBadges.push(item);
-      else unearnedBadges.push(item);
+      else if (index >= 0)
+        earned.push({
+          data: item,
+          date: earnedBadges[index].date,
+        });
+      else unearned.push({data: item});
     });
 
-    return earnedBadges.concat(unearnedBadges);
+    return earned.concat(unearned);
   };
 
   return (
     <CommonStructure head={'배지함'}>
       <FlatList
         data={sortedDatas(mountain_data)}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item.data.id.toString()}
         numColumns={3}
         renderItem={({item}) => (
           <ItemContainer>
             {/* 아 뭔가 최적화하고싶다. 계속 includes 검사하는게 맘에 안듬 */}
-            {earnedBadgesIndex.includes(item.id) ? (
+            {earnedBadgesList?.includes(item.data.id) ? (
               <>
-                <CustomImage source={item.badge} />
-                <NameText>{item.name}</NameText>
-                <DateText>00.00.00 획득</DateText>
+                <CustomImage source={item.data.badge} />
+                <NameText>{item.data.name}</NameText>
+                <DateText>{item.date} 획득</DateText>
               </>
             ) : (
-              <CustomImage source={item.badge} style={{opacity: 0.3}} />
+              <CustomImage source={item.data.badge} style={{opacity: 0.3}} />
             )}
           </ItemContainer>
         )}

@@ -3,7 +3,11 @@ import {useEffect, useState} from 'react';
 import styled from 'styled-components/native';
 
 import {NICKNAME} from '@/constants/StorageKeys';
-import {getItemByString} from '@/api/AsyncStorage';
+import {
+  getItemByString,
+  handleAddBadge,
+  setItemByObject,
+} from '../../api/AsyncStorage';
 import RequestService from '@/api/DatabaseApiController';
 import {ResultProvider, useResultContext} from '../../context/ResultContext';
 import GlobalColor from '../../GlobalColor';
@@ -41,7 +45,7 @@ function Result() {
 
   useEffect(() => {
     RequestService.getRecentHiking(userNickname)
-      .then(req => {
+      .then(async req => {
         const data = req.data;
         setMountainName(data.mountainName);
         setMountainPeakName(mountain_data[data.mountainId - 1]?.peak_name);
@@ -58,8 +62,15 @@ function Result() {
         setRestTime(data.restTime);
         setAccumulatedAltitude(data.accumulatedAltitude);
         setIsCompleted(data.isCompleted);
+        if (data.isCompleted)
+          await handleAddBadge({
+            id: data.mountainId,
+            date: `${date.getFullYear()}.${date.getMonth()}.${date.getDate()}`,
+          });
       })
-      .catch(err => console.log(err.response.data));
+      .catch(err =>
+        console.log(`locate=[src/pages/Map/Result.js]: ${err.response.data}`),
+      );
   }, [userNickname]);
 
   return (
