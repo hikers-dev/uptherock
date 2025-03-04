@@ -10,13 +10,6 @@ const useHikingTimer = () => {
     let totalTimer = null; // 🔥 totalTime 증가용 타이머
     let restTimer = null; // 🔥 restTime 증가용 타이머
 
-    console.log(
-      '✅ useHikingTimer 실행됨 - state:',
-      state,
-      'modalState:',
-      modalState,
-    );
-
     // 🔴 모든 타이머를 종료하는 조건 (COMPLETE)
     if (modalState === 'complete') {
       BackgroundTimer.clearInterval(totalTimer);

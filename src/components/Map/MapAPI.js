@@ -3,11 +3,7 @@ import {View, Dimensions, StyleSheet, Text} from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
 import axios from 'axios';
 import styled from 'styled-components/native';
-import {
-  haversine,
-  calculateCaloriesBurned,
-  fetchMatchedRoute,
-} from '../../utils/mapUtils';
+
 import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
 import useHikingTimer from '../../hooks/useHikingTimer';
@@ -31,42 +27,42 @@ export default function MapAPI({
   const cameraRef = useRef(null);
 
   // ✅ 트래킹 종료 시 서버로 데이터 전송
-  useEffect(() => {
-    if (modalState === ModalState.COMPLETE) {
-      const sendPostRequest = async () => {
-        const payload = {
-          mountainName: '관악산',
-          totalTime: totalTime || 0,
-          distance: totalDistance || 0,
-          accumulatedAltitude: totalAltitude || 0,
-          currentAltitude: currentAltitude || 0,
-          caloriesBurned: calculateCaloriesBurned(totalDistance),
-          geoJsonCoordinates: JSON.stringify({
-            type: 'LineString',
-            coordinates:
-              locationHistory.length > 0 ? locationHistory : [[0, 0]],
-          }),
-        };
-        try {
-          console.log('📡 POST 요청 데이터:', JSON.stringify(payload, null, 2));
-          const response = await axios.post(
-            'http://15.164.101.201:8080/record',
-            payload,
-            {
-              headers: {'Content-Type': 'application/json'},
-            },
-          );
-          console.log('✅ 서버 응답:', response.status, response.data);
-        } catch (error) {
-          console.error(
-            '❌ 서버 요청 실패:',
-            error.response ? error.response.data : error.message,
-          );
-        }
-      };
-      sendPostRequest();
-    }
-  }, [modalState]);
+  // useEffect(() => {
+  //   if (modalState === ModalState.COMPLETE) {
+  //     const sendPostRequest = async () => {
+  //       const payload = {
+  //         mountainName: '관악산',
+  //         totalTime: totalTime || 0,
+  //         distance: totalDistance || 0,
+  //         accumulatedAltitude: totalAltitude || 0,
+  //         currentAltitude: currentAltitude || 0,
+  //         caloriesBurned: calculateCaloriesBurned(totalDistance),
+  //         geoJsonCoordinates: JSON.stringify({
+  //           type: 'LineString',
+  //           coordinates:
+  //             locationHistory.length > 0 ? locationHistory : [[0, 0]],
+  //         }),
+  //       };
+  //       try {
+  //         console.log('📡 POST 요청 데이터:', JSON.stringify(payload, null, 2));
+  //         const response = await axios.post(
+  //           'http://15.164.101.201:8080/record',
+  //           payload,
+  //           {
+  //             headers: {'Content-Type': 'application/json'},
+  //           },
+  //         );
+  //         console.log('✅ 서버 응답:', response.status, response.data);
+  //       } catch (error) {
+  //         console.error(
+  //           '❌ 서버 요청 실패:',
+  //           error.response ? error.response.data : error.message,
+  //         );
+  //       }
+  //     };
+  //     sendPostRequest();
+  //   }
+  // }, [modalState]);
 
   return (
     <Container style={{height: height, width: width}}>
