@@ -57,12 +57,38 @@ class RequestService {
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
     });
 
-  /* posting hike informations here
-  postHiking = () => axios.post(`${TOKEN_URL}/hiking`, {
-    // params: {userId},
-    // headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-  });
-  */
+  postHiking = (
+    userId, // String
+    hikeDate, // DateTime
+    mountainName, // String
+    totalTime, // Double
+    restTime, // Double
+    distance, // Double
+    speed, // Double
+    accumulatedAltitude, // double
+    caloriesBurned, // double
+    geoJsonCoordinates, // String
+    mountainId, // Long
+    isCompleted, // Boolean
+  ) =>
+    axios.post(
+      `${TOKEN_URL}/hiking`,
+      {
+        userId,
+        hikeDate,
+        mountainName,
+        totalTime,
+        restTime,
+        distance,
+        speed,
+        accumulatedAltitude,
+        caloriesBurned,
+        geoJsonCoordinates,
+        mountainId,
+        isCompleted,
+      },
+      {headers: {'Content-Type': 'application/json'}},
+    );
 
   getRecentHiking = userId =>
     axios.get(`${TOKEN_URL}/hiking/${userId}/recent`, {

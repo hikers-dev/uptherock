@@ -1,21 +1,72 @@
+import {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import styled, {css} from 'styled-components';
 
+import RequestService from '../../api/DatabaseApiController';
+import {getItemByString} from '../../api/AsyncStorage';
+import {NICKNAME} from '../../constants/StorageKeys';
+import {MapScreen} from '../../constants/ScreenNames';
+import {MapState, ModalState} from '../../constants/Map';
+import {useMapContext} from '../../context/MapContext';
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
-import {MapScreen} from '../../constants/ScreenNames';
 import {Text5Medium} from '../FontText';
-import {GrayButton, GreenButton} from '../Buttons';
-import {useMapContext} from '../../context/MapContext';
-import {MapState, ModalState} from '../../constants/Map';
 
+import {GrayButton, GreenButton} from '../Buttons';
 import GreenBoxModal from './GreenBoxModal';
 import GreenBoxOption from './GreenBoxOption';
 
 export default function ModalStateHandler() {
   const navigation = useNavigation();
-  const {setState, modalState, setModalState, isCertificated, setLocation} =
-    useMapContext();
+  const {
+    setState,
+    modalState,
+    setModalState,
+    isCertificated,
+    setLocation,
+    location,
+    totalTime,
+    restTime,
+    totalDistance,
+    totalAltitude,
+    matchedLocationHistory,
+  } = useMapContext();
+  const [userNickname, setUserNickname] = useState('');
+
+  useEffect(() => {
+    const fetchNickname = async () => {
+      const result = await getItemByString(NICKNAME);
+      setUserNickname(result);
+    };
+    fetchNickname();
+  }, []);
+
+  const handleClimbComplete = () => {
+    RequestService.postHiking(
+      userNickname,
+      new Date(),
+      location, // lcoation이 산 이름만 들어가나?
+      totalTime,
+      restTime,
+      totalDistance,
+      averageSpeed, // 이것만 넣으면 되는건가? 평균속도 넣어야 되긴 함
+      totalAltitude, // totalAltitude가 누적고도 맞겠죠?
+      totalCalories,
+      matchedLocationHistory.toString(), // String값으로 들어가야함
+      /** 등산시작하면 mountain_data 훑어서 1km? 내에 정상 있으면 그 중에서 선택하는건가요?
+       * 만약 그렇게 하면 선택한 것의 산 id를 저장해서 여기에 넣어야 할 듯
+       * location 값도 그런식으로 저장하고, UI에는 {산이름} / {산정상이름} 이렇게 뜨려나요
+       */
+      12, // 산 id 들어가야 함
+      // 산 정상 500m인가 안쪽으로 들어가면 완등으로 자동 적용해서 변수 여기에 넣으면 되겠네요
+      false, // 완등 했는지 bool 값 들어가야 함
+    )
+      .then(req => console.log(`등산정보 보내기 성공 data: ${req.data}`))
+      .catch(err => console.log(`등산정보 보내기 실패: ${err.response.data}`));
+
+    setModalState(ModalState.NULL);
+    navigation.navigate(MapScreen.RESULT);
+  };
 
   switch (modalState) {
     case ModalState.SELECT:
@@ -60,11 +111,7 @@ export default function ModalStateHandler() {
               뒤로가기
             </GrayButton>
             <GreenButton
-              onPress={() => {
-                setModalState(ModalState.NULL);
-                setState(MapState.IDLE);
-                navigation.navigate(MapScreen.RESULT);
-              }}
+              onPress={handleClimbComplete}
               style={buttonStyle}
               weight={7}
               size={15}>
