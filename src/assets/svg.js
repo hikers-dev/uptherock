@@ -374,7 +374,7 @@ const Icons = {
     // </Svg>
     /** 통채로 만듬 */
     <Svg
-      width={180 + props.height}
+      width={(props.height * 180) / 37}
       height={props.height}
       viewBox="0 0 180 37"
       fill="none"

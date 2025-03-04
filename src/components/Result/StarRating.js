@@ -1,32 +1,33 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {Animated, Easing, PanResponder, useAnimatedValue} from 'react-native';
+import {PanResponder} from 'react-native';
 import styled from 'styled-components/native';
 
 import {useResultContext} from '../../context/ResultContext';
 import Icons from '../../assets/svg';
+import Animated, {
+  Extrapolation,
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import GlobalColor from '../../GlobalColor';
 
 export default function StarRating({setValue}) {
   const {setScrollAble} = useResultContext();
   const [ViewPosX, setViewPosX] = useState(0);
   const [starRatingWidth, setStarRatingWidth] = useState(0);
-  const step = useMemo(() => starRatingWidth / 5, [starRatingWidth]);
-  const [panX, setPanX] = useState(0);
-  const AnimatedX = useAnimatedValue(0);
+  const step = useMemo(() => 140 / 5, []);
+  const panX = useSharedValue(0);
 
-  useEffect(() => {
-    Animated.timing(AnimatedX, {
-      toValue: panX,
-      duration: 150,
-      easing: Easing.inOut(Easing.quad),
-      useNativeDriver: false,
-    }).start();
-  }, [panX]);
-
-  const translateX = AnimatedX.interpolate({
-    inputRange: [0, 5],
-    outputRange: [0, starRatingWidth],
-    extrapolate: 'clamp',
-  });
+  const animatedStyle = useAnimatedStyle(() => ({
+    width: interpolate(
+      panX.value,
+      [0, 5],
+      [0, starRatingWidth],
+      Extrapolation.CLAMP,
+    ),
+  }));
 
   const panResponders = useMemo(
     () =>
@@ -37,27 +38,33 @@ export default function StarRating({setValue}) {
         onPanResponderGrant: (event, gestureState) => {
           setScrollAble(false);
           // 사용자의 초기 터치 위치 + 이동 위치 - View의 x 위치
-          setPanX(
-            Math.floor((gestureState.x0 + gestureState.dx - ViewPosX) / step),
+          const rate = Math.floor(
+            (gestureState.x0 + gestureState.dx - ViewPosX) / step,
           );
+          panX.value = withTiming(rate, {duration: 100});
         },
         onPanResponderMove: (event, gestureState) => {
-          setPanX(
-            Math.floor((gestureState.x0 + gestureState.dx - ViewPosX) / step),
+          const rate = Math.floor(
+            (gestureState.x0 + gestureState.dx - ViewPosX) / step,
           );
+          panX.value = withTiming(rate, {duration: 100});
         },
         onPanResponderRelease: (event, gestureState) => {
-          setPanX(
-            Math.floor((gestureState.x0 + gestureState.dx - ViewPosX) / step),
+          const rate = Math.floor(
+            (gestureState.x0 + gestureState.dx - ViewPosX) / step,
           );
+          panX.value = withTiming(rate, {duration: 100});
 
+          setValue(Math.min(5, Math.max(0, rate)));
           setScrollAble(true);
         },
         onPanResponderTerminate: (event, gestureState) => {
-          setPanX(
-            Math.floor((gestureState.x0 + gestureState.dx - ViewPosX) / step),
+          const rate = Math.floor(
+            (gestureState.x0 + gestureState.dx - ViewPosX) / step,
           );
+          panX.value = withTiming(rate, {duration: 100});
 
+          setValue(Math.min(5, Math.max(0, rate)));
           setScrollAble(true);
         },
         onShouldBlockNativeResponder: (evt, gestureState) => {
@@ -81,34 +88,34 @@ export default function StarRating({setValue}) {
 
   return (
     <Container onLayout={ContainerOnLayout}>
-      <WhiteBackground
-        pointerEvents={'none'}
-        style={{width: starRatingWidth, height: 25, position: 'absolute'}}
-      />
-      <AnimatedView
-        pointerEvents={'none'}
-        style={{width: translateX, height: 25, position: 'absolute'}}
-      />
+      <StarBackground pointerEvents={'none'} style={{width: starRatingWidth}} />
+      <AnimatedView pointerEvents={'none'} style={animatedStyle} />
       <StarsContainer
         onLayout={StarsContainerOnLayout}
         {...panResponders.panHandlers}>
-        <Icons.InvisibleStarIcon size={25} />
-        <Icons.InvisibleStarIcon size={25} />
-        <Icons.InvisibleStarIcon size={25} />
-        <Icons.InvisibleStarIcon size={25} />
-        <Icons.InvisibleStarIcon size={25} />
+        <Icons.InvisibleStarIcon
+          height={31}
+          background={GlobalColor.GrayScale[20]}
+        />
       </StarsContainer>
     </Container>
   );
 }
 
-const Container = styled.View``;
-const StarsContainer = styled.View`
+const Container = styled.View`
   align-items: center;
   flex-direction: row;
-  /* gap: 7px; */
 `;
-const AnimatedView = styled(Animated.View)``;
-const WhiteBackground = styled.View`
+const StarBackground = styled.View`
+  position: absolute;
+  height: 29px;
   background-color: ${GlobalColor.GrayScale[50]};
+`;
+const AnimatedView = styled(Animated.View)`
+  position: absolute;
+  height: 29px;
+  background-color: ${GlobalColor.Main.main};
+`;
+const StarsContainer = styled.View`
+  height: 30px;
 `;

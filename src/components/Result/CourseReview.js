@@ -1,5 +1,12 @@
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
+import Animated, {
+  Extrapolation,
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import styled from 'styled-components/native';
 
 import {MapScreen} from '../../constants/ScreenNames';
@@ -10,16 +17,9 @@ import {GreenButton, WhiteReviewButton} from '../Buttons';
 
 import ResultItemBox from './ResultItemBox';
 import StarRating from './StarRating';
-import {Animated, Easing, useAnimatedValue} from 'react-native';
-import {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
 
 // TODO: 상세리뷰 작성 여부 상태에 따라 버튼 변화
 // TODO: 상세리뷰 화면 및 기능
-// TODO: 별 갯수 변화 애니메이션 ( PanResponder, Animated(Reanimated) )
 
 export default function CourseReview() {
   const navigation = useNavigation();
@@ -30,25 +30,10 @@ export default function CourseReview() {
   const [infoStar, setInfoStar] = useState(0);
 
   const [isSaved, setIsSaved] = useState(false);
+  const [isCanSave, setIsCanSave] = useState(false);
   const [isDetailReview, setIsDetailReview] = useState(false);
 
-  // const ratingAnim = useSharedValue(0);
-
-  // // totalStar가 변경될 때 애니메이션 실행
-  // useEffect(() => {
-  //   ratingAnim.value = withTiming(totalStar, {
-  //     duration: 150,
-  //   });
-  // }, [totalStar]);
-
-  // const animatedStyle = useAnimatedStyle(() => ({
-  //   width: (ratingAnim.value / 5) * 224,
-  // }));
-
-  useEffect(() => {
-    const avg = (viewStar + routeStar + infoStar) / 3;
-    setTotalStar(avg);
-  }, [viewStar, routeStar, infoStar]);
+  const ratingAnim = useSharedValue(0.0);
 
   const starDetailCategories = [
     {
@@ -90,6 +75,29 @@ export default function CourseReview() {
   ];
   const buttonStyle = {height: 48, flex: 1};
 
+  // totalStar가 변경될 때 애니메이션 실행
+  useEffect(() => {
+    ratingAnim.value = withTiming(totalStar, {duration: 150});
+  }, [totalStar]);
+  const animatedStyle = useAnimatedStyle(() => ({
+    // width: (ratingAnim.value / 5) * 224,
+    width: interpolate(ratingAnim.value, [0, 5], [0, 224], Extrapolation.CLAMP),
+  }));
+
+  useEffect(() => {
+    const avg = (viewStar + routeStar + infoStar) / 3;
+    setTotalStar(avg);
+
+    setIsCanSave(viewStar && routeStar && infoStar);
+    setIsSaved(false);
+  }, [viewStar, routeStar, infoStar]);
+
+  const handleSaveRate = () => {
+    console.log('저장하세용');
+
+    setIsSaved(true);
+  };
+
   return (
     <ResultItemBox title={'등산로 리뷰'}>
       <Container>
@@ -103,7 +111,7 @@ export default function CourseReview() {
 
           <StarsContainer>
             <StarBackground />
-            {/* <StarRatingView style={animatedStyle} /> */}
+            <StarRatingView style={animatedStyle} />
             <Icons.InvisibleStarIcon height={47} background={'white'} />
           </StarsContainer>
         </TotalStars>
@@ -116,22 +124,7 @@ export default function CourseReview() {
               <GrayText style={{display: item.value ? 'flex' : 'none'}}>
                 {item.coment[item.value - 1]}
               </GrayText>
-              {/* 스와이프로 정할 수도 있으면 좋을 듯 */}
-              <StarsContainer style={{gap: 7}}>
-                {[1, 2, 3, 4, 5].map(index => (
-                  <StarButton
-                    key={index}
-                    onPressIn={() => item.setValue(index)}>
-                    <Icons.StarIcon
-                      size={25}
-                      color={index <= item.value ? GlobalColor.Main.main : null}
-                    />
-                  </StarButton>
-                ))}
-              </StarsContainer>
-              {/* 일단 포기
               <StarRating setValue={item.setValue} />
-              */}
             </Item>
           ))}
         </StarDetails>
@@ -153,16 +146,24 @@ export default function CourseReview() {
                 style={buttonStyle}
               /> */}
 
-              {!isSaved && (
-                // 별점 세 개 다 안 주면 회색버튼 이어야 함.
-                <GreenButton
-                  onPress={() => console.log('저장하세용')}
-                  style={buttonStyle}
-                  weight={7}
-                  size={16}>
-                  저장
-                </GreenButton>
-              )}
+              {/* {!isSaved && ( */}
+              <GreenButton
+                onPress={handleSaveRate}
+                style={[
+                  buttonStyle,
+                  {
+                    backgroundColor:
+                      isCanSave && !isSaved
+                        ? GlobalColor.Main.main
+                        : GlobalColor.GrayScale[50],
+                  },
+                ]}
+                weight={7}
+                size={16}
+                disabled={!isCanSave || isSaved}>
+                저장
+              </GreenButton>
+              {/* )} */}
             </>
           )}
         </ButtonContainer>
@@ -191,9 +192,10 @@ const StarBackground = styled.View`
   height: 44px;
   background-color: ${GlobalColor.GrayScale[50]};
 `;
-const StarRatingView = styled.View`
+const StarRatingView = styled(Animated.View)`
   position: absolute;
   height: 44px;
+  background-color: ${GlobalColor.Main.main};
 `;
 
 const StarDetails = styled.View`
@@ -218,7 +220,6 @@ const For = styled(Text7Bold)`
   font-size: 16px;
   letter-spacing: -0.2px;
 `;
-const StarButton = styled.Pressable``;
 
 const StarsContainer = styled.View`
   align-items: center;
