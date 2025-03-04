@@ -7,7 +7,6 @@ import {
   Text,
   TextInput,
   PermissionsAndroid,
-  Linking,
   Platform,
 } from 'react-native';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
@@ -15,7 +14,7 @@ import LottieView from 'lottie-react-native';
 
 // local modules?
 import {getItemByString} from './api/AsyncStorage';
-import {IS_LOGINED, NICKNAME} from './constants/StorageKeys';
+import {IS_LOGINED} from './constants/StorageKeys';
 
 // componenets, navigators
 import SignUpNavigator from './navigators/SignUpNavigator';
@@ -42,56 +41,56 @@ export default function App() {
       setIsLogined(result === 'true');
     };
 
-  const requestLocationPermission = async () => {
-    if (Platform.OS === 'android') {
-      try {
-        const permissions = [
-          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-          PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION,
-          PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
-        ];
+    const requestLocationPermission = async () => {
+      if (Platform.OS === 'android') {
+        try {
+          const permissions = [
+            PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+            PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION,
+            PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
+          ];
 
-        // ✅ Android 9(API 28) 이상일 경우 Foreground Service 권한 추가
-        if (
-          parseInt(Platform.Version, 10) >= 28 &&
-          PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE
-        ) {
-          permissions.push(PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE);
+          // ✅ Android 9(API 28) 이상일 경우 Foreground Service 권한 추가
+          if (
+            parseInt(Platform.Version, 10) >= 28 &&
+            PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE
+          ) {
+            permissions.push(PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE);
+          }
+
+          // ✅ Android 13(API 33) 이상일 경우 POST_NOTIFICATIONS 추가
+          if (parseInt(Platform.Version, 10) >= 33) {
+            permissions.push(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+          }
+
+          const granted = await PermissionsAndroid.requestMultiple(permissions);
+          console.log('🔍 권한 요청 결과:', granted);
+
+          return (
+            granted[PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION] ===
+              PermissionsAndroid.RESULTS.GRANTED &&
+            granted[PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION] ===
+              PermissionsAndroid.RESULTS.GRANTED &&
+            granted[
+              PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION
+            ] === PermissionsAndroid.RESULTS.GRANTED &&
+            (parseInt(Platform.Version, 10) < 28 ||
+              (PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE &&
+                granted[PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE] ===
+                  PermissionsAndroid.RESULTS.GRANTED)) &&
+            (parseInt(Platform.Version, 10) < 33 ||
+              granted[PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS] ===
+                PermissionsAndroid.RESULTS.GRANTED)
+          );
+        } catch (err) {
+          console.warn('❌ 권한 요청 실패:', err);
+          return false;
         }
-
-        // ✅ Android 13(API 33) 이상일 경우 POST_NOTIFICATIONS 추가
-        if (parseInt(Platform.Version, 10) >= 33) {
-          permissions.push(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
-        }
-
-        const granted = await PermissionsAndroid.requestMultiple(permissions);
-        console.log('🔍 권한 요청 결과:', granted);
-
-        return (
-          granted[PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION] ===
-            PermissionsAndroid.RESULTS.GRANTED &&
-          granted[PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION] ===
-            PermissionsAndroid.RESULTS.GRANTED &&
-          granted[PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION] ===
-            PermissionsAndroid.RESULTS.GRANTED &&
-          (parseInt(Platform.Version, 10) < 28 ||
-            (PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE &&
-              granted[PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE] ===
-                PermissionsAndroid.RESULTS.GRANTED)) &&
-          (parseInt(Platform.Version, 10) < 33 ||
-            granted[PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS] ===
-              PermissionsAndroid.RESULTS.GRANTED)
-        );
-      } catch (err) {
-        console.warn('❌ 권한 요청 실패:', err);
-        return false;
       }
-    }
-    return true;
-  };
+      return true;
+    };
 
     fetchLogin();
-  useEffect(() => {
     requestLocationPermission();
     setTimeout(() => {
       setSplash(false);
