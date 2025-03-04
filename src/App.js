@@ -1,15 +1,25 @@
+// modules import
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
-import {StatusBar, Text, TextInput, PermissionsAndroid} from 'react-native';
 import {createContext, useContext, useEffect, useState} from 'react';
-
-import {getItemByString, setItemByString} from './api/AsyncStorage';
-import {IS_LOGINED} from './constants/StorageKeys';
-import SignUpNavigator from './navigators/SignUpNavigator';
-import BottomTab from './navigators/BottomTab';
-import {Linking, Platform} from 'react-native';
+import {
+  StatusBar,
+  Text,
+  TextInput,
+  PermissionsAndroid,
+  Linking,
+  Platform,
+} from 'react-native';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import LottieView from 'lottie-react-native';
+
+// local modules?
+import {getItemByString} from './api/AsyncStorage';
+import {IS_LOGINED} from './constants/StorageKeys';
+
+// componenets, navigators
+import SignUpNavigator from './navigators/SignUpNavigator';
+import BottomTab from './navigators/BottomTab';
 
 const AppContext = createContext();
 
