@@ -10,7 +10,7 @@ import {
 import {createContext, useContext, useEffect, useState} from 'react';
 
 import {getItemByString, setItemByString} from './api/AsyncStorage';
-import {IS_LOGINED, NICKNAME} from './constants/StorageKeys';
+import {IS_LOGINED} from './constants/StorageKeys';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import BottomTab from './navigators/BottomTab';
 
