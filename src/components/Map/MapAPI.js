@@ -11,6 +11,7 @@ import {
 import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
 import useHikingTimer from '../../hooks/useHikingTimer';
+import useCurrentLocation from '../../hooks/useUserLocation';
 console.log('✅ MapState:', MapState);
 console.log('✅ MapState.START:', MapState?.START);
 
@@ -22,27 +23,11 @@ export default function MapAPI({
   width = Dimensions.get('window').width,
 }) {
   useHikingTimer();
-  const {
-    userLocation,
-    setUserLocation,
-    totalDistance,
-    setTotalDistance,
-    state,
-    modalState,
-    totalAltitude,
-    totalTime,
-    setTotalAltitude,
-    currentAltitude,
-    setCurrentAltitude,
-    matchedLocationHistory,
-    setMatchedLocationHistory,
-    locationHistory,
-    setLocationHistory,
-    averAverageSpeed,
-  } = useMapContext();
+  const {location, error} = useCurrentLocation();
+  const {userLocation, totalDistance, modalState, totalAltitude, totalTime} =
+    useMapContext();
 
   const cameraRef = useRef(null);
-  console.log(userLocation);
 
   // ✅ 트래킹 종료 시 서버로 데이터 전송
   useEffect(() => {
@@ -95,7 +80,7 @@ export default function MapAPI({
             animationDuration={0}
           />
           <MapboxGL.UserLocation visible={true} />
-          {/* 원본 GPS 경로 (푸른색) */}
+          {/* 원본 GPS 경로 (푸른색)
           {locationHistory.length > 1 && (
             <MapboxGL.ShapeSource
               id="originalRoute"
@@ -105,7 +90,7 @@ export default function MapAPI({
                 style={{lineColor: 'blue', lineWidth: 3}}
               />
             </MapboxGL.ShapeSource>
-          )}
+          )} */}
 
           {/* Map Matching 적용된 경로 (빨간색)
           {matchedLocationHistory.length > 1 && (
@@ -123,7 +108,10 @@ export default function MapAPI({
         {/* 📍 현재 위치 표시 */}
         <View style={styles.infoBox}>
           <Text style={styles.infoText}>
-            📍 현재 위치: {userLocation[1]}, {userLocation[0]}
+            📍 현재 위치:{' '}
+            {location
+              ? `${location.longitude}, ${location.latitude}`
+              : '위치 정보를 가져오는 중...'}
           </Text>
         </View>
       </View>

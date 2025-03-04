@@ -39,57 +39,25 @@ export default function App() {
     fetchLogin();
   }, []);
 
+  const requestLocationPermission = async () => {
+    if (Platform.OS === 'android') {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        {
+          title: '위치 권한 요청',
+          message: '앱에서 위치 정보를 사용하려면 권한이 필요합니다.',
+          buttonNeutral: '나중에',
+          buttonNegative: '거부',
+          buttonPositive: '허용',
+        },
+      );
+      return granted === PermissionsAndroid.RESULTS.GRANTED;
+    }
+    return true; // iOS는 자동으로 권한 요청됨
+  };
   useEffect(() => {
-    const requestLocationPermission = async () => {
-      try {
-        // 1. 포그라운드 위치 권한 요청
-        const fineLocationGranted = await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-        );
-
-        if (fineLocationGranted === PermissionsAndroid.RESULTS.GRANTED) {
-          console.log('포그라운드 위치 권한 허용됨');
-
-          // 2. Android 10(Q) 이상에서 백그라운드 위치 권한 요청
-          if (Platform.Version >= 29) {
-            const backgroundLocationGranted = await PermissionsAndroid.request(
-              PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
-              {
-                title: '백그라운드 위치 권한 요청',
-                message:
-                  '앱이 백그라운드에서도 위치를 추적할 수 있도록 허용해주세요.',
-                buttonNeutral: '나중에',
-                buttonNegative: '거부',
-                buttonPositive: '허용',
-              },
-            );
-
-            if (
-              backgroundLocationGranted === PermissionsAndroid.RESULTS.GRANTED
-            ) {
-              console.log('백그라운드 위치 권한 허용됨');
-            } else {
-              console.log('백그라운드 위치 권한 거부됨');
-              if (Platform.Version >= 30) {
-                // Android 11 이상에서는 설정 앱으로 이동 유도
-                console.log(
-                  '설정 앱에서 직접 백그라운드 권한을 허용해야 합니다.',
-                );
-                Linking.openSettings();
-              }
-            }
-          }
-        } else {
-          console.log('포그라운드 위치 권한 거부됨');
-        }
-      } catch (err) {
-        console.warn(err);
-      }
-    };
-
     requestLocationPermission();
   }, []);
-
   return (
     <SafeAreaProvider>
       <StatusBar
