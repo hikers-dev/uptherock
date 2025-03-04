@@ -50,7 +50,6 @@ const useUserLocation = () => {
       appStateListener.remove();
     };
   }, []);
-
   return {location, error};
 };
 

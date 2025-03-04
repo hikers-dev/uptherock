@@ -7,7 +7,9 @@ import styled from 'styled-components/native';
 import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
 import useHikingTimer from '../../hooks/useHikingTimer';
+
 import useUserLocation from '../../hooks/useUserLocation';
+
 console.log('✅ MapState:', MapState);
 
 const MAPBOX_ACCESS_TOKEN =
@@ -18,7 +20,6 @@ export default function MapAPI({
   width = Dimensions.get('window').width,
 }) {
   useHikingTimer();
-
   const {location, error} = useUserLocation();
   const {userLocation, totalDistance, modalState, totalAltitude, totalTime} =
     useMapContext();
