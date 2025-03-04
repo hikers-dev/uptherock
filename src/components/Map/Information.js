@@ -6,7 +6,7 @@ import {Text5Medium, Text7Bold} from '../FontText';
 import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
 import {GreenButton, WhiteButton} from '../Buttons';
-import {useInterval, formatTime, useTrackingTime} from '../../utils/timeUtils';
+import {formatTime} from '../../utils/timeUtils';
 
 import Location from './Location';
 
@@ -26,7 +26,6 @@ export default function Information() {
     averageSpeed,
     setaverageSpeed,
   } = useMapContext();
-  useTrackingTime();
 
   const buttonStates = {
     [MapState.IDLE]: {

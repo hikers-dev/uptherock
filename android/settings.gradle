@@ -4,3 +4,5 @@ extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autoli
 rootProject.name = 'UpTheRock'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
+include ':voximplant_react-native-foreground-service'
+project(':voximplant_react-native-foreground-service').projectDir = new File(rootProject.projectDir, '../node_modules/@voximplant/react-native-foreground-service/android')
