@@ -9,7 +9,7 @@ const ForegroundService = {
       name: 'Foreground Service Channel',
       description: 'Tracks user location',
       enableVibration: false,
-      importance: 2,
+      importance: 4,
     };
 
     await VIForegroundService.createNotificationChannel(channelConfig);

@@ -9,7 +9,6 @@ import {MapState, ModalState} from '../../constants/Map';
 import useHikingTimer from '../../hooks/useHikingTimer';
 import useUserLocation from '../../hooks/useUserLocation';
 console.log('✅ MapState:', MapState);
-console.log('✅ MapState.START:', MapState?.START);
 
 const MAPBOX_ACCESS_TOKEN =
   'sk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbTdvZWZ2a2QwNjNsMmpxeTZwb2xxb2FtIn0.4rLgH2rikcXsShYwH8MjxQ';

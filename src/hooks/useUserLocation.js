@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react';
 import {AppState} from 'react-native';
 import Geolocation from 'react-native-geolocation-service';
-import ForegroundService from '../utils/VIForegroundService';
+import ForegroundService from '../utils/ForegroundService';
 
 const useUserLocation = () => {
   const [location, setLocation] = useState(null);
