@@ -1,46 +1,52 @@
 import {useState, useEffect} from 'react';
 import Geolocation from 'react-native-geolocation-service';
+import ForegroundService from '../utils/VIForegroundService';
 
 const useCurrentLocation = () => {
   const [location, setLocation] = useState(null);
   const [error, setError] = useState(null);
+  let locationInterval = null;
 
   useEffect(() => {
-    let locationInterval;
-
     const getLocation = () => {
       Geolocation.getCurrentPosition(
         position => {
-          if (position && position.coords) {
-            setLocation(position.coords); // ✅ 좌표가 있을 때만 업데이트
-          } else {
-            setLocation({latitude: 0, longitude: 0}); // ✅ 기본 좌표 설정 (예: 0, 0)
-          }
+          setLocation(position.coords);
           setError(null);
         },
         error => {
-          setLocation(null); // ❌ 기존 방식: null 값 설정 → 문제 발생 가능
           setError(error.message);
         },
         {enableHighAccuracy: true, timeout: 9000, maximumAge: 10000},
       );
     };
 
-    // 최초 1회 실행
-    getLocation();
+    const startTracking = async () => {
+      const hasPermission = await requestLocationPermission();
+      if (!hasPermission) {
+        setError('위치 권한이 없습니다.');
+        return;
+      }
 
-    // 10초마다 위치 가져오기
-    locationInterval = setInterval(() => {
+      // ✅ 포그라운드 서비스 시작
+      ForegroundService.start();
+
+      // ✅ 최초 위치 업데이트
       getLocation();
-    }, 10000); // 10000ms = 10초
 
-    // 컴포넌트가 언마운트될 때 `clearInterval`로 정리
+      // ✅ 10초마다 위치 업데이트 (setInterval 사용)
+      locationInterval = setInterval(getLocation, 10000);
+    };
+
+    startTracking();
+
     return () => {
-      clearInterval(locationInterval);
+      if (locationInterval) clearInterval(locationInterval);
+      ForegroundService.stop();
     };
   }, []);
 
   return {location, error};
 };
 
-export default useCurrentLocation;
+export default useUserLocation;
