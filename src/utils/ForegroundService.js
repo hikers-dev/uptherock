@@ -12,7 +12,9 @@ const ForegroundService = {
       importance: 4,
     };
 
-    await VIForegroundService.createNotificationChannel(channelConfig);
+    await VIForegroundService.getInstance().createNotificationChannel(
+      channelConfig,
+    );
     console.log('✅ Foreground service 알림 채널 생성됨');
 
     const notificationConfig = {
@@ -27,7 +29,7 @@ const ForegroundService = {
     };
 
     try {
-      await VIForegroundService.startService(notificationConfig);
+      await VIForegroundService.getInstance().startService(notificationConfig);
       console.log('✅ Foreground service 시작됨');
     } catch (error) {
       console.error('Error starting foreground service:', error);
@@ -36,7 +38,7 @@ const ForegroundService = {
   },
 
   stop: async () => {
-    await VIForegroundService.stopService();
+    await VIForegroundService.getInstance().stopService();
     console.log('✅ Foreground service 중지됨');
   },
 };

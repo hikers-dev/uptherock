@@ -1,0 +1,124 @@
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/.project b/node_modules/@voximplant/react-native-foreground-service/android/.project
+new file mode 100644
+index 0000000..e6edce6
+--- /dev/null
++++ b/node_modules/@voximplant/react-native-foreground-service/android/.project
+@@ -0,0 +1,23 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<projectDescription>
++	<name>voximplant_react-native-foreground-service</name>
++	<comment>Project voximplant_react-native-foreground-service created by Buildship.</comment>
++	<projects>
++	</projects>
++	<buildSpec>
++		<buildCommand>
++			<name>org.eclipse.jdt.core.javabuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.buildship.core.gradleprojectbuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++	</buildSpec>
++	<natures>
++		<nature>org.eclipse.jdt.core.javanature</nature>
++		<nature>org.eclipse.buildship.core.gradleprojectnature</nature>
++	</natures>
++</projectDescription>
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/build.gradle b/node_modules/@voximplant/react-native-foreground-service/android/bin/build.gradle
+new file mode 100644
+index 0000000..7f9022f
+--- /dev/null
++++ b/node_modules/@voximplant/react-native-foreground-service/android/bin/build.gradle
+@@ -0,0 +1,30 @@
++
++apply plugin: 'com.android.library'
++
++def safeExtGet(prop, fallback) {
++    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
++}
++
++android {
++    compileSdkVersion 28
++    buildToolsVersion '28.0.3'
++
++    defaultConfig {
++        minSdkVersion 16
++        targetSdkVersion 28
++        versionCode 1
++        versionName "1.0"
++    }
++    lintOptions {
++        abortOnError false
++    }
++}
++
++repositories {
++    mavenCentral()
++}
++
++dependencies {
++    implementation 'com.facebook.react:react-native:+'
++}
++  
+\ No newline at end of file
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/AndroidManifest.xml b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/AndroidManifest.xml
+new file mode 100644
+index 0000000..fc91b8c
+--- /dev/null
++++ b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/AndroidManifest.xml
+@@ -0,0 +1,6 @@
++
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++          package="com.voximplant.foregroundservice">
++
++</manifest>
++  
+\ No newline at end of file
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/Constants.class b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/Constants.class
+new file mode 100644
+index 0000000..5002748
+Binary files /dev/null and b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/Constants.class differ
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/NotificationHelper.class b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/NotificationHelper.class
+new file mode 100644
+index 0000000..9c2ac3f
+Binary files /dev/null and b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/NotificationHelper.class differ
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundService.class b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundService.class
+new file mode 100644
+index 0000000..3b722c9
+Binary files /dev/null and b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundService.class differ
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServiceModule$ForegroundReceiver.class b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServiceModule$ForegroundReceiver.class
+new file mode 100644
+index 0000000..bd4fc8f
+Binary files /dev/null and b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServiceModule$ForegroundReceiver.class differ
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServiceModule.class b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServiceModule.class
+new file mode 100644
+index 0000000..4a69d72
+Binary files /dev/null and b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServiceModule.class differ
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServicePackage.class b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServicePackage.class
+new file mode 100644
+index 0000000..f764328
+Binary files /dev/null and b/node_modules/@voximplant/react-native-foreground-service/android/bin/src/main/java/com/voximplant/foregroundservice/VIForegroundServicePackage.class differ
+diff --git a/node_modules/@voximplant/react-native-foreground-service/android/build.gradle b/node_modules/@voximplant/react-native-foreground-service/android/build.gradle
+index 7f9022f..4899a6a 100644
+--- a/node_modules/@voximplant/react-native-foreground-service/android/build.gradle
++++ b/node_modules/@voximplant/react-native-foreground-service/android/build.gradle
+@@ -6,12 +6,12 @@ def safeExtGet(prop, fallback) {
+ }
+ 
+ android {
+-    compileSdkVersion 28
+-    buildToolsVersion '28.0.3'
++    compileSdkVersion 33
++    buildToolsVersion '33.0.0'
+ 
+     defaultConfig {
+-        minSdkVersion 16
+-        targetSdkVersion 28
++        minSdkVersion 21
++        targetSdkVersion 33
+         versionCode 1
+         versionName "1.0"
+     }
