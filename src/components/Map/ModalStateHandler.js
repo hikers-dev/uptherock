@@ -55,9 +55,14 @@ export default function ModalStateHandler() {
     const hikingCalories = calculateHikingCalories(totalTime, weight);
     setTotalCalories(hikingCalories);
 
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60 * 1000;
+    const koreaTimeDiff = 9 * 60 * 60 * 1000;
+    const korNow = new Date(utc + koreaTimeDiff);
+
     RequestService.postHiking(
       userNickname,
-      new Date(),
+      korNow,
       location.split(' / ')[0],
       totalTime,
       restTime,
@@ -68,14 +73,6 @@ export default function ModalStateHandler() {
       locationHistory.toString(), // String값으로 들어가야함
       mountainId,
       isCertificated, // 완등 인증
-
-      /** 등산시작하면 mountain_data 훑어서 1km? 내에 정상 있으면 그 중에서 선택하는건가요?
-       * 만약 그렇게 하면 선택한 것의 산 id를 저장해서 여기에 넣어야 할 듯
-       * location 값도 그런식으로 저장하고, UI에는 {산이름} / {산정상이름} 이렇게 뜨려나요
-       */
-      12, // 산 id 들어가야 함
-      // 산 정상 500m인가 안쪽으로 들어가면 완등으로 자동 적용해서 변수 여기에 넣으면 되겠네요
-      false, // 완등 했는지 bool 값 들어가야 함
     )
       .then(req => console.log(`등산정보 보내기 성공 data: ${req.data}`))
       .catch(err => console.log(`등산정보 보내기 실패: ${err.response.data}`));
