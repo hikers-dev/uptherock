@@ -10,7 +10,7 @@ export function MapProvider({children}) {
 
   const [isCertificated, setIsCertificated] = useState(false);
   const [location, setLocation] = useState('');
-  const [userLocation, setUserLocation] = useState([127.0276, 37.4979]);
+  const [userLocation, setUserLocation] = useState([]);
   const [cameraRef, setCameraRef] = useState(null);
   const [totalDistance, setTotalDistance] = useState(0);
   const [totalAltitude, setTotalAltitude] = useState(0);
