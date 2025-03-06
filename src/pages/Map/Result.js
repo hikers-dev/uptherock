@@ -16,6 +16,7 @@ import HeaderBox from '../../components/HeaderBox';
 
 import CourseInfo from '../../components/Result/CourseInfo';
 import ActivityInfo from '../../components/Result/ActivityInfo';
+import UpTheRockBall from '../../components/Result/UpTheRockBall';
 import CourseReview from '../../components/Result/CourseReview';
 import Complete from '../../components/Result/Complete';
 
@@ -34,6 +35,7 @@ function Result() {
     setRestTime,
     setAccumulatedAltitude,
     setIsCompleted,
+    isCompleted,
   } = useResultContext();
   const [userNickname, setUserNickname] = useState('');
 
@@ -94,7 +96,7 @@ function Result() {
 
         <ActivityInfo />
 
-        {/* <GettedMP /> */}
+        {isCompleted ? <UpTheRockBall /> : <></>}
 
         <CourseReview />
       </ContentsContainer>

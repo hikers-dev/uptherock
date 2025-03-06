@@ -10,6 +10,7 @@ import mountain_data from '@/assets/datas/mountain_data';
 import HeaderBox from '../../components/HeaderBox';
 import CourseInfo from '../../components/Result/CourseInfo';
 import ActivityInfo from '../../components/Result/ActivityInfo';
+import UpTheRockBall from '../../components/Result/UpTheRockBall';
 import CourseReview from '../../components/Result/CourseReview';
 import Complete from '../../components/Result/Complete';
 
@@ -28,6 +29,7 @@ function Detail({userId, id}) {
     setRestTime,
     setAccumulatedAltitude,
     setIsCompleted,
+    isCompleted,
   } = useResultContext();
 
   useEffect(() => {
@@ -78,7 +80,7 @@ function Detail({userId, id}) {
 
         <ActivityInfo />
 
-        {/* <GettedMP /> */}
+        {isCompleted ? <UpTheRockBall isHisotry={true} /> : <></>}
 
         <CourseReview />
       </ContentsContainer>
