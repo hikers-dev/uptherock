@@ -109,7 +109,7 @@ export default function App() {
           style={{width: '100%', height: '100%'}}
           source={require('@/assets/animations/splash.json')}
           autoPlay
-          loop={false}
+          loop
         />
       ) : (
         <AppContext.Provider value={{isLogined, setIsLogined}}>
