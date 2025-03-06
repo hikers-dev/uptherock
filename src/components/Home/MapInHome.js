@@ -53,6 +53,7 @@ export default function MapInHome({
       setPointFeatures({
         type: 'FeatureCollection',
         features: mountain_data
+          .slice(1)
           .filter(
             item => selectedFilter == null || filtering[selectedFilter](item),
           )
@@ -82,7 +83,7 @@ export default function MapInHome({
     setSelected(name);
     setGeoJson(item.geojson);
     // mountain_data 의 id가 거의 index와 흡사하기때문에 이 방식이 가능했음
-    setMountain(mountain_data[item.id - 1]);
+    setMountain(mountain_data[item.id]);
   };
 
   return (

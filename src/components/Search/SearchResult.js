@@ -38,9 +38,9 @@ const Item = ({item}) => {
 };
 
 export default function SearchResult({search}) {
-  const filtered_data = mountain_data.filter(item =>
-    item.name.includes(search),
-  );
+  const filtered_data = mountain_data
+    .slice(1)
+    .filter(item => item.name.includes(search));
 
   return (
     <Container>

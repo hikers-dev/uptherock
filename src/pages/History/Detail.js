@@ -35,7 +35,7 @@ function Detail({userId, id}) {
       .then(req => {
         const data = req.data;
         setMountainName(data.mountainName);
-        setMountainPeakName(mountain_data[data.mountainId - 1]?.peak_name);
+        setMountainPeakName(mountain_data[data.mountainId]?.peak_name);
         const date = new Date(data.hikeDate);
         setClimbDate(
           `${date.getFullYear()}년 ${date.getMonth()}월 ${date.getDate()}일 ${

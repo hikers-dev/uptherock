@@ -5,6 +5,11 @@
 
 export default mountain_data = [
   {
+    id: 0,
+    name: '-',
+    peak_name: '',
+  },
+  {
     id: 1,
     name: '개운산',
     peak_name: '마로니에마당',

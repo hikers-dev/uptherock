@@ -2,6 +2,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useEffect, useState} from 'react';
 import styled from 'styled-components/native';
 
+import mountain_data from '../../assets/datas/mountain_data';
 import {NICKNAME} from '@/constants/StorageKeys';
 import {
   getItemByString,
@@ -48,7 +49,7 @@ function Result() {
       .then(async req => {
         const data = req.data;
         setMountainName(data.mountainName);
-        setMountainPeakName(mountain_data[data.mountainId - 1]?.peak_name);
+        setMountainPeakName(mountain_data[data.mountainId]?.peak_name);
         const date = new Date(data.hikeDate);
         setClimbDate(
           `${date.getFullYear()}년 ${date.getMonth()}월 ${date.getDate()}일 ${

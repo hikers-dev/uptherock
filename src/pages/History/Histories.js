@@ -41,9 +41,9 @@ export default function Histories() {
             id={item.id}
             date={dateHandler(new Date(item.hikeDate))} // 0000.00.00 00:00
             route={`${item.mountainName}-${
-              mountain_data[item.mountainId - 1]?.peak_name || '알수없음'
+              mountain_data[item.mountainId]?.peak_name || '알수없음'
             }`}
-            locate={mountain_data[item.mountainId - 1]?.locate || '알수없음'}
+            locate={mountain_data[item.mountainId]?.locate || '알수없음'}
             time={totalTimeHandler(item.totalTime)}
             km={item.distance} // 이동거리
             m={item.accumulatedAltitude} // 누적고도

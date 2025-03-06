@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react';
 import {useNavigation} from '@react-navigation/native';
-import styled, {css} from 'styled-components';
+import styled, {css} from 'styled-components/native';
 
 import mountain_data from '../../assets/datas/mountain_data';
 import RequestService from '../../api/DatabaseApiController';
@@ -120,8 +120,16 @@ export default function ModalStateHandler() {
             />
           ))}
           <SelectFooter>
-            <Icons.InformationIcon width="14px" height="14px" />
-            <FooterText>오르려는 산이 뜨지 않나요?</FooterText>
+            {/* <Icons.InformationIcon width="14px" height="14px" /> */}
+            <FooterText
+              onPress={() => {
+                setState(MapState.READY);
+                setModalState(ModalState.NULL);
+                setLocation('-');
+                setMountainId(0);
+              }}>
+              인증받지않고 산 타기
+            </FooterText>
           </SelectFooter>
         </GreenBoxModal>
       );
@@ -133,7 +141,7 @@ export default function ModalStateHandler() {
         <GreenBoxModal
           head={
             '등산을 종료하시겠습니까?' +
-            (isCertificated ? '\n*완등 미인증 상태입니다' : '\n')
+            (isCertificated ? '\n' : '\n*완등 미인증 상태입니다')
           }>
           <CompleteFooter>
             <GrayButton
@@ -169,13 +177,12 @@ const FooterCommonStyle = css`
 const SelectFooter = styled.View`
   ${FooterCommonStyle}
   justify-content: flex-end;
-  right: 22px;
+  padding-right: 22px;
   gap: 5px;
 `;
 const FooterText = styled(Text5Medium)`
   color: ${GlobalColor.GrayScale[60]};
   font-size: 12px;
-  /* background-color: red; */
 `;
 
 const CompleteFooter = styled.View`

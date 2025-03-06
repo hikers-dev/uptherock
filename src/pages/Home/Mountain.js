@@ -11,7 +11,7 @@ import HeaderBox from '../../components/HeaderBox';
 export default function Mountain({route}) {
   const {mountainId} = route.params;
   const insets = useSafeAreaInsets();
-  const mountain = mountain_data[mountainId - 1];
+  const mountain = mountain_data[mountainId];
 
   return (
     <Container

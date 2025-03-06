@@ -21,8 +21,8 @@ export default function Certification() {
         calculateDistance(
           userLocation[0],
           userLocation[1],
-          mountain_data[mountainId - 1].latitude,
-          mountain_data[mountainId - 1].longitude,
+          mountain_data[mountainId].latitude,
+          mountain_data[mountainId].longitude,
         ) < 100,
       );
   }, [userLocation]);
@@ -37,7 +37,9 @@ export default function Certification() {
           : GlobalColor.GrayScale[50],
       }}>
       <Icons.CertificationIcon />
-      <ButtonText>완등 미인증</ButtonText>
+      <ButtonText>
+        {isCertificated ? '완등인증 완료!' : '완등 미인증'}
+      </ButtonText>
     </Container>
   );
 }
