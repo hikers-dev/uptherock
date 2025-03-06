@@ -4,15 +4,21 @@ import {DeviceEventEmitter} from 'react-native';
 import {calculateDistance} from './hikingUtils';
 
 let locationHistory = [];
-let currentLocation = [];
+let currentLocation = null;
 let currentAltitude = null;
 let totalDistance = 0;
 let totalAltitude = 0;
-let trackingInterval = null;
 let watchID = null;
 
 const ForegroundService = {
   start: async () => {
+    console.log('🔹 ForegroundService.start() 호출됨');
+
+    if (await VIForegroundService.getInstance().isServiceRunning()) {
+      console.log('⚠️ Foreground service 이미 실행 중');
+      return;
+    }
+
     const channelConfig = {
       id: 'default',
       name: 'Foreground Service Channel',
@@ -51,15 +57,21 @@ const ForegroundService = {
   },
 
   stop: async () => {
-    if (trackingInterval) {
-      clearInterval(trackingInterval);
-      trackingInterval = null;
+    console.log('🔹 ForegroundService.stop() 호출됨');
+
+    if (watchID) {
+      Geolocation.clearWatch(watchID);
+      watchID = null;
+      console.log('🛑 위치 추적 중지됨');
     }
 
     await VIForegroundService.getInstance().stopService();
     console.log('✅ Foreground service 중지됨');
   },
+
   startTracking: () => {
+    console.log('🔹 ForegroundService.startTracking() 호출됨');
+
     if (watchID) {
       console.log('⚠️ 이미 위치 추적 중입니다.');
       return;
@@ -68,29 +80,41 @@ const ForegroundService = {
     watchID = Geolocation.watchPosition(
       position => {
         const {latitude, longitude, altitude} = position.coords;
-        console.log('📍 위치 업데이트 (백그라운드 포함):', latitude, longitude);
+        console.log(
+          '📍 위치 업데이트:',
+          latitude,
+          longitude,
+          '고도:',
+          altitude,
+        );
 
-        if (currentLocation.length === 2) {
-          // ✅ 위치 유효성 검사 추가
+        if (currentLocation) {
           const distance = calculateDistance(
             currentLocation[0],
             currentLocation[1],
             latitude,
             longitude,
           );
-          totalDistance += distance;
-          if (currentAltitude !== null && altitude > currentAltitude) {
-            totalAltitude += altitude - currentAltitude;
+
+          if (distance > 0.5) {
+            totalDistance += distance;
           }
         }
 
-        currentLocation = [latitude, longitude]; // ✅ 위치 갱신
-        currentAltitude = altitude; // ✅ 고도 갱신
+        if (
+          currentAltitude !== null &&
+          altitude !== null &&
+          altitude > currentAltitude
+        ) {
+          totalAltitude += altitude - currentAltitude;
+        }
+
+        currentLocation = [latitude, longitude];
+        currentAltitude = altitude;
         locationHistory.push(currentLocation);
-        console.log('📍 locationHistory:', locationHistory);
 
         DeviceEventEmitter.emit('locationUpdate', {
-          currentLocation, // ✅ currentLocation 추가
+          currentLocation,
           currentAltitude,
         });
 
@@ -99,14 +123,17 @@ const ForegroundService = {
           totalDistance,
           totalAltitude,
         });
+
+        console.log('📍 이동 거리:', totalDistance.toFixed(2), 'm');
+        console.log('🏔 누적 고도:', totalAltitude.toFixed(2), 'm');
       },
       error => {
         console.error('❌ 위치 가져오기 실패:', error);
       },
       {
         enableHighAccuracy: true,
-        distanceFilter: 5,
-        interval: 5000,
+        distanceFilter: 3,
+        interval: 3000,
         fastestInterval: 2000,
       },
     );
