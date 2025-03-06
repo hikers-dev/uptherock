@@ -7,6 +7,10 @@ import mountain_data from '@/assets/datas/mountain_data';
 
 import CommonStructure from '../../components/History/CommonStructure';
 import HistoriesItem from '../../components/History/HistoriesItem';
+import {secToHHMM} from '../../utils/timeUtils';
+
+// TODO: 등산 기록이 아무것도 없으면 아무것도 없다는 느낌의 아이콘? 같은거 넣기
+// TODO: 새로고침 넣기
 
 export default function Histories() {
   const {userNickname} = useHistoryContext();
@@ -26,8 +30,6 @@ export default function Histories() {
 
   const dateHandler = date =>
     `${date.getFullYear()}.${date.getMonth()}.${date.getDate()} ${date.getHours()}:${date.getMinutes()}`;
-  const totalTimeHandler = totalTime =>
-    `${Math.trunc(totalTime / 60)}시간${totalTime % 60}분`;
 
   const onEndReached = () => setPage(cur => cur + 1);
 
@@ -44,9 +46,9 @@ export default function Histories() {
               mountain_data[item.mountainId]?.peak_name || '알수없음'
             }`}
             locate={mountain_data[item.mountainId]?.locate || '알수없음'}
-            time={totalTimeHandler(item.totalTime)}
-            km={item.distance} // 이동거리
-            m={item.accumulatedAltitude} // 누적고도
+            time={secToHHMM(item.totalTime)}
+            km={(item.distance / 1000).toFixed(2)} // 이동거리
+            m={item.accumulatedAltitude.toFixed(2)} // 누적고도
           />
         )}
         showsVerticalScrollIndicator={false}

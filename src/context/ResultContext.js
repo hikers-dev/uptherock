@@ -8,11 +8,17 @@ export function ResultProvider({children}) {
   const [mountainPeakName, setMountainPeakName] = useState('');
   const [climbDate, setClimbDate] = useState('');
   // const [somethingGeojsonDataforCourseInfo, _] = useState('');
+  // unit: m
   const [distance, setDistance] = useState(0.0);
+  // unit: km/h
   const [speed, setSpeed] = useState(0.0);
+  // unit:
   const [caloriesBurned, setCaloriesBurned] = useState(0);
+  // unit: second
   const [totalTime, setTotalTime] = useState(0);
+  // unit: second
   const [restTime, setRestTime] = useState(0);
+  // unit: m
   const [accumulatedAltitude, setAccumulatedAltitude] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
 

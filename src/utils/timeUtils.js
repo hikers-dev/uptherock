@@ -7,3 +7,14 @@ export const formatTime = seconds => {
 
   return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
 };
+
+export const secToHHMM = seconds => {
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  let textBuilder = [];
+
+  if (hours) textBuilder.push(`${hours}시간`);
+  if (minutes || !hours) textBuilder.push(`${minutes}분`);
+
+  return textBuilder.join(' ');
+};

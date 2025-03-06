@@ -38,16 +38,18 @@ function Detail({userId, id}) {
         setMountainPeakName(mountain_data[data.mountainId]?.peak_name);
         const date = new Date(data.hikeDate);
         setClimbDate(
-          `${date.getFullYear()}년 ${date.getMonth()}월 ${date.getDate()}일 ${
+          `${date.getFullYear()}년 ${
+            date.getMonth() + 1
+          }월 ${date.getDate()}일 ${
             ['일', '월', '화', '수', '목', '금', '토'][date.getDay()]
           }요일 ${date.getHours()}:${date.getMinutes()}`,
         ); // 0000년 00월 00일 0요일 00:00
-        setDistance(data.distance);
-        setSpeed(data.speed);
+        setDistance(data.distance); // m 기준
+        setSpeed(data.speed); // km/h 기준
         setCaloriesBurned(data.caloriesBurned);
-        setTotalTime(data.totalTime);
-        setRestTime(data.restTime);
-        setAccumulatedAltitude(data.accumulatedAltitude);
+        setTotalTime(data.totalTime); // 초 기준
+        setRestTime(data.restTime); // 초 기준
+        setAccumulatedAltitude(data.accumulatedAltitude); // m 기준
         setIsCompleted(data.isCompleted);
       })
       .catch(err =>

@@ -1,6 +1,7 @@
 import styled from 'styled-components/native';
 
 import {useResultContext} from '../../context/ResultContext';
+import {secToHHMM} from '../../utils/timeUtils';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
 
@@ -18,14 +19,14 @@ export default function ActivityInfo() {
 
   const DATAS = [
     [
-      {value: distance, text: '이동거리(km)'},
-      {value: speed, text: '평균 속도(km/h)'},
+      {value: (distance / 1000).toFixed(2), text: '이동거리(km)'},
+      {value: speed.toFixed(2), text: '평균 속도(km/h)'},
       {value: caloriesBurned, text: '소모 칼로리(Kcal)'},
     ],
     [
-      {value: totalTime, text: '총 시간'},
-      {value: restTime, text: '휴식시간'},
-      {value: accumulatedAltitude, text: '누적고도(m)'},
+      {value: secToHHMM(totalTime), text: '총 시간'},
+      {value: secToHHMM(restTime), text: '휴식시간'},
+      {value: accumulatedAltitude.toFixed(2), text: '누적고도(m)'},
     ],
   ];
 
