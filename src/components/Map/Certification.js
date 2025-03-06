@@ -1,22 +1,40 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {useEffect} from 'react';
 import styled from 'styled-components/native';
 
+import mountain_data from '../../assets/datas/mountain_data';
+import {calculateDistance} from '../../utils/hikingUtils';
+import {useMapContext} from '../../context/MapContext';
+import {MapState} from '../../constants/Map';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
-import {useMapContext} from '../../context/MapContext';
 import Icons from '../../assets/svg';
-import {MapState} from '../../constants/Map';
 
 export default function Certification() {
-  const {state} = useMapContext();
+  const {state, userLocation, mountainId, isCertificated, setIsCertificated} =
+    useMapContext();
   const insets = useSafeAreaInsets();
+
+  useEffect(() => {
+    if (!isCertificated && mountainId)
+      setIsCertificated(
+        calculateDistance(
+          userLocation[0],
+          userLocation[1],
+          mountain_data[mountainId - 1].latitude,
+          mountain_data[mountainId - 1].longitude,
+        ) < 100,
+      );
+  }, [userLocation]);
 
   return (
     <Container
       style={{
         top: insets.top + 12,
         display: state !== MapState.READY ? 'inline-flex' : 'none',
-        backgroundColor: 0 ? GlobalColor.Main.main : GlobalColor.GrayScale[50],
+        backgroundColor: isCertificated
+          ? GlobalColor.Main.main
+          : GlobalColor.GrayScale[50],
       }}>
       <Icons.CertificationIcon />
       <ButtonText>완등 미인증</ButtonText>

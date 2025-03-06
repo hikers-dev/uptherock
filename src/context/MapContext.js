@@ -22,6 +22,8 @@ export function MapProvider({children}) {
   const [restTime, setRestTime] = useState(0);
   const [matchedLocationHistory, setMatchedLocationHistory] = useState([]);
   const [locationHistory, setLocationHistory] = useState([]);
+  const [mountainId, setMountainId] = useState(null);
+
   return (
     <MapContext.Provider
       value={{
@@ -57,6 +59,8 @@ export function MapProvider({children}) {
         setMatchedLocationHistory,
         locationHistory,
         setLocationHistory,
+        mountainId,
+        setMountainId,
       }}>
       {children}
     </MapContext.Provider>

@@ -2,6 +2,7 @@ import {useState, useEffect} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import styled, {css} from 'styled-components';
 
+import mountain_data from '../../assets/datas/mountain_data';
 import RequestService from '../../api/DatabaseApiController';
 import {getItemByString} from '../../api/AsyncStorage';
 import {NICKNAME} from '../../constants/StorageKeys';
@@ -15,6 +16,7 @@ import {Text5Medium} from '../FontText';
 import {GrayButton, GreenButton} from '../Buttons';
 import GreenBoxModal from './GreenBoxModal';
 import GreenBoxOption from './GreenBoxOption';
+import {calculateDistance} from '../../utils/hikingUtils';
 
 export default function ModalStateHandler() {
   const navigation = useNavigation();
@@ -30,6 +32,9 @@ export default function ModalStateHandler() {
     totalDistance,
     totalAltitude,
     matchedLocationHistory,
+    userLocation,
+    mountainId,
+    setMountainId,
   } = useMapContext();
   const [userNickname, setUserNickname] = useState('');
 
@@ -45,7 +50,7 @@ export default function ModalStateHandler() {
     RequestService.postHiking(
       userNickname,
       new Date(),
-      location, // lcoation이 산 이름만 들어가나?
+      location.split(' / ')[0],
       totalTime,
       restTime,
       totalDistance,
@@ -53,13 +58,8 @@ export default function ModalStateHandler() {
       totalAltitude, // totalAltitude가 누적고도 맞겠죠?
       totalCalories,
       matchedLocationHistory.toString(), // String값으로 들어가야함
-      /** 등산시작하면 mountain_data 훑어서 1km? 내에 정상 있으면 그 중에서 선택하는건가요?
-       * 만약 그렇게 하면 선택한 것의 산 id를 저장해서 여기에 넣어야 할 듯
-       * location 값도 그런식으로 저장하고, UI에는 {산이름} / {산정상이름} 이렇게 뜨려나요
-       */
-      12, // 산 id 들어가야 함
-      // 산 정상 500m인가 안쪽으로 들어가면 완등으로 자동 적용해서 변수 여기에 넣으면 되겠네요
-      false, // 완등 했는지 bool 값 들어가야 함
+      mountainId,
+      isCertificated, // 완등 인증
     )
       .then(req => console.log(`등산정보 보내기 성공 data: ${req.data}`))
       .catch(err => console.log(`등산정보 보내기 실패: ${err.response.data}`));
@@ -68,10 +68,26 @@ export default function ModalStateHandler() {
     navigation.navigate(MapScreen.RESULT);
   };
 
+  const getMountains = () => {
+    const mountains = mountain_data.filter(
+      item =>
+        calculateDistance(
+          userLocation[0],
+          userLocation[1],
+          item.latitude,
+          item.longitude,
+        ) < 5000,
+    );
+
+    if (!mountains) console.log(`현재위치: ${userLocation}이므로 산 못 불러옴`);
+
+    return mountains;
+  };
+
   switch (modalState) {
     case ModalState.SELECT:
       // 근처 산 리스트 불러오기
-      const curMountains = ['관악산'];
+      const curMountains = getMountains();
 
       return (
         <GreenBoxModal head={'다음 산을 등산하시겠습니까?'}>
@@ -81,9 +97,10 @@ export default function ModalStateHandler() {
               onPress={() => {
                 setState(MapState.READY);
                 setModalState(ModalState.NULL);
-                setLocation(item);
+                setLocation(`${item.name} / ${item.peak_name}`);
+                setMountainId(item.id);
               }}
-              mountain={item}
+              mountain={`${item.name} / ${item.peak_name}`}
             />
           ))}
           <SelectFooter>
