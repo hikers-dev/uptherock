@@ -97,13 +97,13 @@ const Icons = {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M7.804 8.632a3.913 3.913 0 1 0 0-7.826 3.913 3.913 0 0 0 0 7.826m.522 6.45c0-1.32.805-3.272 2.588-4.75-.88-.31-1.908-.505-3.11-.505C2.545 9.827.5 13.415.5 15.081c0 1.67 4.354 2.112 7.304 2.112.492 0 1.023-.013 1.567-.041-.69-.55-1.045-1.239-1.045-2.07"
-        fill="#B4C0D3"
+        fill={props.focused ? GlobalColor.Main.main : GlobalColor.GrayScale[50]}
       />
       <Path
         fillRule="evenodd"
         clipRule="evenodd"
         d="M17.196 9.829c-5.26 0-7.305 3.586-7.305 5.253s4.355 2.112 7.305 2.112 7.304-.444 7.304-2.112c0-1.667-2.045-5.254-7.304-5.254m0-1.197a3.913 3.913 0 1 0 0-7.827 3.913 3.913 0 0 0 0 7.827"
-        fill="#B4C0D3"
+        fill={props.focused ? GlobalColor.Main.main : GlobalColor.GrayScale[50]}
       />
     </Svg>
   ),

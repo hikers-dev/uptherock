@@ -46,7 +46,7 @@ const Tabs = createBottomTabNavigator({
     Profile: {
       screen: ComunityPage,
       options: {
-        tabBarLabel: '커뮤니티',
+        tabBarLabel: '나의 한마디',
         tabBarIcon: ({focused}) => <Icons.TabComunityIcon focused={focused} />,
       },
     },
