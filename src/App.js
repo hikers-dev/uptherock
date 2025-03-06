@@ -64,7 +64,6 @@ export default function App() {
           }
 
           const granted = await PermissionsAndroid.requestMultiple(permissions);
-          console.log('🔍 권한 요청 결과:', granted);
 
           return (
             granted[PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION] ===
