@@ -1,10 +1,17 @@
 import {useState} from 'react';
 import styled from 'styled-components/native';
+import Mapbox, {
+  Camera,
+  LineLayer,
+  MarkerView,
+  ShapeSource,
+} from '@rnmapbox/maps';
 
 import {useResultContext} from '../../context/ResultContext';
+import GlobalColor from '../../GlobalColor';
+import {Text7Bold} from '../FontText';
 
 import ResultItemBox from './ResultItemBox';
-import Mapbox, {Camera, LineLayer, ShapeSource} from '@rnmapbox/maps';
 
 export default function CourseInfo() {
   const {setScrollAble, mountainPeakName, geojsonCoordinates} =
@@ -50,33 +57,45 @@ export default function CourseInfo() {
         style={{height: mapHeight}}
         onTouchStart={() => setScrollAble(false)}
         onTouchEnd={() => setScrollAble(true)}>
-        {coordinates != [] ? (
-          <Mapbox.MapView
-            style={{flex: 1}}
-            view
-            styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
-            <Camera
-              defaultSettings={{
-                pitch: 0,
-                centerCoordinate,
-                zoomLevel,
-              }}
+        <Mapbox.MapView
+          style={{flex: 1}}
+          view
+          styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
+          <Camera
+            defaultSettings={{
+              pitch: 0,
+              centerCoordinate,
+              zoomLevel,
+            }}
+          />
+          <ShapeSource
+            id="originalRoute"
+            shape={{
+              type: 'LineString',
+              coordinates: coordinates,
+            }}>
+            <LineLayer
+              id="originalLineLayer"
+              style={{lineColor: 'green', lineWidth: 3}}
             />
-            <ShapeSource
-              id="originalRoute"
-              shape={{
-                type: 'LineString',
-                coordinates: coordinates,
-              }}>
-              <LineLayer
-                id="originalLineLayer"
-                style={{lineColor: 'green', lineWidth: 3}}
-              />
-            </ShapeSource>
-          </Mapbox.MapView>
-        ) : (
-          <></>
-        )}
+          </ShapeSource>
+          <MarkerView coordinate={coordinates[0]} anchor={{x: 0.5, y: 1}}>
+            <CustomPin>
+              <NumberText>1</NumberText>
+              <Tail />
+              <Point />
+            </CustomPin>
+          </MarkerView>
+          <MarkerView
+            coordinate={coordinates[coordinates.length - 1]}
+            anchor={{x: 0.5, y: 1}}>
+            <CustomPin>
+              <NumberText>2</NumberText>
+              <Tail />
+              <Point />
+            </CustomPin>
+          </MarkerView>
+        </Mapbox.MapView>
       </MapView>
     </ResultItemBox>
   );
@@ -85,4 +104,32 @@ export default function CourseInfo() {
 const MapView = styled.View`
   border-radius: 8px;
   overflow: hidden;
+`;
+
+const CustomPin = styled.View`
+  align-items: center;
+`;
+const NumberText = styled(Text7Bold)`
+  width: 18px;
+  height: 18px;
+  padding-top: 2px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  background-color: ${GlobalColor.GrayScale[130]};
+
+  color: white;
+  font-size: 10px;
+  text-align: center;
+`;
+const Tail = styled.View`
+  width: 2px;
+  height: 2px;
+  background-color: ${GlobalColor.GrayScale[130]};
+`;
+const Point = styled.View`
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background-color: ${GlobalColor.GrayScale[130]};
 `;
