@@ -15,3 +15,13 @@ export const calculateDistance = (lat1, lon1, lat2, lon2) => {
 
   return R * c; // 결과값: 미터 단위 거리 반환
 };
+
+export const calculateHikingCalories = (totalTime, weight) => {
+  // MET (Metabolic Equivalent of Task) 값: 일반적인 등산의 MET 값은 약 6~9 사이
+  const MET = 7.5;
+
+  // 총 소모 칼로리 계산 (칼로리 소모 공식: MET × 체중(kg) × 운동시간(시간))
+  const totalCalories = MET * weight * (totalTime / 60);
+
+  return Math.round(totalCalories); // 소수점 반올림
+};

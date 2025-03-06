@@ -27,6 +27,7 @@ export default function MapAPI({
     totalAltitude,
     totalDistance,
   } = useMapContext();
+  const [heading, setHeading] = React.useState(0);
 
   // 🛠 locationHistory 유효성 검사 후, 좌표 변환
   const validLocationHistory = Array.isArray(locationHistory)
@@ -35,29 +36,64 @@ export default function MapAPI({
         .map(coord => [coord[1], coord[0]]) // longitude, latitude 순서 변환
     : [];
 
-  useEffect(() => {
-    console.log('📍 userLocation:', userLocation);
-    console.log('📍 locationHistory:', locationHistory);
-  }, [userLocation, locationHistory]);
-
   return (
     <Container style={{height, width}}>
       <View style={{flex: 1}}>
-        <MapboxGL.MapView style={styles.map}>
+        <MapboxGL.MapView
+          style={styles.map}
+          styleURL={MapboxGL.StyleURL.Street}>
+          {/* 🏔 3D Terrain(지형) 추가 */}
+          <MapboxGL.Terrain sourceID="mapbox-dem" exaggeration={1.5} />
+
+          {/* 🏙 3D 건물 스타일 적용 */}
+          <MapboxGL.RasterDemSource
+            id="mapbox-dem"
+            url="mapbox://mapbox.mapbox-terrain-dem-v1"
+            tileSize={512}
+            maxzoom={14}
+          />
+
+          <MapboxGL.FillExtrusionLayer
+            id="3d-buildings"
+            sourceID="composite"
+            sourceLayerID="building"
+            style={{
+              fillExtrusionColor: '#aaa',
+              fillExtrusionHeight: ['get', 'height'],
+              fillExtrusionBase: ['get', 'min_height'],
+              fillExtrusionOpacity: 0.6,
+            }}
+          />
+
+          <MapboxGL.FillExtrusionLayer
+            id="3d-buildings"
+            sourceID="composite"
+            sourceLayerID="building"
+            style={{
+              fillExtrusionColor: '#aaa',
+              fillExtrusionHeight: ['get', 'height'],
+              fillExtrusionBase: ['get', 'min_height'],
+              fillExtrusionOpacity: 0.6,
+            }}
+          />
+          {/* ✅ 사용자 위치 + 방향 업데이트 */}
           {userLocation && userLocation.length === 2 && (
             <MapboxGL.Camera
               zoomLevel={16}
+              pitch={60}
               centerCoordinate={[userLocation[1], userLocation[0]]}
+              heading={heading}
               animationMode="none"
-              followUserMode="normal"
+              followUserMode="compass"
               animationDuration={0}
             />
           )}
-
           <MapboxGL.UserLocation
             visible={true}
             onUpdate={location => {
-              console.log('📌 실시간 위치 업데이트:', location.coords);
+              if (location && location.coords.heading !== null) {
+                setHeading(location.coords.heading); // ✅ 방향 업데이트
+              }
             }}
           />
 
@@ -78,14 +114,7 @@ export default function MapAPI({
         </MapboxGL.MapView>
 
         {/* 📍 현재 위치 표시 */}
-        <View style={styles.infoBox}>
-          <Text style={styles.infoText}>
-            📍 현재 위치: {userLocation ? userLocation.join(', ') : 'N/A'}
-            {'\n'}🗻 현재 고도: {currentAltitude ?? 'N/A'}m{'\n'}📈 누적 고도:{' '}
-            {totalAltitude ?? 'N/A'}m{'\n'}🚶 이동 거리:{' '}
-            {totalDistance?.toFixed(2) ?? '0.00'}km
-          </Text>
-        </View>
+        <View style={styles.infoBox}></View>
       </View>
     </Container>
   );
