@@ -26,6 +26,7 @@ function Result() {
     setMountainName,
     setMountainPeakName,
     setClimbDate,
+    setGeojsonCoordinates,
     setDistance,
     setSpeed,
     setCaloriesBurned,
@@ -58,6 +59,7 @@ function Result() {
             ['일', '월', '화', '수', '목', '금', '토'][date.getDay()]
           }요일 ${date.getHours()}:${date.getMinutes()}`,
         ); // 0000년 00월 00일 0요일 00:00
+        setGeojsonCoordinates(data.geoJsonCoordinates);
         setDistance(data.distance); // m 기준
         setSpeed(data.speed); // km/h 기준
         setCaloriesBurned(data.caloriesBurned);
@@ -71,9 +73,7 @@ function Result() {
             date: `${date.getFullYear()}.${date.getMonth()}.${date.getDate()}`,
           });
       })
-      .catch(err =>
-        console.log(`locate=[src/pages/Map/Result.js]: ${err.response.data}`),
-      );
+      .catch(err => console.log(`locate=[src/pages/Map/Result.js]: ${err}`));
   }, [userNickname]);
 
   return (

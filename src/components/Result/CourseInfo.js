@@ -4,25 +4,79 @@ import styled from 'styled-components/native';
 import {useResultContext} from '../../context/ResultContext';
 
 import ResultItemBox from './ResultItemBox';
+import Mapbox, {Camera, LineLayer, ShapeSource} from '@rnmapbox/maps';
 
 export default function CourseInfo() {
-  const {setScrollAble, mountainPeakName} = useResultContext();
+  const {setScrollAble, mountainPeakName, geojsonCoordinates} =
+    useResultContext();
   const [mapHeight, setMapHeight] = useState(0);
+  const [coordinates, setCoordinates] = useState([]);
 
-  const mapHeightSetting = e =>
+  const onMapViewLayout = e => {
+    setCoordinates(
+      JSON.parse(geojsonCoordinates)
+        .filter(coord => Array.isArray(coord) && coord.length === 2)
+        .map(coord => [coord[1], coord[0]]),
+    );
+
     setMapHeight((e.nativeEvent.layout.width * 18) / 31);
+  };
+
+  const getMapSettings = coords => {
+    const lats = coords.map(([lng, lat]) => lat);
+    const lngs = coords.map(([lng, lat]) => lng);
+
+    const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
+    const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
+
+    const latDiff = Math.max(...lats) - Math.min(...lats);
+    const lngDiff = Math.max(...lngs) - Math.min(...lngs);
+
+    // 간단한 줌 계산 (경도·위도 차이를 기반으로 설정)
+    const zoomLevel = Math.max(
+      10 - Math.log2(Math.max(latDiff, lngDiff) * 20),
+      5,
+    );
+
+    return {centerCoordinate: [centerLng, centerLat], zoomLevel};
+  };
+
+  const {centerCoordinate, zoomLevel} = getMapSettings(coordinates);
 
   return (
     <ResultItemBox title={'코스 정보'} course={mountainPeakName} info={true}>
       <MapView
-        onLayout={mapHeightSetting}
+        onLayout={onMapViewLayout}
         style={{height: mapHeight}}
         onTouchStart={() => setScrollAble(false)}
         onTouchEnd={() => setScrollAble(true)}>
-        {/* 지도 버튼들 여기에 넣을건데 정말 넣는 게 맞을지 아직 잘 모르겠음 */}
-
-        {/* 맵 API 크기 어떻게 할 지 생각해보기 api 사용하는 곳 전부 */}
-        {/* <MapAPI height={mapHeight} /> */}
+        {coordinates != [] ? (
+          <Mapbox.MapView
+            style={{flex: 1}}
+            view
+            styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
+            <Camera
+              defaultSettings={{
+                pitch: 0,
+                centerCoordinate,
+                zoomLevel,
+              }}
+            />
+            <ShapeSource
+              id="originalRoute"
+              shape={{
+                type: 'LineString',
+                coordinates: coordinates,
+              }}>
+              <LineLayer
+                id="originalLineLayer"
+                style={{lineColor: 'green', lineWidth: 3}}
+              />
+            </ShapeSource>
+          </Mapbox.MapView>
+        ) : (
+          <></>
+        )}
       </MapView>
     </ResultItemBox>
   );

@@ -61,17 +61,17 @@ export default function ModalStateHandler() {
     const korNow = new Date(utc + koreaTimeDiff);
 
     RequestService.postHiking(
-      userNickname,
-      korNow,
-      location.split(' / ')[0],
-      totalTime,
-      restTime,
-      totalDistance,
-      averageSpeed, // 이것만 넣으면 되는건가? 평균속도 넣어야 되긴 함
-      totalAltitude, // totalAltitude가 누적고도 맞겠죠?
-      totalCalories,
-      locationHistory.toString(), // String값으로 들어가야함
-      mountainId,
+      userNickname, // userId
+      korNow, // 등산 일자
+      location.split(' / ')[0], // 산 이름
+      totalTime, // 총 등산 시간
+      restTime, // 총 휴식 시간
+      totalDistance, // 총 이동 거리
+      averageSpeed, // 평균 속도
+      totalAltitude, // 누적 고도
+      totalCalories, // 소모 칼로리
+      JSON.stringify(locationHistory), // 등산 좌표
+      mountainId, // 산 id
       isCertificated, // 완등 인증
     )
       .then(req => console.log(`등산정보 보내기 성공 data: ${req.data}`))
