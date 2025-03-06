@@ -16,14 +16,14 @@ export default function MapButtons() {
 
   return (
     <Container>
-      <PhotoButton onPress={onPhoto} android_disableSound={true}>
+      {/* <PhotoButton onPress={onPhoto} android_disableSound={true}>
         <Icons.PhotoIcon />
         <CustomText>촬영</CustomText>
       </PhotoButton>
       <WeatherButton onPress={onWeather} android_disableSound={true}>
         <Icons.WeatherIcon />
         <CustomText>날씨</CustomText>
-      </WeatherButton>
+      </WeatherButton> */}
       <LocationButton onPress={onLocation} android_disableSound={true}>
         <Icons.LocationIcon />
         <CustomText>위치</CustomText>

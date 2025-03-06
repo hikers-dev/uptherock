@@ -12,7 +12,7 @@ export default function Header() {
         <MainIcon source={require('../../assets/UpTheRockIcon.png')} />
         <UpTheRock>오르락</UpTheRock>
       </MainName>
-      <ButtonsContainer>
+      {/* <ButtonsContainer>
         <ProfileButton onPress={() => console.log('profile')}></ProfileButton>
         <NotificationButton onPress={() => console.log('notification')}>
           <Icons.NotificationIcon />
@@ -20,7 +20,7 @@ export default function Header() {
         <SettingsButton onPress={() => console.log('settings')}>
           <Icons.SettingsIcon />
         </SettingsButton>
-      </ButtonsContainer>
+      </ButtonsContainer> */}
     </Container>
   );
 }
