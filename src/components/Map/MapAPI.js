@@ -1,114 +1,89 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect} from 'react';
 import {View, Dimensions, StyleSheet, Text} from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
-import axios from 'axios';
 import styled from 'styled-components/native';
 
 import {useMapContext} from '../../context/MapContext';
-import {MapState, ModalState} from '../../constants/Map';
+import {MapState} from '../../constants/Map';
 import useHikingTimer from '../../hooks/useHikingTimer';
-
 import useUserLocation from '../../hooks/useUserLocation';
 
-console.log('✅ MapState:', MapState);
-
+// Mapbox Access Token 설정
 const MAPBOX_ACCESS_TOKEN =
   'sk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbTdvZWZ2a2QwNjNsMmpxeTZwb2xxb2FtIn0.4rLgH2rikcXsShYwH8MjxQ';
 MapboxGL.setAccessToken(MAPBOX_ACCESS_TOKEN);
+
 export default function MapAPI({
   height = Dimensions.get('window').height,
   width = Dimensions.get('window').width,
 }) {
   useHikingTimer();
-  const {location, error} = useUserLocation();
-  const {userLocation, totalDistance, modalState, totalAltitude, totalTime} =
-    useMapContext();
+  useUserLocation();
 
-  const cameraRef = useRef(null);
+  const {
+    userLocation,
+    locationHistory,
+    currentAltitude,
+    totalAltitude,
+    totalDistance,
+  } = useMapContext();
 
-  // ✅ 트래킹 종료 시 서버로 데이터 전송
-  // useEffect(() => {
-  //   if (modalState === ModalState.COMPLETE) {
-  //     const sendPostRequest = async () => {
-  //       const payload = {
-  //         mountainName: '관악산',
-  //         totalTime: totalTime || 0,
-  //         distance: totalDistance || 0,
-  //         accumulatedAltitude: totalAltitude || 0,
-  //         currentAltitude: currentAltitude || 0,
-  //         caloriesBurned: calculateCaloriesBurned(totalDistance),
-  //         geoJsonCoordinates: JSON.stringify({
-  //           type: 'LineString',
-  //           coordinates:
-  //             locationHistory.length > 0 ? locationHistory : [[0, 0]],
-  //         }),
-  //       };
-  //       try {
-  //         console.log('📡 POST 요청 데이터:', JSON.stringify(payload, null, 2));
-  //         const response = await axios.post(
-  //           'http://15.164.101.201:8080/record',
-  //           payload,
-  //           {
-  //             headers: {'Content-Type': 'application/json'},
-  //           },
-  //         );
-  //         console.log('✅ 서버 응답:', response.status, response.data);
-  //       } catch (error) {
-  //         console.error(
-  //           '❌ 서버 요청 실패:',
-  //           error.response ? error.response.data : error.message,
-  //         );
-  //       }
-  //     };
-  //     sendPostRequest();
-  //   }
-  // }, [modalState]);
+  // 🛠 locationHistory 유효성 검사 후, 좌표 변환
+  const validLocationHistory = Array.isArray(locationHistory)
+    ? locationHistory
+        .filter(coord => Array.isArray(coord) && coord.length === 2)
+        .map(coord => [coord[1], coord[0]]) // longitude, latitude 순서 변환
+    : [];
+
+  useEffect(() => {
+    console.log('📍 userLocation:', userLocation);
+    console.log('📍 locationHistory:', locationHistory);
+  }, [userLocation, locationHistory]);
 
   return (
-    <Container style={{height: height, width: width}}>
+    <Container style={{height, width}}>
       <View style={{flex: 1}}>
         <MapboxGL.MapView style={styles.map}>
-          <MapboxGL.Camera
-            ref={cameraRef}
-            zoomLevel={16}
-            centerCoordinate={userLocation}
-            animationMode="none"
-            followUserMode="normal"
-            animationDuration={0}
+          {userLocation && userLocation.length === 2 && (
+            <MapboxGL.Camera
+              zoomLevel={16}
+              centerCoordinate={[userLocation[1], userLocation[0]]}
+              animationMode="none"
+              followUserMode="normal"
+              animationDuration={0}
+            />
+          )}
+
+          <MapboxGL.UserLocation
+            visible={true}
+            onUpdate={location => {
+              console.log('📌 실시간 위치 업데이트:', location.coords);
+            }}
           />
-          <MapboxGL.UserLocation visible={true} />
-          {/* 원본 GPS 경로 (푸른색)
-          {locationHistory.length > 1 && (
+
+          {/* 🛠 locationHistory가 2개 이상의 좌표를 포함할 때만 렌더링 */}
+          {validLocationHistory.length > 1 && (
             <MapboxGL.ShapeSource
               id="originalRoute"
-              shape={{type: 'LineString', coordinates: locationHistory}}>
+              shape={{
+                type: 'LineString',
+                coordinates: validLocationHistory,
+              }}>
               <MapboxGL.LineLayer
                 id="originalLineLayer"
                 style={{lineColor: 'blue', lineWidth: 3}}
               />
             </MapboxGL.ShapeSource>
-          )} */}
-
-          {/* Map Matching 적용된 경로 (빨간색)
-          {matchedLocationHistory.length > 1 && (
-            <MapboxGL.ShapeSource
-              id="matchedRoute"
-              shape={{type: 'LineString', coordinates: matchedLocationHistory}}>
-              <MapboxGL.LineLayer
-                id="matchedLineLayer"
-                style={{lineColor: 'red', lineWidth: 3}}
-              />
-            </MapboxGL.ShapeSource>
-          )} */}
+          )}
         </MapboxGL.MapView>
 
         {/* 📍 현재 위치 표시 */}
         <View style={styles.infoBox}>
           <Text style={styles.infoText}>
-            📍 현재 위치:{' '}
-            {location
-              ? `${location.longitude}, ${location.latitude}`
-              : '위치 정보를 가져오는 중...'}
+            📍 현재 위치: {userLocation ? userLocation.join(', ') : 'N/A'}
+            {'\n'}🗻 현재 고도: {currentAltitude ?? 'N/A'}m{'\n'}📈 누적 고도:{' '}
+            {totalAltitude ?? 'N/A'}m{'\n'}🚶 이동 거리:{' '}
+            {totalDistance?.toFixed(2) ?? '0.00'}km
           </Text>
         </View>
       </View>
@@ -116,11 +91,12 @@ export default function MapAPI({
   );
 }
 
+// 스타일 정의
 const styles = StyleSheet.create({
   map: {flex: 1},
   infoBox: {
     position: 'absolute',
-    top: 20,
+    top: 200,
     left: 20,
     backgroundColor: 'rgba(255, 255, 255, 0.8)',
     padding: 10,
@@ -132,6 +108,7 @@ const styles = StyleSheet.create({
     color: '#333',
   },
 });
+
 const Container = styled.View`
   position: absolute;
 `;

@@ -1,5 +1,4 @@
 import styled from 'styled-components/native';
-
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
 import {Text5Medium, Text7Bold} from '../FontText';
@@ -15,16 +14,14 @@ export default function Information() {
     state,
     setState,
     setModalState,
+    totalTime,
+    restTime,
+    userLocation,
+    currentAltitude,
+    locationHistory,
     totalDistance,
     totalAltitude,
-    currentAltitude,
-    totalTime,
-    setTotalTime,
-    restTime,
-    setRestTime,
-    modalState,
     averageSpeed,
-    setaverageSpeed,
   } = useMapContext();
 
   const buttonStates = {
@@ -64,12 +61,19 @@ export default function Information() {
 
   // value 에 데이터 불러오는 기능 넣기.
   const infoItems = [
-    {text: '이동거리', value: totalDistance.toFixed(2), unit: 'km'},
-    {text: '산행속도', value: averageSpeed.toFixed(2), unit: 'km/h'},
-    {text: '누적고도', value: totalAltitude.toFixed(2), unit: 'm'},
-    {text: '현재고도', value: currentAltitude.toFixed(2), unit: 'm'},
+    {
+      text: '이동 거리',
+      value: ((totalDistance || 0) / 1000).toFixed(2),
+      unit: 'km',
+    },
+    {text: '평균 속도', value: (averageSpeed || 0).toFixed(2), unit: 'km/h'},
+    {text: '누적 고도', value: (totalAltitude || 0).toFixed(2), unit: 'm'},
+    {
+      text: '현재 고도',
+      value: (currentAltitude || 0).toFixed(2),
+      unit: 'm',
+    },
   ];
-
   const renderButton = (buttonConfig, key) => {
     const Button = buttonConfig.type === 'green' ? GreenButton : WhiteButton;
     const buttonStyle = {
