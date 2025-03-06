@@ -58,7 +58,7 @@ export default function Comunity() {
 
     setTimeout(() => {
       addData();
-    }, 1000);
+    }, 500);
   }, [index]);
 
   return (
