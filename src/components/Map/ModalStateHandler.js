@@ -87,7 +87,7 @@ export default function ModalStateHandler() {
         setTotalCalories(0);
         setLocation('');
         setMountainId(0);
-        setState(MapState.NULL);
+        setState(MapState.IDLE);
       })
       .catch(err => console.log(`등산정보 보내기 실패: ${err.response.data}`));
 
