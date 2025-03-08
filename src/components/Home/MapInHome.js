@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {Dimensions} from 'react-native';
 import Mapbox, {
@@ -22,6 +22,8 @@ Mapbox.setAccessToken(
 export default function MapInHome({
   height = Dimensions.get('window').height,
   width = Dimensions.get('window').width,
+  cameraRef,
+  setUserLocation,
 }) {
   const navigation = useNavigation();
   /** 홈 필터링 */
@@ -95,6 +97,7 @@ export default function MapInHome({
         styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft"
         onPress={handleMapPress}>
         <Mapbox.Camera
+          ref={cameraRef}
           defaultSettings={{
             // [경도:lon, 위도:lat]
             /* 전체 대한민국
@@ -106,6 +109,15 @@ export default function MapInHome({
             zoomLevel: 9,
             pitch: 0,
             heading: 0,
+          }}
+        />
+        <Mapbox.UserLocation
+          visible={true}
+          onUpdate={location => {
+            setUserLocation([
+              location.coords.longitude,
+              location.coords.latitude - 0.06,
+            ]);
           }}
         />
 
