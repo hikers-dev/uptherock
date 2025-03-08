@@ -7,7 +7,7 @@ export function ResultProvider({children}) {
   const [mountainName, setMountainName] = useState('');
   const [mountainPeakName, setMountainPeakName] = useState('');
   const [climbDate, setClimbDate] = useState('');
-  const [geojsonCoordinates, setGeojsonCoordinates] = useState('');
+  const [geojsonCoordinates, setGeojsonCoordinates] = useState('[]');
   // unit: m
   const [distance, setDistance] = useState(0.0);
   // unit: km/h
