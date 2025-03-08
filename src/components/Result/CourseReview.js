@@ -34,6 +34,11 @@ export default function CourseReview({id}) {
   const [isCanSave, setIsCanSave] = useState(false);
   const [isDetailReview, setIsDetailReview] = useState(false);
 
+  const [inited, setInited] = useState(false);
+  const [viewStarInit, setViewStarInit] = useState(false);
+  const [routeStarInit, setRouteStarInit] = useState(false);
+  const [infoStarInit, setInfoStarInit] = useState(false);
+
   const ratingAnim = useSharedValue(0.0);
 
   const starDetailCategories = [
@@ -48,6 +53,7 @@ export default function CourseReview({id}) {
       ],
       value: viewStar,
       setValue: setViewStar,
+      setInit: setViewStarInit,
     },
     {
       text: '등산로',
@@ -60,6 +66,7 @@ export default function CourseReview({id}) {
       ],
       value: routeStar,
       setValue: setRouteStar,
+      setInit: setRouteStarInit,
     },
     {
       text: '안내시설',
@@ -72,6 +79,7 @@ export default function CourseReview({id}) {
       ],
       value: infoStar,
       setValue: setInfoStar,
+      setInit: setInfoStarInit,
     },
   ];
   const buttonStyle = {height: 48, flex: 1};
@@ -89,6 +97,11 @@ export default function CourseReview({id}) {
       );
   }, []);
 
+  // 별점 초기화 여부 확인
+  useEffect(() => {
+    setInited(viewStarInit && routeStarInit && infoStarInit);
+  }, [viewStarInit, routeStarInit, infoStarInit]);
+
   // totalStar가 변경될 때 애니메이션 실행
   useEffect(() => {
     ratingAnim.value = withTiming(totalStar, {duration: 150});
@@ -98,17 +111,20 @@ export default function CourseReview({id}) {
     width: interpolate(ratingAnim.value, [0, 5], [0, 224], Extrapolation.CLAMP),
   }));
 
+  // totalStar 업데이트
   useEffect(() => {
     const avg = (viewStar + routeStar + infoStar) / 3;
     setTotalStar(avg);
 
-    setIsCanSave(viewStar && routeStar && infoStar);
-    setIsSaved(false);
+    if (inited) {
+      setIsCanSave(viewStar && routeStar && infoStar);
+      setIsSaved(false);
+    }
   }, [viewStar, routeStar, infoStar]);
 
   const handleSaveRate = () => {
     RequestService.putRate(id, viewStar, routeStar, infoStar)
-      .then(req => console.log(req))
+      .then(req => console.log(req.data))
       .catch(err =>
         console.log(`[src/components/Result/CourseReview.js] putRate: ${err}`),
       );
@@ -142,7 +158,11 @@ export default function CourseReview({id}) {
               <GrayText style={{display: item.value ? 'flex' : 'none'}}>
                 {item.coment[item.value - 1]}
               </GrayText>
-              <StarRating setValue={item.setValue} initStar={item.value} />
+              <StarRating
+                setValue={item.setValue}
+                initStar={item.value}
+                setInit={item.setInit}
+              />
             </Item>
           ))}
         </StarDetails>
