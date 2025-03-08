@@ -48,6 +48,7 @@ const Container = styled.ScrollView.attrs({
     paddingHorizontal: 16,
   },
 })`
+  margin-left: -16px;
   width: ${Dimensions.get('window').width}px;
   margin-top: 11px;
 `;

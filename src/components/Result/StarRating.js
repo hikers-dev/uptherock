@@ -13,7 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import GlobalColor from '../../GlobalColor';
 
-export default function StarRating({setValue, initStar}) {
+export default function StarRating({setValue, initStar, setInit}) {
   const {setScrollAble} = useResultContext();
   const [ViewPosX, setViewPosX] = useState(0);
   const [starRatingWidth, setStarRatingWidth] = useState(0);
@@ -22,6 +22,10 @@ export default function StarRating({setValue, initStar}) {
 
   useEffect(() => {
     panX.value = initStar;
+
+    setTimeout(() => {
+      setInit(true);
+    }, 1000);
   }, [initStar]);
 
   const animatedStyle = useAnimatedStyle(() => ({
