@@ -74,7 +74,17 @@ export default function ModalStateHandler() {
       mountainId, // 산 id
       isCertificated, // 완등 인증
     )
-      .then(req => console.log(`등산정보 보내기 성공 data: ${req.data}`))
+      .then(req => {
+        console.log(`등산정보 보내기 성공 data: ${req.data}`);
+        setTotalTime(0);
+        setRestTime(0);
+        setTotalDistance(0);
+        setTotalAltitude(0);
+        setTotalCalories(0);
+        setLocation('');
+        setMountainId(0);
+        setState(MapState.NULL);
+      })
       .catch(err => console.log(`등산정보 보내기 실패: ${err.response.data}`));
 
     setModalState(ModalState.NULL);

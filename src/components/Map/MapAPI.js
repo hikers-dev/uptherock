@@ -63,18 +63,7 @@ export default function MapAPI({
               fillExtrusionBase: ['get', 'min_height'],
               fillExtrusionOpacity: 0.6,
             }}
-          />
-
-          <MapboxGL.FillExtrusionLayer
-            id="3d-buildings"
-            sourceID="composite"
-            sourceLayerID="building"
-            style={{
-              fillExtrusionColor: '#aaa',
-              fillExtrusionHeight: ['get', 'height'],
-              fillExtrusionBase: ['get', 'min_height'],
-              fillExtrusionOpacity: 0.6,
-            }}
+            existing={true}
           />
           {/* ✅ 사용자 위치 + 방향 업데이트 */}
           {userLocation && userLocation.length === 2 && (
