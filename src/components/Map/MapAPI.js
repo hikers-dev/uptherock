@@ -47,7 +47,7 @@ export default function MapAPI({
     <Container style={{height, width}}>
       <View style={{flex: 1}}>
         <MapboxGL.MapView
-          onRegionWillChanging={() => {
+          onRegionIsChanging={() => {
             console.log('사용자가 지도 조작함');
             setIsUserFollowing(false);
           }}
@@ -80,7 +80,7 @@ export default function MapAPI({
           {userLocation && userLocation.length === 2 && (
             <MapboxGL.Camera
               ref={cameraRef}
-              zoomLevel={16}
+              zoomLevel={isUserFollowing ? 16 : undefined}
               pitch={60}
               centerCoordinate={
                 isUserFollowing ? [userLocation[1], userLocation[0]] : undefined
@@ -94,7 +94,11 @@ export default function MapAPI({
           <MapboxGL.UserLocation
             visible={true}
             onUpdate={location => {
-              if (location && location.coords.heading !== null) {
+              if (
+                location &&
+                location.coords.heading !== null &&
+                isUserFollowing
+              ) {
                 setHeading(location.coords.heading); // ✅ 방향 업데이트
               }
             }}
@@ -115,9 +119,6 @@ export default function MapAPI({
             </MapboxGL.ShapeSource>
           )}
         </MapboxGL.MapView>
-
-        {/* 📍 현재 위치 표시 */}
-        <View style={styles.infoBox}></View>
       </View>
     </Container>
   );
