@@ -36,7 +36,7 @@ export default function Profile() {
       <InfoContainer>
         <Name>{userNickname}</Name>
         <InfoDetail>
-          <InfoText>{`${calcAge()}0대`}</InfoText>
+          <InfoText>{age ? `${calcAge()}0대` : '알수없음'}</InfoText>
           <Dot />
           <InfoText>{sex}</InfoText>
           <Line />
