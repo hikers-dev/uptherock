@@ -127,6 +127,11 @@ class RequestService {
     axios.post(`${TOKEN_URL}/auth/find-user-info/${userId}`, null, {
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
     });
+
+  getHikeCount = userId =>
+    axios.get(`${TOKEN_URL}/auth/count/${userId}`, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
 }
 
 export default new RequestService();

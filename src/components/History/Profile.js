@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import styled from 'styled-components/native';
 
+import RequestService from '../../api/DatabaseApiController';
 import {AGE, SEX} from '../../constants/StorageKeys';
 import {getItemByString} from '../../api/AsyncStorage';
 import {useHistoryContext} from '../../context/HistoryContext';
@@ -11,12 +12,17 @@ export default function Profile() {
   const {userNickname, getBadgesCount} = useHistoryContext();
   const [age, setAge] = useState('');
   const [sex, setSex] = useState('');
+  const [hikeCount, setHikeCount] = useState(0);
 
   useEffect(() => {
     const fetchInfo = async () => {
       await getItemByString(AGE).then(res => setAge(res));
       await getItemByString(SEX).then(res => setSex(res));
     };
+
+    RequestService.getHikeCount(userNickname)
+      .then(req => setHikeCount(req.data))
+      .catch(err => console.log(`[src/components/History/Profile.js]: ${err}`));
     fetchInfo();
   }, []);
 
@@ -35,7 +41,7 @@ export default function Profile() {
           <InfoText>{sex}</InfoText>
           <Line />
           <InfoText>
-            등산<NumberText>{0}</NumberText>회
+            등산<NumberText>{hikeCount}</NumberText>회
           </InfoText>
           <Line />
           <InfoText>
