@@ -19,7 +19,7 @@ export default function MapAPI({
 }) {
   useHikingTimer();
   useUserLocation();
-
+  let regionChangeTimeout = null;
   const {
     userLocation,
     locationHistory,
@@ -47,9 +47,14 @@ export default function MapAPI({
     <Container style={{height, width}}>
       <View style={{flex: 1}}>
         <MapboxGL.MapView
-          onRegionIsChanging={() => {
-            console.log('사용자가 지도 조작함');
-            setIsUserFollowing(false);
+          onRegionWillChange={() => {
+            if (regionChangeTimeout) {
+              clearTimeout(regionChangeTimeout);
+            }
+            regionChangeTimeout = setTimeout(() => {
+              console.log('사용자가 지도 조작함');
+              setIsUserFollowing(false);
+            }, 1000);
           }}
           style={styles.map}
           styleURL={MapboxGL.StyleURL.Street}>
@@ -81,7 +86,7 @@ export default function MapAPI({
             <MapboxGL.Camera
               ref={cameraRef}
               zoomLevel={isUserFollowing ? 16 : undefined}
-              pitch={60}
+              pitch={0}
               centerCoordinate={
                 isUserFollowing ? [userLocation[1], userLocation[0]] : undefined
               }
