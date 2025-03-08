@@ -4,8 +4,16 @@ import styled from 'styled-components/native';
 import LottieView from 'lottie-react-native';
 
 import {useAppContext} from '../../App';
-import {IS_LOGINED, NICKNAME} from '../../constants/StorageKeys';
-import {setItemByString} from '../../api/AsyncStorage';
+import {
+  AGE,
+  HEIGHT,
+  IS_LOGINED,
+  NICKNAME,
+  PHONE_NUMBER,
+  SEX,
+  WEIGHT,
+} from '../../constants/StorageKeys';
+import {getItemByString, setItemByString} from '../../api/AsyncStorage';
 import RequestService from '../../api/DatabaseApiController';
 import {useSignUpContext} from '../../context/SignUpContext';
 import {SignUpScreen} from '../../constants/ScreenNames';
@@ -15,6 +23,7 @@ import {Text4Regular, Text7Bold} from '../../components/FontText';
 import {GrayButton} from '../../components/Buttons';
 
 import CommonFormat from '../../components/SignUp/CommonFormat';
+import {get} from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 // TODO: 키패드가 numeric으로 잘 뜨는건지 확인 필요.
 
@@ -29,13 +38,34 @@ export default function Certify() {
 
   const [logIn, setLogIn] = useState(false);
 
+  const [userId, setUserId] = useState('');
+
+  /** 닉네임 저장 */
+  const getUerId = async () => {
+    try {
+      const res = await RequestService.findUserId(phoneNumber);
+      return res.data.userId;
+    } catch (err) {
+      console.log('findUserId 에러남 ㅠㅠㅠ', err);
+      return null;
+    }
+  };
+
   const goToMainScreen_Login = async () => {
-    // 닉네임 저장
-    RequestService.findUserId(phoneNumber)
-      .then(async req => await setItemByString(NICKNAME, req.data.userId))
-      .catch(err => console.log('에러남 ㅠㅠㅠ'));
+    const userId = await getUerId();
+    RequestService.userInfo(userId)
+      .then(async req => {
+        const data = req.data;
+        await setItemByString(PHONE_NUMBER, phoneNumber);
+        await setItemByString(AGE, data.age.toString());
+        await setItemByString(SEX, data.sex);
+        await setItemByString(HEIGHT, data.height.toString());
+        await setItemByString(WEIGHT, data.weight.toString());
+      })
+      .catch(err => console.log('userInfo 에러남 ㅠㅠㅠ'));
 
     await setItemByString(IS_LOGINED, 'true');
+
     setIsLogined(true);
   };
 

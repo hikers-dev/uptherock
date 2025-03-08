@@ -1,23 +1,41 @@
+import {useEffect, useState} from 'react';
 import styled from 'styled-components/native';
 
+import {AGE, SEX} from '../../constants/StorageKeys';
+import {getItemByString} from '../../api/AsyncStorage';
 import {useHistoryContext} from '../../context/HistoryContext';
 import GlobalColor from '@/GlobalColor';
 import {Text4Regular, Text6SemiBold, Text7Bold} from '../FontText';
 
 export default function Profile() {
   const {userNickname, getBadgesCount} = useHistoryContext();
+  const [age, setAge] = useState('');
+  const [sex, setSex] = useState('');
+
+  useEffect(() => {
+    const fetchInfo = async () => {
+      await getItemByString(AGE).then(res => setAge(res));
+      await getItemByString(SEX).then(res => setSex(res));
+    };
+    fetchInfo();
+  }, []);
+
+  const calcAge = () => {
+    const year = new Date().getFullYear();
+    return ((year - age.slice(0, 4) + 1) / 10).toFixed(0);
+  };
 
   return (
     <Container>
       <InfoContainer>
         <Name>{userNickname}</Name>
         <InfoDetail>
-          <InfoText>{20}대</InfoText>
+          <InfoText>{`${calcAge()}0대`}</InfoText>
           <Dot />
-          <InfoText>{'남자'}</InfoText>
+          <InfoText>{sex}</InfoText>
           <Line />
           <InfoText>
-            등산<NumberText>{7}</NumberText>회
+            등산<NumberText>{0}</NumberText>회
           </InfoText>
           <Line />
           <InfoText>

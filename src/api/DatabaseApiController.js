@@ -106,6 +106,27 @@ class RequestService {
     axios.get(`${TOKEN_URL}/hiking/${userId}/${id}`, {
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
     });
+
+  putRate = (id, sceneryRating, trailRating, facilityRating) =>
+    axios.put(
+      `${TOKEN_URL}/hiking/rating/save/${id}`,
+      {
+        sceneryRating,
+        trailRating,
+        facilityRating,
+      },
+      {headers: {'Content-Type': 'application/json'}},
+    );
+
+  getRate = id =>
+    axios.get(`${TOKEN_URL}/hiking/rating/load/${id}`, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
+
+  userInfo = userId =>
+    axios.post(`${TOKEN_URL}/auth/find-user-info/${userId}`, null, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
 }
 
 export default new RequestService();

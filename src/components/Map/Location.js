@@ -1,3 +1,4 @@
+import {Alert} from 'react-native';
 import {styled} from 'styled-components/native';
 
 import Icons from '../../assets/svg';
@@ -7,12 +8,28 @@ import {useMapContext} from '../../context/MapContext';
 import {MapState, ModalState} from '../../constants/Map';
 
 export default function Location({state}) {
-  const {location, setModalState} = useMapContext();
+  const {location, setModalState, setIsCertificated} = useMapContext();
 
   return (
     <Container
       style={{display: state !== MapState.IDLE ? 'flex' : 'none'}}
-      onPress={() => setModalState(ModalState.SELECT)}>
+      onPress={() => {
+        Alert.alert(
+          '알림',
+          '산을 바꾸면 인증이 초기화됩니다!',
+          [
+            {text: '취소'},
+            {
+              text: '산 바꾸기',
+              onPress: () => {
+                setIsCertificated(false);
+                setModalState(ModalState.SELECT);
+              },
+            },
+          ],
+          // {cancelable: true},
+        );
+      }}>
       <Icons.CourseLocationIcon />
       <CustomText>{location}</CustomText>
     </Container>

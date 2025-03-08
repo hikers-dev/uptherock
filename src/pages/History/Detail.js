@@ -82,7 +82,7 @@ function Detail({userId, id}) {
 
         {isCompleted ? <UpTheRockBall isHisotry={true} /> : <></>}
 
-        <CourseReview />
+        <CourseReview id={id} />
       </ContentsContainer>
     </Container>
   );
