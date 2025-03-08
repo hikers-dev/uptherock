@@ -166,7 +166,7 @@ export default function CourseReview({id}) {
 
               {/* {!isSaved && ( */}
               <GreenButton
-                onPress={handleSaveRate}
+                onPress={() => handleSaveRate()}
                 style={[
                   buttonStyle,
                   {
