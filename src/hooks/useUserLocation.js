@@ -74,7 +74,7 @@ const useUserLocation = () => {
           setTotalAltitude(totalAltitude);
 
           if (totalTime > 0) {
-            setAverageSpeed(totalDistance / totalTime);
+            setAverageSpeed((totalDistance / totalTime) * 3.6);
           }
         }
       },
