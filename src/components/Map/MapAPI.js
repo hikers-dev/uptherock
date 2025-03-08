@@ -27,6 +27,7 @@ export default function MapAPI({
     isUserFollowing,
     setIsUserFollowing,
     cameraRef,
+    mapType,
   } = useMapContext();
   const [heading, setHeading] = React.useState(0);
 
@@ -86,7 +87,7 @@ export default function MapAPI({
             <MapboxGL.Camera
               ref={cameraRef}
               zoomLevel={isUserFollowing ? 16 : undefined}
-              pitch={0}
+              pitch={mapType ? 60 : 0}
               centerCoordinate={
                 isUserFollowing ? [userLocation[1], userLocation[0]] : undefined
               }

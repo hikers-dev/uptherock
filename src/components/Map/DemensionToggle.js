@@ -1,6 +1,7 @@
 import {useState, useEffect} from 'react';
 import {Animated, useAnimatedValue, Easing} from 'react-native';
 import styled from 'styled-components/native';
+import {useMapContext} from '../../context/MapContext';
 
 import GlobalColor from '../../GlobalColor';
 import {Text7Bold} from '../FontText';
@@ -8,30 +9,30 @@ import {Text7Bold} from '../FontText';
 // TODO: 텍스트 색상 좀 더 자연스럽게 변경
 
 export default function DemensionToggle() {
-  const [toggle, setToggle] = useState(false);
   const slideAnim = useAnimatedValue(0);
+  const {mapType, setMapType} = useMapContext();
 
   useEffect(() => {
     Animated.timing(slideAnim, {
-      toValue: toggle ? 1 : 0,
+      toValue: mapType ? 1 : 0,
       duration: 150,
       easing: Easing.inOut(Easing.quad),
       useNativeDriver: false,
     }).start();
-  }, [toggle]);
+  }, [mapType]);
 
   const translateX = slideAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [0, 80],
   });
 
-  const onToggle = () => setToggle(!toggle);
+  const onToggle = () => setMapType(!mapType);
 
   return (
     <Container onPress={onToggle}>
       <ActiveButton style={{transform: [{translateX: translateX}]}} />
-      <TowDText toggle={toggle}>2D 지도</TowDText>
-      <ThreeDText toggle={toggle}>3D 지도</ThreeDText>
+      <TowDText mapType={mapType}>2D 지도</TowDText>
+      <ThreeDText mapType={mapType}>3D 지도</ThreeDText>
     </Container>
   );
 }
@@ -73,9 +74,9 @@ const CustomText = styled(Text7Bold)`
 
 const TowDText = styled(CustomText)`
   color: ${props =>
-    props.toggle ? GlobalColor.GrayScale[60] : GlobalColor.white};
+    props.mapType ? GlobalColor.GrayScale[60] : GlobalColor.white};
 `;
 const ThreeDText = styled(CustomText)`
   color: ${props =>
-    props.toggle ? GlobalColor.white : GlobalColor.GrayScale[60]};
+    props.mapType ? GlobalColor.white : GlobalColor.GrayScale[60]};
 `;
