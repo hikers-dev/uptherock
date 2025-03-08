@@ -9,6 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import styled from 'styled-components/native';
 
+import RequestService from '../../api/DatabaseApiController';
 import {MapScreen} from '../../constants/ScreenNames';
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
@@ -21,7 +22,7 @@ import StarRating from './StarRating';
 // TODO: 상세리뷰 작성 여부 상태에 따라 버튼 변화
 // TODO: 상세리뷰 화면 및 기능
 
-export default function CourseReview() {
+export default function CourseReview({id}) {
   const navigation = useNavigation();
 
   const [totalStar, setTotalStar] = useState(0.0);
@@ -75,6 +76,19 @@ export default function CourseReview() {
   ];
   const buttonStyle = {height: 48, flex: 1};
 
+  useEffect(() => {
+    RequestService.getRate(id)
+      .then(req => {
+        const data = req.data;
+        setViewStar(data.sceneryRating);
+        setRouteStar(data.trailRating);
+        setInfoStar(data.facilityRating);
+      })
+      .catch(err =>
+        console.log(`[src/components/Result/CourseReview.js] getRate: ${err}`),
+      );
+  }, []);
+
   // totalStar가 변경될 때 애니메이션 실행
   useEffect(() => {
     ratingAnim.value = withTiming(totalStar, {duration: 150});
@@ -93,7 +107,11 @@ export default function CourseReview() {
   }, [viewStar, routeStar, infoStar]);
 
   const handleSaveRate = () => {
-    console.log('저장하세용');
+    RequestService.putRate(id, viewStar, routeStar, infoStar)
+      .then(req => console.log(req))
+      .catch(err =>
+        console.log(`[src/components/Result/CourseReview.js] putRate: ${err}`),
+      );
 
     setIsSaved(true);
   };
@@ -124,7 +142,7 @@ export default function CourseReview() {
               <GrayText style={{display: item.value ? 'flex' : 'none'}}>
                 {item.coment[item.value - 1]}
               </GrayText>
-              <StarRating setValue={item.setValue} />
+              <StarRating setValue={item.setValue} initStar={item.value} />
             </Item>
           ))}
         </StarDetails>

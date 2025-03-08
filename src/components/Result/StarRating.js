@@ -13,12 +13,16 @@ import Animated, {
 } from 'react-native-reanimated';
 import GlobalColor from '../../GlobalColor';
 
-export default function StarRating({setValue}) {
+export default function StarRating({setValue, initStar}) {
   const {setScrollAble} = useResultContext();
   const [ViewPosX, setViewPosX] = useState(0);
   const [starRatingWidth, setStarRatingWidth] = useState(0);
   const step = useMemo(() => 140 / 5, []);
   const panX = useSharedValue(0);
+
+  useEffect(() => {
+    panX.value = initStar;
+  }, [initStar]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     width: interpolate(

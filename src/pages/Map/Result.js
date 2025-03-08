@@ -38,6 +38,7 @@ function Result() {
     isCompleted,
   } = useResultContext();
   const [userNickname, setUserNickname] = useState('');
+  const [dataId, setDataId] = useState('');
 
   useEffect(() => {
     const fetchNickname = async () => {
@@ -69,6 +70,7 @@ function Result() {
         setRestTime(data.restTime); // 초 기준
         setAccumulatedAltitude(data.accumulatedAltitude); // m 기준
         setIsCompleted(data.isCompleted);
+        setDataId(data.id);
         if (data.isCompleted)
           await handleAddBadge({
             id: data.mountainId,
@@ -98,7 +100,7 @@ function Result() {
 
         {isCompleted ? <UpTheRockBall /> : <></>}
 
-        <CourseReview />
+        <CourseReview id={dataId} />
       </ContentsContainer>
     </Container>
   );
