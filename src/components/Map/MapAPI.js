@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, Dimensions, StyleSheet, Text} from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
 import styled from 'styled-components/native';
@@ -23,11 +23,10 @@ export default function MapAPI({
   const {
     userLocation,
     locationHistory,
-    currentAltitude,
-    totalAltitude,
-    totalDistance,
     isUserInteracting,
-    setIsUserInteracting,
+    isUserFollowing,
+    setIsUserFollowing,
+    cameraRef,
   } = useMapContext();
   const [heading, setHeading] = React.useState(0);
 
@@ -38,14 +37,24 @@ export default function MapAPI({
         .map(coord => [coord[1], coord[0]]) // longitude, latitude 순서 변환(맵박스에서는 반대로 사용)
     : [];
 
+  useEffect(() => {
+    if (isUserFollowing) {
+      console.log('사용자 위치로 이동 및 자동추적');
+    }
+  }, [isUserFollowing]);
+
   return (
     <Container style={{height, width}}>
       <View style={{flex: 1}}>
         <MapboxGL.MapView
+          onRegionWillChanging={() => {
+            console.log('사용자가 지도 조작함');
+            setIsUserFollowing(false);
+          }}
           style={styles.map}
           styleURL={MapboxGL.StyleURL.Street}>
           {/* 🏔 3D Terrain(지형) 추가 */}
-          <MapboxGL.Terrain sourceID="mapbox-dem" exaggeration={1.5} />
+          <MapboxGL.Terrain sourceID="mapbox-dem" style={{exaggeration: 1.5}} />
 
           {/* 🏙 3D 건물 스타일 적용 */}
           <MapboxGL.RasterDemSource
@@ -70,16 +79,15 @@ export default function MapAPI({
           {/* ✅ 사용자 위치 + 방향 업데이트 */}
           {userLocation && userLocation.length === 2 && (
             <MapboxGL.Camera
+              ref={cameraRef}
               zoomLevel={16}
               pitch={60}
               centerCoordinate={
-                isUserInteracting
-                  ? undefined
-                  : [userLocation[1], userLocation[0]]
+                isUserFollowing ? [userLocation[1], userLocation[0]] : undefined
               }
               heading={heading}
               animationMode="none"
-              followUserMode="compass"
+              followUserMode="course"
               animationDuration={0}
             />
           )}

@@ -1,4 +1,4 @@
-import {createContext, useState, useContext} from 'react';
+import {createContext, useState, useContext, useRef} from 'react';
 
 import {MapState, ModalState} from '../constants/Map';
 
@@ -11,7 +11,7 @@ export function MapProvider({children}) {
   const [isCertificated, setIsCertificated] = useState(false);
   const [location, setLocation] = useState('');
   const [userLocation, setUserLocation] = useState([]);
-  const [cameraRef, setCameraRef] = useState(null);
+  const cameraRef = useRef(null);
   const [totalDistance, setTotalDistance] = useState(0);
   const [totalAltitude, setTotalAltitude] = useState(0);
   const [currentAltitude, setCurrentAltitude] = useState(0);
@@ -23,7 +23,7 @@ export function MapProvider({children}) {
   const [matchedLocationHistory, setMatchedLocationHistory] = useState([]);
   const [locationHistory, setLocationHistory] = useState([]);
   const [mountainId, setMountainId] = useState(null);
-  const [isUserInteracting, setIsUserInteracting] = useState(false);
+  const [isUserFollowing, setIsUserFollowing] = useState(true);
   return (
     <MapContext.Provider
       value={{
@@ -38,7 +38,6 @@ export function MapProvider({children}) {
         userLocation,
         setUserLocation,
         cameraRef,
-        setCameraRef,
         totalDistance,
         setTotalDistance,
         totalTime,
@@ -61,8 +60,8 @@ export function MapProvider({children}) {
         setLocationHistory,
         mountainId,
         setMountainId,
-        isUserInteracting,
-        setIsUserInteracting,
+        isUserFollowing,
+        setIsUserFollowing,
       }}>
       {children}
     </MapContext.Provider>

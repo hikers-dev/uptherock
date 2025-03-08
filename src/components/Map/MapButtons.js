@@ -8,11 +8,15 @@ import {useMapContext} from '../../context/MapContext';
 import {useEffect, useState} from 'react';
 
 export default function MapButtons() {
-  const {userLocation, cameraRef, setIsUserInteraction} = useMapContext();
+  const {userLocation, cameraRef, setIsUserFollowing} = useMapContext();
   const onPhoto = () => console.log('촬영');
   const onWeather = () => console.log('날씨');
 
   const onLocation = () => {
+    setIsUserFollowing(true);
+    if (cameraRef.current) {
+      cameraRef.current.moveTo([userLocation[1], userLocation[0]]);
+    }
     console.log('위치 버튼 클릭');
   };
 
