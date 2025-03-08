@@ -24,6 +24,7 @@ export function MapProvider({children}) {
   const [locationHistory, setLocationHistory] = useState([]);
   const [mountainId, setMountainId] = useState(null);
   const [isUserFollowing, setIsUserFollowing] = useState(true);
+  const [mapType, setMapType] = useState(false);
   return (
     <MapContext.Provider
       value={{
@@ -62,6 +63,8 @@ export function MapProvider({children}) {
         setMountainId,
         isUserFollowing,
         setIsUserFollowing,
+        mapType,
+        setMapType,
       }}>
       {children}
     </MapContext.Provider>

@@ -13,11 +13,11 @@ export default function MapButtons() {
   const onWeather = () => console.log('날씨');
 
   const onLocation = () => {
-    setIsUserFollowing(true);
     if (cameraRef.current) {
       cameraRef.current.moveTo([userLocation[1], userLocation[0]]);
     }
     console.log('위치 버튼 클릭');
+    setIsUserFollowing(true);
   };
 
   return (
