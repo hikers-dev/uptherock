@@ -85,7 +85,7 @@ export default function MapAPI({
               centerCoordinate={
                 isUserFollowing ? [userLocation[1], userLocation[0]] : undefined
               }
-              heading={heading}
+              heading={isUserFollowing ? heading : undefined}
               animationMode="none"
               followUserMode="course"
               animationDuration={0}
@@ -94,11 +94,7 @@ export default function MapAPI({
           <MapboxGL.UserLocation
             visible={true}
             onUpdate={location => {
-              if (
-                location &&
-                location.coords.heading !== null &&
-                isUserFollowing
-              ) {
+              if (location && location.coords.heading !== null) {
                 setHeading(location.coords.heading); // ✅ 방향 업데이트
               }
             }}
