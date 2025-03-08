@@ -36,7 +36,6 @@ const useUserLocation = () => {
     const locationUpdateSubscription = DeviceEventEmitter.addListener(
       'locationUpdate',
       ({currentLocation, currentAltitude}) => {
-        console.log('📍 위치 업데이트 이벤트 수신');
         setUserLocation(currentLocation);
         setCurrentAltitude(currentAltitude);
       },
@@ -50,8 +49,6 @@ const useUserLocation = () => {
 
   /** 🔹 **state === START일 때만 이동 거리 및 누적 고도 업데이트** */
   useEffect(() => {
-    console.log('🔄 useUserLocation useEffect 실행됨 - 현재 state:', state);
-
     if (state === MapState.START && !isTrackingStarted.current) {
       console.log('🚀 등산 시작! 기존 데이터 초기화 중...');
 
@@ -59,13 +56,6 @@ const useUserLocation = () => {
       setTotalDistance(0);
       setTotalAltitude(0);
       setLocationHistory([]);
-
-      console.log(
-        '⏳ 초기화 적용됨 - 거리:',
-        totalDistance,
-        '고도:',
-        totalAltitude,
-      );
 
       // ✅ 2. React 상태 반영 후 플래그 설정
       setTimeout(() => {

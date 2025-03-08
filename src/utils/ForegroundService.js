@@ -80,13 +80,6 @@ const ForegroundService = {
     watchID = Geolocation.watchPosition(
       position => {
         const {latitude, longitude, altitude} = position.coords;
-        console.log(
-          '📍 위치 업데이트:',
-          latitude,
-          longitude,
-          '고도:',
-          altitude,
-        );
 
         if (currentLocation) {
           const distance = calculateDistance(
@@ -123,9 +116,6 @@ const ForegroundService = {
           totalDistance,
           totalAltitude,
         });
-
-        console.log('📍 이동 거리:', totalDistance.toFixed(2), 'm');
-        console.log('🏔 누적 고도:', totalAltitude.toFixed(2), 'm');
       },
       error => {
         console.error('❌ 위치 가져오기 실패:', error);

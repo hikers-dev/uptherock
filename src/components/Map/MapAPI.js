@@ -72,7 +72,11 @@ export default function MapAPI({
             <MapboxGL.Camera
               zoomLevel={16}
               pitch={60}
-              centerCoordinate={[userLocation[1], userLocation[0]]}
+              centerCoordinate={
+                isUserInteracting
+                  ? undefined
+                  : [userLocation[1], userLocation[0]]
+              }
               heading={heading}
               animationMode="none"
               followUserMode="compass"

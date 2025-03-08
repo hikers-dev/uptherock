@@ -5,13 +5,15 @@ import GlobalColor from '../../GlobalColor';
 import {Text5Medium} from '../FontText';
 import Icons from '../../assets/svg';
 import {useMapContext} from '../../context/MapContext';
+import {useEffect, useState} from 'react';
 
 export default function MapButtons() {
   const {userLocation, cameraRef, setIsUserInteraction} = useMapContext();
   const onPhoto = () => console.log('촬영');
   const onWeather = () => console.log('날씨');
+
   const onLocation = () => {
-    console.log('위치');
+    console.log('위치 버튼 클릭');
   };
 
   return (
