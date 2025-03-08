@@ -57,45 +57,51 @@ export default function CourseInfo() {
         style={{height: mapHeight}}
         onTouchStart={() => setScrollAble(false)}
         onTouchEnd={() => setScrollAble(true)}>
-        <Mapbox.MapView
-          style={{flex: 1}}
-          view
-          styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
-          <Camera
-            defaultSettings={{
-              pitch: 0,
-              centerCoordinate,
-              zoomLevel,
-            }}
-          />
-          <ShapeSource
-            id="originalRoute"
-            shape={{
-              type: 'LineString',
-              coordinates: coordinates,
-            }}>
-            <LineLayer
-              id="originalLineLayer"
-              style={{lineColor: 'green', lineWidth: 3}}
+        {coordinates.length < 2 ? (
+          <NoCourses>
+            <NoCoursesText>등산 코스를 찾을 수 없습니다.</NoCoursesText>
+          </NoCourses>
+        ) : (
+          <Mapbox.MapView
+            style={{flex: 1}}
+            view
+            styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft">
+            <Camera
+              defaultSettings={{
+                pitch: 0,
+                centerCoordinate,
+                zoomLevel,
+              }}
             />
-          </ShapeSource>
-          <MarkerView coordinate={coordinates[0]} anchor={{x: 0.5, y: 1}}>
-            <CustomPin>
-              <NumberText>1</NumberText>
-              <Tail />
-              <Point />
-            </CustomPin>
-          </MarkerView>
-          <MarkerView
-            coordinate={coordinates[coordinates.length - 1]}
-            anchor={{x: 0.5, y: 1}}>
-            <CustomPin>
-              <NumberText>2</NumberText>
-              <Tail />
-              <Point />
-            </CustomPin>
-          </MarkerView>
-        </Mapbox.MapView>
+            <ShapeSource
+              id="originalRoute"
+              shape={{
+                type: 'LineString',
+                coordinates: coordinates,
+              }}>
+              <LineLayer
+                id="originalLineLayer"
+                style={{lineColor: 'green', lineWidth: 3}}
+              />
+            </ShapeSource>
+            <MarkerView coordinate={coordinates[0]} anchor={{x: 0.5, y: 1}}>
+              <CustomPin>
+                <NumberText>1</NumberText>
+                <Tail />
+                <Point />
+              </CustomPin>
+            </MarkerView>
+            <MarkerView
+              coordinate={coordinates[coordinates.length - 1]}
+              anchor={{x: 0.5, y: 1}}>
+              <CustomPin>
+                <NumberText>2</NumberText>
+                <Tail />
+                <Point />
+              </CustomPin>
+            </MarkerView>
+          </Mapbox.MapView>
+        )}
       </MapView>
     </ResultItemBox>
   );
@@ -104,6 +110,15 @@ export default function CourseInfo() {
 const MapView = styled.View`
   border-radius: 8px;
   overflow: hidden;
+  background-color: ${GlobalColor.GrayScale[20]};
+`;
+const NoCourses = styled.View`
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+`;
+const NoCoursesText = styled(Text7Bold)`
+  color: ${GlobalColor.GrayScale[130]};
 `;
 
 const CustomPin = styled.View`

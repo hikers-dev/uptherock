@@ -42,9 +42,13 @@ export default function Histories() {
           <HistoriesItem
             id={item.id}
             date={dateHandler(new Date(item.hikeDate))} // 0000.00.00 00:00
-            route={`${item.mountainName}-${
-              mountain_data[item.mountainId]?.peak_name || '알수없음'
-            }`}
+            route={
+              item.mountainName == '-'
+                ? `사용자 지정 코스`
+                : `${item.mountainName}-${
+                    mountain_data[item.mountainId]?.peak_name || '알수없음'
+                  }`
+            }
             locate={mountain_data[item.mountainId]?.locate || '알수없음'}
             time={secToHHMM(item.totalTime)}
             km={(item.distance / 1000).toFixed(2)} // 이동거리
