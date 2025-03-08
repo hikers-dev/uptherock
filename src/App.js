@@ -104,6 +104,8 @@ export default function App() {
 
     /** storage에 유저정보가 없을 때 실행 됨 */
     const initInfos = async () => {
+      if (!isLogined) return;
+
       const phoneNumber = await getItemByString(PHONE_NUMBER);
       const age = await getItemByString(AGE);
       const sex = await getItemByString(SEX);
@@ -147,6 +149,7 @@ export default function App() {
           source={require('@/assets/animations/splash.json')}
           autoPlay
           loop
+          speed={0.8}
         />
       ) : (
         <AppContext.Provider value={{isLogined, setIsLogined}}>

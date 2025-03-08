@@ -53,9 +53,11 @@ export default function Certify() {
 
   const goToMainScreen_Login = async () => {
     const userId = await getUerId();
+    console.log('userId: ', userId);
     RequestService.userInfo(userId)
       .then(async req => {
         const data = req.data;
+        await setItemByString(NICKNAME, userId);
         await setItemByString(PHONE_NUMBER, phoneNumber);
         await setItemByString(AGE, data.age.toString());
         await setItemByString(SEX, data.sex);
