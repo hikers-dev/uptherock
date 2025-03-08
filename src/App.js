@@ -13,8 +13,17 @@ import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import LottieView from 'lottie-react-native';
 
 // local modules?
-import {getItemByString} from './api/AsyncStorage';
-import {IS_LOGINED} from './constants/StorageKeys';
+import RequestService from './api/DatabaseApiController';
+import {getItemByString, setItemByString} from './api/AsyncStorage';
+import {
+  AGE,
+  HEIGHT,
+  IS_LOGINED,
+  NICKNAME,
+  PHONE_NUMBER,
+  SEX,
+  WEIGHT,
+} from './constants/StorageKeys';
 
 // componenets, navigators
 import SignUpNavigator from './navigators/SignUpNavigator';
@@ -39,6 +48,10 @@ export default function App() {
     const fetchLogin = async () => {
       const result = await getItemByString(IS_LOGINED);
       setIsLogined(result === 'true');
+
+      // 로그아웃
+      // await setItemByString(IS_LOGINED, 'false');
+      // setIsLogined(false);
     };
 
     const requestLocationPermission = async () => {
@@ -89,8 +102,32 @@ export default function App() {
       return true;
     };
 
+    /** storage에 유저정보가 없을 때 실행 됨 */
+    const initInfos = async () => {
+      const phoneNumber = await getItemByString(PHONE_NUMBER);
+      const age = await getItemByString(AGE);
+      const sex = await getItemByString(SEX);
+      const height = await getItemByString(HEIGHT);
+      const weight = await getItemByString(WEIGHT);
+      if (phoneNumber && age && sex && height && weight) return;
+
+      console.log('initInfos');
+      RequestService.userInfo(await getItemByString(NICKNAME))
+        .then(async req => {
+          const data = req.data;
+          await setItemByString(PHONE_NUMBER, data.phoneNumber);
+          await setItemByString(AGE, data.age.toString());
+          await setItemByString(SEX, data.sex);
+          await setItemByString(HEIGHT, data.height.toString());
+          await setItemByString(WEIGHT, data.weight.toString());
+        })
+        .catch(err => console.log('userInfo 에러남 ㅠㅠㅠ'));
+    };
+
     fetchLogin();
     requestLocationPermission();
+    initInfos();
+
     setTimeout(() => {
       setSplash(false);
     }, 2000);

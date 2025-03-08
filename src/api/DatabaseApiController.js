@@ -122,6 +122,11 @@ class RequestService {
     axios.get(`${TOKEN_URL}/hiking/rating/load/${id}`, {
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
     });
+
+  userInfo = userId =>
+    axios.post(`${TOKEN_URL}/auth/find-user-info/${userId}`, null, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
 }
 
 export default new RequestService();
