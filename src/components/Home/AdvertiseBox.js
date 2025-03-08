@@ -1,18 +1,21 @@
 import {useState} from 'react';
 import styled from 'styled-components/native';
+import Swiper from 'react-native-web-swiper';
 
+import openBrowser from '../WebView';
 import GlobalColor from '../../GlobalColor';
 import {Text4Regular, Text7Bold} from '../FontText';
-import Swiper from 'react-native-web-swiper';
 
 export default function AdvertiseBox() {
   const advertises = {
     images: [
-      <AdImage source={require('../../assets/test_images/home-ad-1.png')} />,
-      <AdImage source={require('../../assets/test_images/home-ad-2.png')} />,
-      <AdImage source={require('../../assets/test_images/home-ad-3.png')} />,
+      <AdImage source={require('../../assets/carousels/beta-test.png')} />,
+      <AdImage source={require('../../assets/carousels/early-tester.png')} />,
     ],
-    urls: [],
+    urls: [
+      'https://smore.im/form/85Hj7CM9rR',
+      'https://smore.im/form/85Hj7CM9rR',
+    ],
   };
 
   const [height, setHeight] = useState(0);
@@ -40,7 +43,7 @@ export default function AdvertiseBox() {
           <Advertise
             key={index}
             /* advertise.urls[index] 로 연결되는 코드? */
-            onPress={() => console.log(`index: ${index}`)}>
+            onPress={() => openBrowser(advertises.urls[index])}>
             {img}
           </Advertise>
         ))}
