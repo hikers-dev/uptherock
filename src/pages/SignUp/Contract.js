@@ -1,48 +1,23 @@
 import {useEffect, useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {useAppContext} from '../../App';
-import {setItemByString} from '../../api/AsyncStorage';
-import {
-  NICKNAME,
-  IS_LOGINED,
-  PHONE_NUMBER,
-  AGE,
-  SEX,
-  HEIGHT,
-  WEIGHT,
-} from '../../constants/StorageKeys';
-import RequestService from '../../api/DatabaseApiController';
-import {useSignUpContext} from '../../context/SignUpContext';
 import Icons from '../../assets/svg';
 import GlobalColor from '../../GlobalColor';
-import {Text6SemiBold, Text7Bold} from '../../components/FontText';
+import {Text6SemiBold} from '../../components/FontText';
 import {GrayButton} from '../../components/Buttons';
 
 import CommonFormat from '../../components/SignUp/CommonFormat';
-
-// TODO: 마지막 가입완료 화면이 3초정도간 뜬 뒤, 스플래시화면이 딱 뜨고 넘어가면 좋을 것 같긴하다.
+import {SignUpScreen} from '../../constants/ScreenNames';
 
 export default function Contract() {
+  const navigation = useNavigation();
   const [allAccept, setAllAccept] = useState(false);
   // 사실상 임시 변수임 이런거 동의는 어떤식으로 해야되는거지?
   const [TOS, setTOS] = useState(false); // 이용약관
   const [privacyPolicy, setPrivacyPolicy] = useState(false); // 개인정보
   const [marketing, setMarketing] = useState(false); // 마케팅
   const [signUp, setSignUp] = useState(false);
-  const [showSignUpScreen, setShowSignUpScreen] = useState(false);
-
-  const {setIsLogined} = useAppContext();
-  const {
-    nickName,
-    phoneNumber,
-    birthYear,
-    birthMonth,
-    birthDay,
-    gender,
-    height,
-    weight,
-  } = useSignUpContext();
 
   useEffect(() => setSignUp(TOS && privacyPolicy), [TOS, privacyPolicy]);
   useEffect(() => {
@@ -51,33 +26,7 @@ export default function Contract() {
     setMarketing(allAccept);
   }, [allAccept]);
 
-  const goToMainScreen_Login = async () => {
-    await setItemByString(IS_LOGINED, 'true');
-    await setItemByString(NICKNAME, nickName);
-    await setItemByString(PHONE_NUMBER, phoneNumber);
-    await setItemByString(AGE, `${birthYear}${birthMonth}${birthDay}`);
-    await setItemByString(SEX, gender);
-    await setItemByString(HEIGHT, height.toString());
-    await setItemByString(WEIGHT, weight.toString());
-
-    setIsLogined(true);
-    console.log('goToMainScreen_Login');
-  };
-
-  const onPressHandler = () => {
-    setShowSignUpScreen(true);
-
-    RequestService.signUpPost(
-      nickName,
-      phoneNumber,
-      `${birthYear}${birthMonth}${birthDay}`,
-      gender,
-      height,
-      weight,
-    )
-      .then(req => console.log(req.data))
-      .catch(err => console.log(err.response.data));
-  };
+  const onPressHandler = () => navigation.navigate(SignUpScreen.LAST);
 
   return (
     <CommonFormat title={'앱을 사용하려면 동의가 필요해요'} subTitle={''}>
@@ -117,14 +66,6 @@ export default function Contract() {
           계속하기
         </BottomButton>
       </JustifyFlexEnd>
-
-      <LastScreen visible={showSignUpScreen} statusBarTranslucent={true}>
-        <Background onPress={() => goToMainScreen_Login()}>
-          <MainImage source={require('../../assets/UpTheRockIcon.png')} />
-          <Text1>가입이 완료되셨네요!</Text1>
-          <Text2>오르락과 함께 등산해볼까요?</Text2>
-        </Background>
-      </LastScreen>
     </CommonFormat>
   );
 }
@@ -134,7 +75,7 @@ const CheckButton = ({cur, onPress}) => (
     <Icons.CheckCircleIcon color={cur ? '#5AC563' : '#CCCCCC'} size={24} />
   </AcceptButton>
 );
-const AcceptButton = styled.Pressable``;
+export const AcceptButton = styled.Pressable``;
 
 const Acceptment = ({text, cur, onPress}) => (
   <ItemContainer>
@@ -189,25 +130,4 @@ const BottomButton = styled(GrayButton)`
   height: 54px;
   background-color: ${props =>
     props.signUp ? GlobalColor.Main.main : GlobalColor.GrayScale[50]};
-`;
-
-const LastScreen = styled.Modal``;
-const Background = styled.Pressable`
-  flex: 1;
-  background-color: ${GlobalColor.Main[10]};
-  align-items: center;
-  justify-content: center;
-`;
-const MainImage = styled.Image`
-  width: 150px;
-  height: 150px;
-`;
-const CustomText = styled(Text7Bold)`
-  color: ${GlobalColor.GrayScale[125]};
-`;
-const Text1 = styled(CustomText)`
-  font-size: 17px;
-`;
-const Text2 = styled(CustomText)`
-  font-size: 23px;
 `;

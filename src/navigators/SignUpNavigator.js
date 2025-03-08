@@ -12,6 +12,7 @@ import Health from '../pages/SignUp/Health';
 import Gender from '../pages/SignUp/Gender';
 import NickName from '../pages/SignUp/NickName';
 import Contract from '../pages/SignUp/Contract';
+import LastScreen from '../pages/SignUp/LastScreen';
 
 const SignUpNavigator = createNativeStackNavigator({
   screens: {
@@ -38,6 +39,9 @@ const SignUpNavigator = createNativeStackNavigator({
     },
     [SignUpScreen.CONTRACT]: {
       screen: Contract,
+    },
+    [SignUpScreen.LAST]: {
+      screen: LastScreen,
     },
   },
   screenOptions: {

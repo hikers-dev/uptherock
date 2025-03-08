@@ -7,6 +7,7 @@ export const SignUpScreen = {
   GENDER: 'Gender',
   NICKNAME: 'Nickname',
   CONTRACT: 'Contract',
+  LAST: 'LastScreen',
 };
 
 export const HomeScreen = {
