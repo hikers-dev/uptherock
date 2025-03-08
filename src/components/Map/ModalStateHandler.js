@@ -39,6 +39,10 @@ export default function ModalStateHandler() {
     locationHistory,
     averageSpeed,
     totalCalories,
+    setTotalAltitude,
+    setTotalDistance,
+    setTotalTime,
+    setRestTime,
   } = useMapContext();
   const [userNickname, setUserNickname] = useState('');
 

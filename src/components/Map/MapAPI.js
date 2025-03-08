@@ -26,6 +26,8 @@ export default function MapAPI({
     currentAltitude,
     totalAltitude,
     totalDistance,
+    isUserInteracting,
+    setIsUserInteracting,
   } = useMapContext();
   const [heading, setHeading] = React.useState(0);
 
@@ -33,7 +35,7 @@ export default function MapAPI({
   const validLocationHistory = Array.isArray(locationHistory)
     ? locationHistory
         .filter(coord => Array.isArray(coord) && coord.length === 2)
-        .map(coord => [coord[1], coord[0]]) // longitude, latitude 순서 변환
+        .map(coord => [coord[1], coord[0]]) // longitude, latitude 순서 변환(맵박스에서는 반대로 사용)
     : [];
 
   return (

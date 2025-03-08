@@ -23,7 +23,7 @@ export function MapProvider({children}) {
   const [matchedLocationHistory, setMatchedLocationHistory] = useState([]);
   const [locationHistory, setLocationHistory] = useState([]);
   const [mountainId, setMountainId] = useState(null);
-
+  const [isUserInteracting, setIsUserInteracting] = useState(false);
   return (
     <MapContext.Provider
       value={{
@@ -61,6 +61,8 @@ export function MapProvider({children}) {
         setLocationHistory,
         mountainId,
         setMountainId,
+        isUserInteracting,
+        setIsUserInteracting,
       }}>
       {children}
     </MapContext.Provider>
