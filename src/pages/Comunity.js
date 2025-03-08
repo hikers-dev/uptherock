@@ -56,9 +56,13 @@ export default function Comunity() {
       if (index < texts.length - 1) setIndex(cur => cur + 1);
     };
 
-    setTimeout(() => {
+    if (index) {
+      setTimeout(() => {
+        addData();
+      }, 700);
+    } else {
       addData();
-    }, 500);
+    }
   }, [index]);
 
   return (
