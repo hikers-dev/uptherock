@@ -132,6 +132,11 @@ class RequestService {
     axios.get(`${TOKEN_URL}/auth/count/${userId}`, {
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
     });
+
+  deleteUserID = userId =>
+    axios.delete(`${TOKEN_URL}/auth/delete/${userId}`, {
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    });
 }
 
 export default new RequestService();

@@ -1,26 +1,31 @@
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
+import {HomeScreen} from '../../constants/ScreenNames';
 import {Text7Bold} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 
 import Icons from '../../assets/svg';
 
 export default function Header() {
+  const navigation = useNavigation();
+
   return (
     <Container>
       <MainName>
         <MainIcon source={require('../../assets/UpTheRockIcon.png')} />
         <UpTheRock>오르락</UpTheRock>
       </MainName>
-      {/* <ButtonsContainer>
-        <ProfileButton onPress={() => console.log('profile')}></ProfileButton>
+      <ButtonsContainer>
+        {/* <ProfileButton onPress={() => console.log('profile')}></ProfileButton>
         <NotificationButton onPress={() => console.log('notification')}>
           <Icons.NotificationIcon />
-        </NotificationButton>
-        <SettingsButton onPress={() => console.log('settings')}>
+        </NotificationButton> */}
+        <SettingsButton
+          onPress={() => navigation.navigate(HomeScreen.SETTINGS)}>
           <Icons.SettingsIcon />
         </SettingsButton>
-      </ButtonsContainer> */}
+      </ButtonsContainer>
     </Container>
   );
 }

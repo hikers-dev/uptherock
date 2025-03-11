@@ -48,10 +48,6 @@ export default function App() {
     const fetchLogin = async () => {
       const result = await getItemByString(IS_LOGINED);
       setIsLogined(result === 'true');
-
-      // 로그아웃
-      // await setItemByString(IS_LOGINED, 'false');
-      // setIsLogined(false);
     };
 
     const requestLocationPermission = async () => {
