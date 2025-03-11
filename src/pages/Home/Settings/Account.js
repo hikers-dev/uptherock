@@ -1,4 +1,5 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {Alert} from 'react-native';
 import styled from 'styled-components/native';
 
 import RequestService from '../../../api/DatabaseApiController';
@@ -15,20 +16,40 @@ export default function Settings() {
   const insets = useSafeAreaInsets();
   const {setIsLogined} = useAppContext();
 
-  const signOut = async () => {
-    await setItemByString(IS_LOGINED, 'false');
-    setIsLogined(false);
+  const signOut = () => {
+    Alert.alert('주의', '정말 로그아웃 하시겠습니까?', [
+      {text: '취소'},
+      {
+        text: '로그아웃',
+        onPress: async () => {
+          await setItemByString(IS_LOGINED, 'false');
+          setIsLogined(false);
+        },
+      },
+    ]);
   };
 
   const DeleteID = async () => {
     const userId = await getItemByString(NICKNAME);
 
-    RequestService.deleteUserID(userId).catch(err =>
-      console.log(
-        `[src/pages/Home/Settings/Account.js] deleteUserID error: ${err}`,
-      ),
+    Alert.alert(
+      '경고',
+      '정말 탈퇴하시겠습니까?\n모든 회원 정보가 삭제됩니다.',
+      [
+        {text: '취소'},
+        {
+          text: '회원 탈퇴',
+          onPress: () => {
+            RequestService.deleteUserID(userId).catch(err =>
+              console.log(
+                `[src/pages/Home/Settings/Account.js] deleteUserID error: ${err}`,
+              ),
+            );
+            signOut();
+          },
+        },
+      ],
     );
-    signOut();
   };
 
   return (
