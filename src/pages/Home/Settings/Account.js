@@ -39,13 +39,16 @@ export default function Settings() {
         {text: '취소'},
         {
           text: '회원 탈퇴',
-          onPress: () => {
+          onPress: async () => {
             RequestService.deleteUserID(userId).catch(err =>
               console.log(
                 `[src/pages/Home/Settings/Account.js] deleteUserID error: ${err}`,
               ),
             );
-            signOut();
+
+            // Sign Out
+            await setItemByString(IS_LOGINED, 'false');
+            setIsLogined(false);
           },
         },
       ],
